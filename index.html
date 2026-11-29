@@ -542,6 +542,15 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 .saved-channel-card:hover{border-color:#3688bd!important;}
 @media(max-width:600px){.saved-channel-card{gap:6px;padding:8px!important}.saved-channel-actions{gap:3px}.saved-watch-btn,.saved-remove-btn{padding:6px 7px;font-size:10px}.saved-channel-card .highlight-logo{width:34px;height:34px;flex-shrink:0}}
 
+
+/* Mobile quick-access M3U upload button */
+.mobile-m3u-upload-shortcut{display:none}
+@media(max-width:760px){
+ .mobile-m3u-upload-shortcut{display:block;margin:10px 0;padding:10px;background:#111c2c;border:1px solid #34465f;border-radius:10px}
+ .mobile-m3u-upload-btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;padding:11px 10px;background:linear-gradient(135deg,#ff5964,#d91e32);color:#fff;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;touch-action:manipulation}
+ .mobile-m3u-upload-shortcut p{font-size:11px;color:#aebdd0;line-height:1.5;margin:7px 2px 0}
+}
+
 </style>
 
 <style id="mobile-easy-mode">
@@ -584,6 +593,15 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
  body.sidebar-open{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none!important}}
+
+
+/* Mobile quick-access M3U upload button */
+.mobile-m3u-upload-shortcut{display:none}
+@media(max-width:760px){
+ .mobile-m3u-upload-shortcut{display:block;margin:10px 0;padding:10px;background:#111c2c;border:1px solid #34465f;border-radius:10px}
+ .mobile-m3u-upload-btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;padding:11px 10px;background:linear-gradient(135deg,#ff5964,#d91e32);color:#fff;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;touch-action:manipulation}
+ .mobile-m3u-upload-shortcut p{font-size:11px;color:#aebdd0;line-height:1.5;margin:7px 2px 0}
+}
 
 </style>
 
@@ -654,6 +672,15 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
   .sidebar .channel-card{min-height:45px!important}
   .sidebar .channel-info h3{font-size:7.5px!important}
 }
+
+/* Mobile quick-access M3U upload button */
+.mobile-m3u-upload-shortcut{display:none}
+@media(max-width:760px){
+ .mobile-m3u-upload-shortcut{display:block;margin:10px 0;padding:10px;background:#111c2c;border:1px solid #34465f;border-radius:10px}
+ .mobile-m3u-upload-btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;padding:11px 10px;background:linear-gradient(135deg,#ff5964,#d91e32);color:#fff;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;touch-action:manipulation}
+ .mobile-m3u-upload-shortcut p{font-size:11px;color:#aebdd0;line-height:1.5;margin:7px 2px 0}
+}
+
 </style>
 
 
@@ -715,6 +742,15 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 .saved-playlist-item button:hover{filter:brightness(1.15)}
 .saved-playlist-empty{grid-column:1/-1;border:1px dashed #333;border-radius:9px;padding:12px;color:#888;font-size:11px}
 @media(max-width:760px){.saved-playlist-channels{grid-template-columns:1fr;gap:7px}.saved-playlist-item{padding:9px}.saved-playlist-item .saved-playlist-name{font-size:11px}.saved-playlist-item button{min-height:38px;padding:8px 10px}}
+
+/* Mobile quick-access M3U upload button */
+.mobile-m3u-upload-shortcut{display:none}
+@media(max-width:760px){
+ .mobile-m3u-upload-shortcut{display:block;margin:10px 0;padding:10px;background:#111c2c;border:1px solid #34465f;border-radius:10px}
+ .mobile-m3u-upload-btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;padding:11px 10px;background:linear-gradient(135deg,#ff5964,#d91e32);color:#fff;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;touch-action:manipulation}
+ .mobile-m3u-upload-shortcut p{font-size:11px;color:#aebdd0;line-height:1.5;margin:7px 2px 0}
+}
+
 </style>
 
 </head>
@@ -755,6 +791,10 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
       <div class="hero-ball" aria-hidden="true">⚽</div>
       <div class="hero-bottom"><span>SPORTS • NEWS • ENTERTAINMENT</span><span>01 / JSPORTS</span></div>
     </section>
+    <div class="mobile-m3u-upload-shortcut">
+      <label for="m3uFile" class="mobile-m3u-upload-btn">📂 মোবাইল থেকে M3U ফাইল আপলোড করুন</label>
+      <p>ফোনের Files / Downloads থেকে আপনার .m3u বা .m3u8 ফাইল বেছে নিন।</p>
+    </div>
 
     <section class="player" id="livePlayer">
       <div class="player-head"><div class="player-title" id="playerTitle">📺 Jsports Network Live Player</div><div class="player-tools"><label for="streamQuality">VIDEO QUALITY</label><select id="streamQuality" aria-label="Video quality" disabled><option value="auto" selected>AUTO · Adaptive</option><option value="144">144p · Low</option><option value="240">240p</option><option value="360">360p</option><option value="480">480p</option><option value="720">720p · HD</option><option value="1080">1080p · Full HD</option></select><button id="lowBandwidthBtn" class="low-bandwidth-btn" type="button" aria-pressed="false" title="Low bandwidth mode: adaptive quality capped around 360p">⚡ LOW DATA: OFF</button><span class="live-status" id="playerStatus">● READY TO PLAY</span></div></div>
@@ -796,6 +836,12 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
       <div class="m3u-grid">
         <div class="m3u-box"><h3>🌐 OPTION 1 — M3U URL</h3><div class="field-row"><input id="m3uUrl" type="url" placeholder="https://example.com/playlist.m3u"><button class="primary-btn" id="loadUrlBtn" type="button">LOAD URL</button></div><p>CORS বন্ধ থাকলে URL লোড নাও হতে পারে। সে ক্ষেত্রে File Upload ব্যবহার করুন।</p></div>
         <div class="m3u-box"><h3>📁 OPTION 2 — UPLOAD FILE</h3><label class="m3u-file-picker" for="m3uFile">📂 M3U FILE SELECT / LOAD</label><input id="m3uFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl"><p>Mobile বা Computer—দুটো থেকেই .m3u / .m3u8 ফাইল নির্বাচন করুন।</p></div>
+      </div>
+      <div class="m3u-box m3u-paste-box" style="margin-top:12px">
+        <h3>📝 OPTION 3 — PASTE M3U TEXT / LINK</h3>
+        <textarea id="m3uPasteText" rows="7" placeholder="এখানে #EXTM3U থেকে শুরু করে সম্পূর্ণ M3U text paste করুন... অথবা M3U playlist link paste করুন" style="width:100%;box-sizing:border-box;min-height:140px;padding:12px;border-radius:9px;background:#10141b;color:#f3f4f6;border:1px solid #394253;font:12px/1.5 monospace;resize:vertical"></textarea>
+        <div class="field-row" style="margin-top:8px"><button class="primary-btn" id="loadPasteBtn" type="button">LOAD PASTED PLAYLIST</button><button class="secondary-btn" id="clearPasteBtn" type="button">CLEAR TEXT</button></div>
+        <p>Mobile-এ clipboard থেকে M3U text বা link paste করে Load করুন। Link হলে browser access/CORS অনুমতি থাকা প্রয়োজন।</p>
       </div>
       <div id="m3uMessage" class="m3u-message" role="status" aria-live="polite"></div>
       <div class="saved-playlist-row"><div class="saved-playlist-summary"><strong>💾 SAVED PLAYLIST</strong><div id="savedPlaylistStatus" class="saved-playlist-status">এখনও কোনো Playlist সংরক্ষণ করা হয়নি।</div><button class="secondary-btn saved-list-toggle" id="toggleSavedPlaylistBtn" type="button" aria-expanded="false">VIEW CHANNELS (0)</button></div><button class="secondary-btn" id="clearSavedPlaylistBtn" type="button">CLEAR PLAYLIST</button></div>
@@ -1525,6 +1571,24 @@ document.getElementById("loadUrlBtn").addEventListener("click",async()=>{
     showMessage("URL থেকে Playlist আনা যায়নি। সম্ভাব্য কারণ: CORS বন্ধ, URL ভুল/মেয়াদোত্তীর্ণ, login দরকার অথবা server access block করেছে। একই Playlist ফাইল থাকলে File Upload ব্যবহার করুন।","error");
   }finally{btn.disabled=false;btn.textContent="Load URL";}
 });
+document.getElementById("loadPasteBtn").addEventListener("click",async()=>{
+  const pasteBox=document.getElementById("m3uPasteText");
+  const content=pasteBox.value.trim();
+  if(!content){showMessage("M3U text অথবা link paste করুন।","error");return;}
+  const btn=document.getElementById("loadPasteBtn");btn.disabled=true;btn.textContent="LOADING...";
+  try{
+    if(/^https?:\/\/\S+$/i.test(content)){
+      const response=await fetch(content);
+      if(!response.ok)throw new Error("HTTP "+response.status);
+      const m3uText=await response.text();
+      await addPlaylist(m3uText,"Pasted M3U URL");
+    }else{
+      await addPlaylist(content,"Pasted M3U Text");
+    }
+  }catch(error){showMessage("Paste করা link থেকে Playlist load করা যায়নি। CORS/access block থাকতে পারে। M3U text paste অথবা File Upload ব্যবহার করুন।","error");}
+  finally{btn.disabled=false;btn.textContent="LOAD PASTED PLAYLIST";}
+});
+document.getElementById("clearPasteBtn").addEventListener("click",()=>{document.getElementById("m3uPasteText").value="";showMessage("Paste box পরিষ্কার করা হয়েছে।","success");});
 document.getElementById("m3uFile").addEventListener("change",event=>{
   const file=event.target.files&&event.target.files[0];if(!file)return;
   const reader=new FileReader();
@@ -1655,4 +1719,18 @@ renderActivity();
 .saved-playlist-channels{display:none!important}
 .saved-playlist-channels.expanded{display:grid!important}
 @media(max-width:760px){.m3u-file-picker{width:100%;min-height:46px;font-size:13px}#m3uFile{font-size:12px}.saved-playlist-summary{width:100%}.saved-list-toggle{width:100%;min-height:38px}.saved-playlist-row{align-items:flex-start!important;gap:8px!important}.saved-playlist-channels.expanded{grid-template-columns:1fr!important}}
+
+/* Mobile quick-access M3U upload button */
+.mobile-m3u-upload-shortcut{display:none}
+@media(max-width:760px){
+ .mobile-m3u-upload-shortcut{display:block;margin:10px 0;padding:10px;background:#111c2c;border:1px solid #34465f;border-radius:10px}
+ .mobile-m3u-upload-btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;padding:11px 10px;background:linear-gradient(135deg,#ff5964,#d91e32);color:#fff;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;touch-action:manipulation}
+ .mobile-m3u-upload-shortcut p{font-size:11px;color:#aebdd0;line-height:1.5;margin:7px 2px 0}
+}
+
 </style>
+
+/* M3U text paste controls: mobile-friendly sizing */
+#m3uPasteText{font-size:13px;touch-action:manipulation}
+#m3uPanel .m3u-paste-box .field-row{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){#m3uPasteText{min-height:170px;font-size:13px}#m3uPanel .m3u-paste-box .field-row button{flex:1;min-width:130px;min-height:44px}}
