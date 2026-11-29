@@ -532,6 +532,16 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 @media(max-width:760px){.ott-hub{width:calc(100% - 22px);margin:14px 11px;padding:12px}.ott-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.ott-card{padding:9px;gap:7px}.ott-card .ott-brand{height:46px;font-size:15px}.ott-card p{font-size:8px;min-height:30px}.ott-open,.ott-schedule,.ott-live{padding:9px 5px;min-height:36px;font-size:8px}.ott-hub-head h2{font-size:14px}}
 @media(max-width:350px){.ott-grid{grid-template-columns:1fr}}
 
+
+/* Saved list play/remove actions */
+.saved-channel-card{display:flex!important;align-items:center;gap:10px;cursor:pointer;}
+.saved-channel-actions{display:flex;align-items:center;gap:6px;margin-left:auto;flex-shrink:0;}
+.saved-watch-btn,.saved-remove-btn{border:1px solid #31465d;border-radius:8px;background:#142337;color:#e7f0fa;font-weight:800;padding:8px 10px;cursor:pointer;}
+.saved-watch-btn{background:#126b48;border-color:#1d9868;color:#fff;}
+.saved-remove-btn{background:#2a1a1a;border-color:#633434;color:#ffb3b3;padding:7px 9px;}
+.saved-channel-card:hover{border-color:#3688bd!important;}
+@media(max-width:600px){.saved-channel-card{gap:6px;padding:8px!important}.saved-channel-actions{gap:3px}.saved-watch-btn,.saved-remove-btn{padding:6px 7px;font-size:10px}.saved-channel-card .highlight-logo{width:34px;height:34px;flex-shrink:0}}
+
 </style>
 
 <style id="mobile-easy-mode">
@@ -593,6 +603,57 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
   .saved-playlist-status{font-size:12px!important;line-height:1.65!important;overflow-wrap:anywhere}
 }
 @media(min-width:761px){#mobileSidebarOpen{display:none!important}}
+
+/* FINAL REQUEST: channels stay on the LEFT, player stays LARGE on the RIGHT */
+@media (max-width:760px){
+  .app-layout{display:grid!important;grid-template-columns:minmax(112px,32vw) minmax(0,1fr)!important;grid-template-rows:calc(100dvh - 58px)!important;align-items:stretch;min-height:0;height:calc(100dvh - 58px);gap:0!important;overflow:hidden}
+  .sidebar{grid-column:1;grid-row:1;order:unset!important;position:relative!important;top:auto!important;width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;border:0!important;border-right:1px solid #252a32!important;border-radius:0!important;padding:8px 5px!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .main-content{grid-column:2;grid-row:1;order:unset!important;display:block!important;width:100%!important;min-width:0!important;height:100%!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;padding:7px!important;margin:0!important}
+  #livePlayer{order:unset!important;width:100%!important;margin:0 0 9px!important}
+  .sidebar-head{display:block!important;margin:0 0 8px!important}
+  .sidebar-head strong{font-size:9px!important;letter-spacing:.2px!important}
+  .sidebar-head small,.side-count{display:none!important}
+  .mobile-channel-toggle{display:none!important}
+  .side-search{margin-bottom:7px!important}
+  .side-search input{height:34px!important;font-size:10px!important;padding:6px 6px 6px 25px!important}
+  .side-country{min-height:32px!important;font-size:9px!important;padding:5px!important;margin-bottom:7px!important}
+  .side-category-title{font-size:7px!important;margin:5px 0!important}
+  .category-bar{gap:4px!important;padding-bottom:6px!important}
+  .cat-btn{font-size:8px!important;min-height:27px!important;padding:5px!important}
+  .side-list-heading{margin:7px 1px 5px!important}
+  .side-list-heading strong{font-size:8px!important}
+  .side-list-heading .total{font-size:7px!important}
+  .sidebar .channel-grid{grid-template-columns:1fr!important;gap:4px!important}
+  .sidebar .channel-card{min-height:48px!important;padding:5px 4px!important;gap:3px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important}
+  .sidebar .card-top{gap:4px!important;padding-right:15px!important}
+  .sidebar .logo{width:22px!important;height:22px!important;flex:0 0 22px!important;font-size:7px!important}
+  .sidebar .channel-info h3{font-size:8px!important;line-height:1.15!important;white-space:normal!important;overflow-wrap:anywhere!important}
+  .sidebar .meta{font-size:6px!important;line-height:1.1!important}
+  .sidebar .favorite-toggle{width:17px!important;height:17px!important;right:2px!important;top:2px!important;font-size:10px!important}
+  .player-head{padding:7px!important;gap:5px!important;flex-wrap:wrap!important}
+  .player-title{font-size:9px!important}
+  .player-tools{width:100%!important;gap:4px!important;flex-wrap:wrap!important}
+  .player-tools label{font-size:7px!important}
+  .player-tools select{min-width:0!important;flex:1!important;font-size:8px!important;padding:5px!important}
+  .player-screen{aspect-ratio:16/9!important;min-height:0!important;max-height:none!important;width:100%!important}
+  #liveVideo{width:100%!important;height:100%!important;object-fit:contain!important}
+  .player-controls{padding:5px!important;gap:4px!important;flex-wrap:wrap!important}
+  .player-control-btn{min-height:32px!important;padding:5px!important;font-size:8px!important;flex:1 1 40%!important}
+  .player-control-hint{font-size:7px!important}
+  .volume-control{font-size:8px!important;min-width:0!important;width:100%!important}
+  .volume-control input{width:90px!important}
+  .player-content{padding:8px!important}
+  .player-content h3{font-size:11px!important}
+  .player-content p{font-size:8px!important}
+  .hero{display:none!important}
+  .highlight-section,.activity-section,#m3uPanel,.ott-hub,.info-panel,footer{width:100%!important;margin:8px 0!important}
+  .highlight-grid{grid-template-columns:1fr!important}
+}
+@media(max-width:390px){
+  .app-layout{grid-template-columns:minmax(105px,31vw) minmax(0,1fr)!important}
+  .sidebar .channel-card{min-height:45px!important}
+  .sidebar .channel-info h3{font-size:7.5px!important}
+}
 </style>
 
 </head>
@@ -765,6 +826,8 @@ let activeCategory="সব চ্যানেল";
 let playlistChannels=[];
 const PLAYLIST_STORAGE_KEY="jsports_network_saved_playlist_v1";
 const PLAYLIST_META_KEY="jsports_network_saved_playlist_meta_v1";
+const PLAYLIST_BACKUP_KEY="jsports_network_saved_playlist_backup_v1";
+const LAST_CHANNEL_KEY="jsports_network_last_channel_v1";
 const FAVORITES_STORAGE_KEY="jsports_network_favorites_v1";
 const RECENT_STORAGE_KEY="jsports_network_recent_v1";
 let favoriteChannels=[];
@@ -847,30 +910,41 @@ function updateSavedPlaylistStatus(){
 function savePlaylistChannels(sourceName="Playlist"){
   try{
     const payload=JSON.stringify(playlistChannels);
-    localStorage.setItem(PLAYLIST_STORAGE_KEY,payload);
-    const meta={source:String(sourceName||"Playlist"),savedAt:new Date().toISOString(),count:playlistChannels.length};
+    const meta={source:String(sourceName||"Playlist"),savedAt:new Date().toISOString(),count:playlistChannels.length,version:2};
+    // Write two copies. If the primary key is corrupted/cleared accidentally,
+    // the backup copy can recover the saved playlist on the next page load.
+    localStorage.setItem(PLAYLIST_BACKUP_KEY,payload);
     localStorage.setItem(PLAYLIST_META_KEY,JSON.stringify(meta));
-    // Verify read-back instead of merely claiming success.
+    localStorage.setItem(PLAYLIST_STORAGE_KEY,payload);
     const check=localStorage.getItem(PLAYLIST_STORAGE_KEY);
-    if(check!==payload)throw new Error("Storage verification failed");
+    const backupCheck=localStorage.getItem(PLAYLIST_BACKUP_KEY);
+    if(check!==payload||backupCheck!==payload)throw new Error("Storage verification failed");
     updateSavedPlaylistStatus();
     return true;
   }catch(error){
     updateSavedPlaylistStatus();
-    showMessage("Playlist load হয়েছে, কিন্তু browser-এ স্থায়ীভাবে Save হয়নি। Storage/Privacy setting পরীক্ষা করুন; refresh করলে মুছে যেতে পারে।","error");
+    showMessage("Playlist লোড হয়েছে, কিন্তু Browser Storage-এ Save/Verify হয়নি। Storage space বা Privacy setting পরীক্ষা করুন; Refresh দিলে হারাতে পারে।","error");
     return false;
   }
 }
 function restoreSavedPlaylist(){
+  let restored=false;
   try{
-    const saved=localStorage.getItem(PLAYLIST_STORAGE_KEY);
-    if(saved){
-      const data=JSON.parse(saved);
-      if(Array.isArray(data))playlistChannels=data.filter(c=>c&&typeof c.name==="string"&&/^https?:\/\//i.test(c.streamUrl||"")&&c.isPlaylist===true);
+    const primary=localStorage.getItem(PLAYLIST_STORAGE_KEY);
+    const backup=localStorage.getItem(PLAYLIST_BACKUP_KEY);
+    const candidates=[primary,backup].filter(Boolean);
+    for(const raw of candidates){
+      try{
+        const data=JSON.parse(raw);
+        if(Array.isArray(data)){
+          const valid=data.filter(c=>c&&typeof c.name==="string"&&/^https?:\/\//i.test(c.streamUrl||"")&&c.isPlaylist===true);
+          if(valid.length){playlistChannels=valid;restored=true;if(raw!==primary)localStorage.setItem(PLAYLIST_STORAGE_KEY,raw);break;}
+        }
+      }catch(ignore){/* try backup next */}
     }
+    if(!restored&&primary&&backup){playlistChannels=[];}
   }catch(error){
     playlistChannels=[];
-    try{localStorage.removeItem(PLAYLIST_STORAGE_KEY);localStorage.removeItem(PLAYLIST_META_KEY);}catch(ignore){}
   }
   updateSavedPlaylistStatus();
   if(playlistChannels.length){
@@ -903,6 +977,7 @@ function toggleFavorite(channel){
   saveActivity();renderActivity();render();
 }
 function recordRecentlyWatched(channel){
+  try{localStorage.setItem(LAST_CHANNEL_KEY,JSON.stringify(channel));}catch(e){}
   const key=channelKey(channel);
   recentChannels=[channel,...recentChannels.filter(c=>channelKey(c)!==key)].slice(0,8);
   saveActivity();renderActivity();
@@ -1095,24 +1170,27 @@ function selectChannel(channel){
   window.open(channel.url,"_blank","noopener,noreferrer");
 }
 function makeHighlightCard(channel,kind="live"){
-  const card=document.createElement("button");
-  card.type="button";card.className="highlight-card";
+  const card=document.createElement(kind==="favorite"?"div":"button");
+  if(kind!=="favorite")card.type="button";
+  card.className="highlight-card"+(kind==="favorite"?" saved-channel-card":"");
   card.setAttribute("aria-label","Select "+channel.name);
   const logo=document.createElement("span");logo.className="highlight-logo";
   logo.style.background=channel.color||"#242424";logo.textContent=channel.short||"TV";
-  const logoSrc=channel.logo||(channel.url?"https://www.google.com/s2/favicons?domain="+encodeURIComponent(new URL(channel.url).hostname)+"&sz=128":"");
-  if(logoSrc){
-    const img=document.createElement("img");img.src=logoSrc;img.alt=channel.name+" logo";img.loading="lazy";
-    img.onerror=()=>{img.remove();logo.textContent=channel.short||"TV";};
-    logo.textContent="";logo.appendChild(img);
-  }
+  const logoSrc=channel.logo||(channel.url?("https://www.google.com/s2/favicons?domain="+encodeURIComponent(new URL(channel.url).hostname)+"&sz=128"):"");
+  if(logoSrc){const img=document.createElement("img");img.src=logoSrc;img.alt=channel.name+" logo";img.loading="lazy";img.onerror=()=>{img.remove();logo.textContent=channel.short||"TV";};logo.textContent="";logo.appendChild(img);}
   const copy=document.createElement("span");copy.className="highlight-copy";
   const strong=document.createElement("strong");strong.textContent=channel.name;
   const small=document.createElement("small");small.textContent=(channel.category||"TV")+" · "+(channel.country||"Playlist");
-  const pill=document.createElement("span");pill.className="highlight-pill";
-  pill.textContent=channel.isPlaylist?"YOUR M3U STREAM":channel.type==="live"?"OFFICIAL LIVE PAGE":channel.url?"OFFICIAL PLATFORM":"LINK UNAVAILABLE";
+  const pill=document.createElement("span");pill.className="highlight-pill";pill.textContent=channel.isPlaylist?"YOUR M3U STREAM":channel.type==="live"?"OFFICIAL LIVE PAGE":channel.url?"OFFICIAL PLATFORM":"LINK UNAVAILABLE";
   copy.append(strong,small,pill);card.append(logo,copy);
-  card.addEventListener("click",()=>selectChannel(channel));
+  if(kind==="favorite"){
+    const actions=document.createElement("span");actions.className="saved-channel-actions";
+    const watch=document.createElement("button");watch.type="button";watch.className="saved-watch-btn";watch.textContent=channel.streamUrl?"▶ PLAY":"▶ WATCH";
+    watch.addEventListener("click",event=>{event.stopPropagation();selectChannel(channel);});
+    const remove=document.createElement("button");remove.type="button";remove.className="saved-remove-btn";remove.textContent="✕";remove.title="Save List থেকে সরান";remove.setAttribute("aria-label",channel.name+" remove from Save List");
+    remove.addEventListener("click",event=>{event.stopPropagation();toggleFavorite(channel);});
+    actions.append(watch,remove);card.append(actions);card.addEventListener("click",()=>selectChannel(channel));
+  }else card.addEventListener("click",()=>selectChannel(channel));
   return card;
 }
 function renderHighlights(){
@@ -1285,10 +1363,13 @@ document.getElementById("loadCombinedBtn").addEventListener("click",loadCombined
 // Static GitHub Pages cannot host a private streaming server. This refreshes the public playlist sources from the browser.
 function startAutomaticPlaylistRefresh(){
   const status=document.getElementById("combinedStatus");
-  if(status)status.textContent="AUTO SERVER: চালু — Playlist নিজে থেকে লোড হবে এবং প্রতি ৩০ মিনিটে আপডেটের চেষ্টা করবে।";
-  setTimeout(()=>{if(navigator.onLine)loadCombinedPlaylists();},3500);
-  setInterval(()=>{if(navigator.onLine)loadCombinedPlaylists();},30*60*1000);
-  window.addEventListener("online",()=>{if(status)status.textContent="ইন্টারনেট ফিরে এসেছে—Auto Playlist Refresh শুরু হচ্ছে...";loadCombinedPlaylists();});
+  const getSavedSource=()=>{try{return JSON.parse(localStorage.getItem(PLAYLIST_META_KEY)||"{}").source||"";}catch(e){return "";}};
+  const shouldAutoRefresh=()=>!playlistChannels.length||/Combined BD \+ India \+ Sports/i.test(getSavedSource());
+  if(status)status.textContent="AUTO REFRESH চালু — saved custom playlist overwrite না করে শুধু Combined playlist হলে auto update হবে।";
+  // Auto-fetch on first visit only. Existing custom/file playlists are preserved.
+  setTimeout(()=>{if(navigator.onLine&&shouldAutoRefresh())loadCombinedPlaylists();},3500);
+  setInterval(()=>{if(navigator.onLine&&shouldAutoRefresh())loadCombinedPlaylists();},30*60*1000);
+  window.addEventListener("online",()=>{if(status)status.textContent="ইন্টারনেট ফিরে এসেছে—Saved playlist যাচাই করে auto refresh হচ্ছে...";if(shouldAutoRefresh())loadCombinedPlaylists();});
 }
 
 document.getElementById("downloadCombinedBtn").addEventListener("click",()=>{
@@ -1385,7 +1466,7 @@ qualitySelect.addEventListener("change",()=>{qualitySelect.dataset.userSelected=
 lowBandwidthBtn.addEventListener("click",()=>{lowBandwidthMode=!lowBandwidthMode;try{localStorage.setItem("jsports_network_low_bandwidth_v1",lowBandwidthMode?"1":"0");}catch(e){}updateLowBandwidthUI();if(hlsInstance&&availableHlsLevels.length){if(lowBandwidthMode){qualitySelect.value="auto";delete qualitySelect.dataset.userSelected;qualitySelect.disabled=true;}else{delete qualitySelect.dataset.userSelected;}applyQualitySetting();}else if(lowBandwidthMode){document.getElementById("playerText").textContent="Low Bandwidth Mode চালু। HLS stream হলে quality সর্বোচ্চ প্রায় 360p-এ সীমিত হবে; native বা fixed-quality stream-এ এই control প্রভাব ফেলতে পারে না।";}else{document.getElementById("playerText").textContent="Low Bandwidth Mode বন্ধ। Stream-এর quality স্বাভাবিক AUTO/Manual control-এ থাকবে।";}});
 document.getElementById("clearSavedPlaylistBtn").addEventListener("click",()=>{
   playlistChannels=[];
-  try{localStorage.removeItem(PLAYLIST_STORAGE_KEY);localStorage.removeItem(PLAYLIST_META_KEY);}catch(error){}
+  try{localStorage.removeItem(PLAYLIST_STORAGE_KEY);localStorage.removeItem(PLAYLIST_BACKUP_KEY);localStorage.removeItem(PLAYLIST_META_KEY);}catch(error){}
   country.value="all";search.value="";activeCategory="সব চ্যানেল";
   updateSavedPlaylistStatus();makeCategories();render();
   showMessage("এই browser থেকে সংরক্ষিত Playlist মুছে ফেলা হয়েছে।","success");
