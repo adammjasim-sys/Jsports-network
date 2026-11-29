@@ -1733,9 +1733,13 @@ renderActivity();
  #m3uFile{width:100%;font-size:13px;min-height:42px}
 }
 
-</style>
 
 /* M3U text paste controls: mobile-friendly sizing */
+#m3uPasteText{font-size:13px;touch-action:manipulation}
+#m3uPanel .m3u-paste-box .field-row{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){#m3uPasteText{min-height:170px;font-size:13px}#m3uPanel .m3u-paste-box .field-row button{flex:1;min-width:130px;min-height:44px}}
+
+</style>
 #m3uPasteText{font-size:13px;touch-action:manipulation}
 #m3uPanel .m3u-paste-box .field-row{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:760px){#m3uPasteText{min-height:170px;font-size:13px}#m3uPanel .m3u-paste-box .field-row button{flex:1;min-width:130px;min-height:44px}}
