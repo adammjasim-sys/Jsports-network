@@ -795,10 +795,10 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
       </div>
       <div class="m3u-grid">
         <div class="m3u-box"><h3>🌐 OPTION 1 — M3U URL</h3><div class="field-row"><input id="m3uUrl" type="url" placeholder="https://example.com/playlist.m3u"><button class="primary-btn" id="loadUrlBtn" type="button">LOAD URL</button></div><p>CORS বন্ধ থাকলে URL লোড নাও হতে পারে। সে ক্ষেত্রে File Upload ব্যবহার করুন।</p></div>
-        <div class="m3u-box"><h3>📁 OPTION 2 — UPLOAD FILE</h3><input id="m3uFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl"><p>কম্পিউটার থেকে .m3u বা .m3u8 playlist ফাইল নির্বাচন করুন।</p></div>
+        <div class="m3u-box"><h3>📁 OPTION 2 — UPLOAD FILE</h3><label class="m3u-file-picker" for="m3uFile">📂 M3U FILE SELECT / LOAD</label><input id="m3uFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl"><p>Mobile বা Computer—দুটো থেকেই .m3u / .m3u8 ফাইল নির্বাচন করুন।</p></div>
       </div>
       <div id="m3uMessage" class="m3u-message" role="status" aria-live="polite"></div>
-      <div class="saved-playlist-row"><div><strong>💾 SAVED PLAYLIST</strong><div id="savedPlaylistStatus" class="saved-playlist-status">এখনও কোনো Playlist সংরক্ষণ করা হয়নি।</div></div><button class="secondary-btn" id="clearSavedPlaylistBtn" type="button">CLEAR PLAYLIST</button></div>
+      <div class="saved-playlist-row"><div class="saved-playlist-summary"><strong>💾 SAVED PLAYLIST</strong><div id="savedPlaylistStatus" class="saved-playlist-status">এখনও কোনো Playlist সংরক্ষণ করা হয়নি।</div><button class="secondary-btn saved-list-toggle" id="toggleSavedPlaylistBtn" type="button" aria-expanded="false">VIEW CHANNELS (0)</button></div><button class="secondary-btn" id="clearSavedPlaylistBtn" type="button">CLEAR PLAYLIST</button></div>
       <div id="savedPlaylistChannels" class="saved-playlist-channels" aria-live="polite"></div>
     </section>
 
@@ -880,7 +880,22 @@ const channels = [
 {name:"Olympics Channel",short:"OLY",category:"Sports",country:"আন্তর্জাতিক",url:"https://olympics.com/en/olympic-channel",type:"website",color:"#27618c"},
 {name:"World Athletics",short:"WA",category:"Sports",country:"আন্তর্জাতিক",url:"https://worldathletics.org/",type:"website",color:"#236b9b"},
 {name:"FIBA Basketball",short:"FIBA",category:"Sports",country:"আন্তর্জাতিক",url:"https://www.fiba.basketball/",type:"website",color:"#2462a5"},
-{name:"World Rugby",short:"RUGBY",category:"Sports",country:"আন্তর্জাতিক",url:"https://www.world.rugby/",type:"website",color:"#26734d"}
+{name:"World Rugby",short:"RUGBY",category:"Sports",country:"আন্তর্জাতিক",url:"https://www.world.rugby/",type:"website",color:"#26734d"},
+{name:"FanCode Live Sports",short:"FANCODE",category:"Cricket",country:"ভারত / অঞ্চলভেদে",url:"https://www.fancode.com/live-now",type:"website",color:"#a7ff4b",note:"কিছু ম্যাচ ফ্রি, কিছু ম্যাচ/ইভেন্ট পেইড; অঞ্চল ও ইভেন্টভেদে।"},
+{name:"Cricbuzz Live & Video",short:"CRICBUZZ",category:"Cricket",country:"আন্তর্জাতিক",url:"https://www.cricbuzz.com/",type:"website",color:"#198f5b",note:"লাইভ স্কোর, আপডেট ও ভিডিও; সব ম্যাচের লাইভ ভিডিও নয়।"},
+{name:"Cricket.com.au Live",short:"CA LIVE",category:"Cricket",country:"অস্ট্রেলিয়া / অঞ্চলভেদে",url:"https://www.cricket.com.au/",type:"website",color:"#d9a52b",note:"অফিশিয়াল অস্ট্রেলিয়ান ক্রিকেট কভারেজ; লাইভ ভিডিও availability অঞ্চল/ইভেন্টভেদে।"},
+{name:"ECB Official Video",short:"ECB",category:"Cricket",country:"যুক্তরাজ্য / আন্তর্জাতিক",url:"https://www.ecb.co.uk/",type:"website",color:"#24569a",note:"অফিশিয়াল ক্রিকেট ভিডিও, হাইলাইটস ও নির্বাচিত কভারেজ।"},
+{name:"Pakistan Cricket Official",short:"PCB",category:"Cricket",country:"পাকিস্তান",url:"https://www.pcb.com.pk/",type:"website",color:"#176c45",note:"বোর্ডের অফিসিয়াল খবর, ভিডিও ও ম্যাচ কভারেজ।"},
+{name:"ICC Official YouTube",short:"ICC YT",category:"Cricket",country:"আন্তর্জাতিক",url:"https://www.youtube.com/@ICC",type:"website",color:"#1d4d91",note:"অফিশিয়াল ভিডিও; নির্বাচিত ম্যাচ/ইভেন্ট লাইভ হতে পারে।"},
+{name:"BCB Official YouTube",short:"BCB YT",category:"Cricket",country:"বাংলাদেশ",url:"https://www.youtube.com/@BangladeshCricketBoard",type:"website",color:"#147a48",note:"অফিশিয়াল বোর্ড ভিডিও; লাইভ ম্যাচ সবসময় নয়।"},
+{name:"FIFA+ Live & Archive",short:"FIFA+",category:"Football",country:"আন্তর্জাতিক",url:"https://www.plus.fifa.com/",type:"live",color:"#1e3d78",note:"নির্বাচিত ম্যাচ লাইভ, রিপ্লে ও আর্কাইভ; দেশ/ইভেন্টভেদে availability।"},
+{name:"UEFA.tv Live & Highlights",short:"UEFA TV",category:"Football",country:"আন্তর্জাতিক",url:"https://www.uefa.tv/",type:"live",color:"#2455a0",note:"যুব, নারী ও futsal-এর নির্বাচিত লাইভ ম্যাচ; বড় UEFA প্রতিযোগিতার সব ম্যাচ লাইভ নয়।"},
+{name:"OneFootball",short:"ONEFOOT",category:"Football",country:"আন্তর্জাতিক / অঞ্চলভেদে",url:"https://onefootball.com/",type:"website",color:"#111111",note:"নির্বাচিত প্রতিযোগিতার ভিডিও/লাইভ কভারেজ অঞ্চলভেদে; অনেক কনটেন্ট খবর ও হাইলাইটস।"},
+{name:"CONCACAF Official",short:"CONCACAF",category:"Football",country:"উত্তর ও মধ্য আমেরিকা",url:"https://www.concacaf.com/",type:"website",color:"#2273a9",note:"অফিশিয়াল ম্যাচ কভারেজ ও ভিডিও; লাইভ স্ট্রিম ইভেন্টভেদে।"},
+{name:"CONMEBOL Official",short:"CONMEBOL",category:"Football",country:"দক্ষিণ আমেরিকা",url:"https://www.conmebol.com/",type:"website",color:"#25874d",note:"অফিশিয়াল ফুটবল কভারেজ ও ভিডিও; live availability আলাদা করে যাচাই করুন।"},
+{name:"MLS Official",short:"MLS",category:"Football",country:"যুক্তরাষ্ট্র / কানাডা",url:"https://www.mlssoccer.com/",type:"website",color:"#252525",note:"MLS-এর অফিসিয়াল খবর, ভিডিও ও নির্বাচিত কভারেজ; live rights অনুযায়ী।"},
+{name:"NWSL Official",short:"NWSL",category:"Football",country:"যুক্তরাষ্ট্র",url:"https://www.nwslsoccer.com/",type:"website",color:"#262626",note:"নারী ফুটবলের অফিসিয়াল লিগ কভারেজ; লাইভ কোথায় দেখা যাবে তা ম্যাচভেদে।"},
+{name:"AFC Official Video",short:"AFC VIDEO",category:"Football",country:"এশিয়া",url:"https://www.the-afc.com/",type:"website",color:"#b18a36",note:"এশিয়ান ফুটবলের অফিশিয়াল ভিডিও/হাইলাইটস; লাইভ ম্যাচের অধিকার দেশভেদে।"} 
 ];
 
 const categories=["সব চ্যানেল","Sports","Cricket","Football","News TV","Entertainment","Movies","Kids","Education","Documentary","General TV"];
@@ -973,6 +988,8 @@ function updateSavedPlaylistStatus(){
 function renderSavedPlaylistChannels(){
   const container=document.getElementById("savedPlaylistChannels");
   if(!container)return;
+  const toggle=document.getElementById("toggleSavedPlaylistBtn");
+  if(toggle){const expanded=container.dataset.expanded==="true";toggle.textContent=(expanded?"HIDE CHANNELS (":"VIEW CHANNELS (")+playlistChannels.length+")";toggle.setAttribute("aria-expanded",String(expanded));}
   container.innerHTML="";
   if(!playlistChannels.length){
     container.innerHTML='<div class="saved-playlist-empty">নতুন M3U Playlist যোগ করলে চ্যানেলগুলো এখানে নামসহ দেখা যাবে। এখান থেকে Play করে Player-এ চালাতে পারবেন।</div>';
@@ -990,51 +1007,55 @@ function renderSavedPlaylistChannels(){
     actions.append(play,remove);item.append(name,actions);container.appendChild(item);
   });
 }
-function savePlaylistChannels(sourceName="Playlist"){
+const PLAYLIST_DB_NAME="jsports_network_playlist_db_v1";
+const PLAYLIST_DB_STORE="saved_playlist";
+function openPlaylistDB(){
+  return new Promise((resolve,reject)=>{
+    if(!window.indexedDB){reject(new Error("IndexedDB unavailable"));return;}
+    const request=indexedDB.open(PLAYLIST_DB_NAME,1);
+    request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(PLAYLIST_DB_STORE))db.createObjectStore(PLAYLIST_DB_STORE);};
+    request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||new Error("IndexedDB open failed"));
+  });
+}
+async function savePlaylistChannels(sourceName="Playlist"){
+  const payload=JSON.stringify(playlistChannels);
+  const meta={source:String(sourceName||"Playlist"),savedAt:new Date().toISOString(),count:playlistChannels.length,version:3};
   try{
-    const payload=JSON.stringify(playlistChannels);
-    const meta={source:String(sourceName||"Playlist"),savedAt:new Date().toISOString(),count:playlistChannels.length,version:2};
-    // Write two copies. If the primary key is corrupted/cleared accidentally,
-    // the backup copy can recover the saved playlist on the next page load.
-    localStorage.setItem(PLAYLIST_BACKUP_KEY,payload);
+    const db=await openPlaylistDB();
+    await new Promise((resolve,reject)=>{const tx=db.transaction(PLAYLIST_DB_STORE,"readwrite");const store=tx.objectStore(PLAYLIST_DB_STORE);store.put({channels:playlistChannels,meta},"current");tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||new Error("IndexedDB save failed"));tx.onabort=()=>reject(tx.error||new Error("IndexedDB transaction aborted"));});
+    db.close();
+    // Keep localStorage compatibility backup only for modest lists. Large playlists
+    // are stored in IndexedDB to avoid localStorage quota truncation/failure.
+    if(payload.length<900000){localStorage.setItem(PLAYLIST_BACKUP_KEY,payload);localStorage.setItem(PLAYLIST_STORAGE_KEY,payload);}
+    else{localStorage.removeItem(PLAYLIST_BACKUP_KEY);localStorage.removeItem(PLAYLIST_STORAGE_KEY);}
     localStorage.setItem(PLAYLIST_META_KEY,JSON.stringify(meta));
-    localStorage.setItem(PLAYLIST_STORAGE_KEY,payload);
-    const check=localStorage.getItem(PLAYLIST_STORAGE_KEY);
-    const backupCheck=localStorage.getItem(PLAYLIST_BACKUP_KEY);
-    if(check!==payload||backupCheck!==payload)throw new Error("Storage verification failed");
-    updateSavedPlaylistStatus();
-    return true;
+    updateSavedPlaylistStatus();return true;
   }catch(error){
-    updateSavedPlaylistStatus();
-    showMessage("Playlist লোড হয়েছে, কিন্তু Browser Storage-এ Save/Verify হয়নি। Storage space বা Privacy setting পরীক্ষা করুন; Refresh দিলে হারাতে পারে।","error");
-    return false;
+    try{if(payload.length<900000){localStorage.setItem(PLAYLIST_BACKUP_KEY,payload);localStorage.setItem(PLAYLIST_STORAGE_KEY,payload);localStorage.setItem(PLAYLIST_META_KEY,JSON.stringify(meta));updateSavedPlaylistStatus();return true;}}catch(fallbackError){}
+    updateSavedPlaylistStatus();showMessage("Playlist লোড হয়েছে, কিন্তু Browser Storage-এ পুরোটা Save করা যায়নি। বড় Playlist সংরক্ষণে IndexedDB সমর্থিত browser ব্যবহার করুন।","error");return false;
   }
 }
-function restoreSavedPlaylist(){
+async function restoreSavedPlaylist(){
   let restored=false;
   try{
-    const primary=localStorage.getItem(PLAYLIST_STORAGE_KEY);
-    const backup=localStorage.getItem(PLAYLIST_BACKUP_KEY);
-    const candidates=[primary,backup].filter(Boolean);
-    for(const raw of candidates){
-      try{
-        const data=JSON.parse(raw);
-        if(Array.isArray(data)){
-          const valid=data.filter(c=>c&&typeof c.name==="string"&&/^https?:\/\//i.test(c.streamUrl||"")&&c.isPlaylist===true);
-          if(valid.length){playlistChannels=valid;restored=true;if(raw!==primary)localStorage.setItem(PLAYLIST_STORAGE_KEY,raw);break;}
-        }
-      }catch(ignore){/* try backup next */}
+    const db=await openPlaylistDB();
+    const record=await new Promise((resolve,reject)=>{const tx=db.transaction(PLAYLIST_DB_STORE,"readonly");const req=tx.objectStore(PLAYLIST_DB_STORE).get("current");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+    db.close();
+    if(record&&Array.isArray(record.channels)){
+      const valid=record.channels.filter(c=>c&&typeof c.name==="string"&&/^https?:\/\//i.test(c.streamUrl||"")&&c.isPlaylist===true);
+      if(valid.length){playlistChannels=valid;restored=true;if(record.meta)localStorage.setItem(PLAYLIST_META_KEY,JSON.stringify(record.meta));}
     }
-    if(!restored&&primary&&backup){playlistChannels=[];}
-  }catch(error){
-    playlistChannels=[];
+  }catch(idbError){/* fall back to legacy localStorage */}
+  if(!restored){
+    try{
+      const primary=localStorage.getItem(PLAYLIST_STORAGE_KEY),backup=localStorage.getItem(PLAYLIST_BACKUP_KEY);
+      for(const raw of [primary,backup].filter(Boolean)){
+        try{const data=JSON.parse(raw);if(Array.isArray(data)){const valid=data.filter(c=>c&&typeof c.name==="string"&&/^https?:\/\//i.test(c.streamUrl||"")&&c.isPlaylist===true);if(valid.length){playlistChannels=valid;restored=true;break;}}}catch(ignore){}
+      }
+    }catch(error){playlistChannels=[];}
   }
   updateSavedPlaylistStatus();
-  if(playlistChannels.length){
-    combinedPlaylistChannels=playlistChannels.slice();
-    const download=document.getElementById("downloadCombinedBtn");
-    if(download)download.disabled=false;
-  }
+  if(playlistChannels.length){combinedPlaylistChannels=playlistChannels.slice();const download=document.getElementById("downloadCombinedBtn");if(download)download.disabled=false;makeCategories();render();}
 }
 function channelKey(channel){
   return [channel.name||"",channel.streamUrl||channel.url||""].join("|");
@@ -1429,7 +1450,7 @@ async function loadCombinedPlaylists(){
     if(!merged.length)throw new Error("কোনো stream পাওয়া যায়নি।");
     combinedPlaylistChannels=merged;
     playlistChannels=merged;
-    savePlaylistChannels("Combined BD + India + Sports playlist");
+    await savePlaylistChannels("Combined BD + India + Sports playlist");
     activeCategory="সব চ্যানেল";country.value="all";search.value="";
     makeCategories();render();updateSavedPlaylistStatus();
     download.disabled=false;
@@ -1482,11 +1503,11 @@ function normalizeCategory(group,name=""){
   if(g.includes("entertain"))return "Entertainment";
   return "General TV";
 }
-function addPlaylist(text,sourceName){
+async function addPlaylist(text,sourceName){
   const parsed=parseM3U(text,sourceName||"M3U Playlist");
   if(!parsed.length){showMessage("Playlist পড়া হয়েছে, কিন্তু কোনো বৈধ HTTP/HTTPS channel stream পাওয়া যায়নি। M3U ফাইলের format পরীক্ষা করুন।","error");return;}
   playlistChannels=parsed;
-  const saved=savePlaylistChannels(sourceName);
+  const saved=await savePlaylistChannels(sourceName);
   activeCategory="সব চ্যানেল";makeCategories();country.value="Playlist";search.value="";render();
   if(saved)showMessage(sourceName+" থেকে "+parsed.length+"টি channel যোগ হয়েছে এবং এই browser-এ সংরক্ষিত হয়েছে। Refresh করলেও থাকবে।","success");
   document.getElementById("m3uPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -1547,9 +1568,16 @@ fullscreenBtn.addEventListener("click",async()=>{
 document.addEventListener("fullscreenchange",()=>{fullscreenBtn.textContent=document.fullscreenElement?"✕ EXIT FULL SCREEN":"⛶ FULL SCREEN";});
 qualitySelect.addEventListener("change",()=>{qualitySelect.dataset.userSelected="true";applyQualitySetting();});
 lowBandwidthBtn.addEventListener("click",()=>{lowBandwidthMode=!lowBandwidthMode;try{localStorage.setItem("jsports_network_low_bandwidth_v1",lowBandwidthMode?"1":"0");}catch(e){}updateLowBandwidthUI();if(hlsInstance&&availableHlsLevels.length){if(lowBandwidthMode){qualitySelect.value="auto";delete qualitySelect.dataset.userSelected;qualitySelect.disabled=true;}else{delete qualitySelect.dataset.userSelected;}applyQualitySetting();}else if(lowBandwidthMode){document.getElementById("playerText").textContent="Low Bandwidth Mode চালু। HLS stream হলে quality সর্বোচ্চ প্রায় 360p-এ সীমিত হবে; native বা fixed-quality stream-এ এই control প্রভাব ফেলতে পারে না।";}else{document.getElementById("playerText").textContent="Low Bandwidth Mode বন্ধ। Stream-এর quality স্বাভাবিক AUTO/Manual control-এ থাকবে।";}});
+document.getElementById("toggleSavedPlaylistBtn").addEventListener("click",()=>{
+  const container=document.getElementById("savedPlaylistChannels"),button=document.getElementById("toggleSavedPlaylistBtn");
+  const expanded=container.dataset.expanded==="true";
+  container.dataset.expanded=String(!expanded);container.classList.toggle("expanded",!expanded);
+  button.setAttribute("aria-expanded",String(!expanded));button.textContent=(expanded?"VIEW CHANNELS (":"HIDE CHANNELS (")+playlistChannels.length+")";
+});
 document.getElementById("clearSavedPlaylistBtn").addEventListener("click",()=>{
   playlistChannels=[];
   try{localStorage.removeItem(PLAYLIST_STORAGE_KEY);localStorage.removeItem(PLAYLIST_BACKUP_KEY);localStorage.removeItem(PLAYLIST_META_KEY);}catch(error){}
+  try{openPlaylistDB().then(db=>{const tx=db.transaction(PLAYLIST_DB_STORE,"readwrite");tx.objectStore(PLAYLIST_DB_STORE).delete("current");tx.oncomplete=()=>db.close();tx.onerror=()=>db.close();}).catch(()=>{});}catch(error){}
   country.value="all";search.value="";activeCategory="সব চ্যানেল";
   updateSavedPlaylistStatus();makeCategories();render();
   showMessage("এই browser থেকে সংরক্ষিত Playlist মুছে ফেলা হয়েছে।","success");
@@ -1618,4 +1646,13 @@ renderActivity();
   .sidebar.mobile-drawer-open{transform:none!important}
 }
 @media(max-width:390px){.app-layout{grid-template-columns:minmax(100px,33vw) minmax(0,1fr)!important}.sidebar{padding-left:3px!important;padding-right:3px!important}}
+
+/* Final cascade override: Saved Playlist list stays collapsed until the VIEW button is pressed. */
+#m3uFile{display:block;width:100%;max-width:100%;font-size:12px}
+.m3u-file-picker{display:flex;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;background:#e5091b;color:#fff;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;margin:7px 0}
+.saved-playlist-summary{display:flex;flex-direction:column;gap:6px;min-width:0}
+.saved-list-toggle{align-self:flex-start;min-height:32px}
+.saved-playlist-channels{display:none!important}
+.saved-playlist-channels.expanded{display:grid!important}
+@media(max-width:760px){.m3u-file-picker{width:100%;min-height:46px;font-size:13px}#m3uFile{font-size:12px}.saved-playlist-summary{width:100%}.saved-list-toggle{width:100%;min-height:38px}.saved-playlist-row{align-items:flex-start!important;gap:8px!important}.saved-playlist-channels.expanded{grid-template-columns:1fr!important}}
 </style>
