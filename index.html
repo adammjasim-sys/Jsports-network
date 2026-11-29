@@ -1607,3 +1607,15 @@ renderActivity();
 </script>
 </body>
 </html>
+<style id="sidebar-player-always-side-by-side">
+/* Keep channel sidebar and large player visible together at all viewport sizes */
+@media(max-width:760px){
+  .app-layout{display:grid!important;grid-template-columns:minmax(110px,34vw) minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:start!important;gap:0!important}
+  .sidebar{display:block!important;visibility:visible!important;position:sticky!important;grid-column:1!important;grid-row:1!important;top:58px!important;transform:none!important;left:auto!important;right:auto!important;width:auto!important;max-width:none!important;height:calc(100dvh - 58px)!important;max-height:calc(100dvh - 58px)!important;overflow-y:auto!important;z-index:5!important}
+  .main-content{display:block!important;visibility:visible!important;grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important;max-width:none!important}
+  .mobile-sidebar-open,.mobile-sidebar-backdrop,.mobile-channel-toggle{display:none!important}
+  body.sidebar-open{overflow:auto!important}
+  .sidebar.mobile-drawer-open{transform:none!important}
+}
+@media(max-width:390px){.app-layout{grid-template-columns:minmax(100px,33vw) minmax(0,1fr)!important}.sidebar{padding-left:3px!important;padding-right:3px!important}}
+</style>
