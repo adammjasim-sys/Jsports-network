@@ -532,28 +532,73 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 @media(max-width:760px){.ott-hub{width:calc(100% - 22px);margin:14px 11px;padding:12px}.ott-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.ott-card{padding:9px;gap:7px}.ott-card .ott-brand{height:46px;font-size:15px}.ott-card p{font-size:8px;min-height:30px}.ott-open,.ott-schedule,.ott-live{padding:9px 5px;min-height:36px;font-size:8px}.ott-hub-head h2{font-size:14px}}
 @media(max-width:350px){.ott-grid{grid-template-columns:1fr}}
 
+</style>
 
-/* INDIA FREE OTT + LIVE TV HUB */
-.india-ott{margin:18px 0;padding:15px;border:1px solid #2c3038;border-radius:11px;background:linear-gradient(145deg,#11151b,#0b0d11)}
-.india-ott-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.india-ott-head h2{margin:0;font-size:15px}.india-ott-head p{margin:5px 0 0;color:#888;font-size:9px;line-height:1.55}
-.india-ott-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.india-ott-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:11px;border:1px solid #2a2e35;border-radius:9px;background:#0b0d11;transition:.2s}
-.india-ott-card:hover{border-color:#e5091b;transform:translateY(-2px)}
-.india-ott-logo{display:grid;place-items:center;height:52px;border-radius:7px;background:linear-gradient(135deg,#191f2a,#101217);font-size:16px;font-weight:900;text-align:center;letter-spacing:.3px}
-.india-ott-card h3{margin:0;font-size:11px}.india-ott-card p{margin:0;color:#888;font-size:9px;line-height:1.5;min-height:29px}
-.india-ott-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
-.india-ott-actions a{display:block;text-decoration:none;text-align:center;padding:8px 5px;border-radius:5px;font-size:8px;font-weight:900;min-height:34px;display:grid;place-items:center}
-.india-ott-movies{background:#232a33;border:1px solid #343b46;color:#fff}.india-ott-live{background:#d91f32;border:1px solid #d91f32;color:white}
-.india-ott-actions a:hover{filter:brightness(1.15)}.india-ott-note{margin:10px 0 0;color:#777;font-size:9px;line-height:1.6}
-@media(max-width:1050px){.india-ott-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.india-ott{width:calc(100% - 22px);margin:14px 11px;padding:12px}.india-ott-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.india-ott-card{padding:9px;gap:7px}.india-ott-logo{height:45px;font-size:14px}.india-ott-card p{font-size:8px;min-height:31px}.india-ott-actions a{font-size:8px;padding:8px 4px;min-height:36px}.india-ott-head h2{font-size:14px}}
-@media(max-width:350px){.india-ott-grid{grid-template-columns:1fr}}
+<style id="mobile-easy-mode">
+@media(max-width:760px){
+  header{padding:8px 11px}.brand-logo{width:36px;height:36px;border-radius:10px;font-size:14px}
+  .brand h1{font-size:16px}.brand small{font-size:9px}.nav-status{font-size:9px;padding:6px 8px}
+  .player-head{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  .player-tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .player-tools label{grid-column:1/-1;font-size:10px}
+  .player-tools select{width:100%;min-width:0;min-height:42px;font-size:12px}
+  .low-bandwidth-btn{min-height:42px;width:100%;font-size:11px}
+  .live-status{grid-column:1/-1;font-size:10px;min-height:20px}
+  .player-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .player-control-btn{min-height:44px;font-size:11px;padding:9px 6px}
+  .volume-control{grid-column:1/-1;min-height:38px}
+  .player-note{font-size:10px;line-height:1.6}
+  .sidebar-head{gap:7px;flex-wrap:wrap}.mobile-channel-toggle{min-height:40px;padding:8px 12px;font-size:11px}
+  .cat-btn{min-height:40px;padding:9px 11px;font-size:11px}
+  .channel-card{min-height:78px!important}.channel-info h3{overflow-wrap:anywhere}
+  input,select,button{font-size:16px!important} /* avoid iOS input zoom */
+}
+@media(max-width:390px){
+  .player-tools{grid-template-columns:1fr}.player-tools label,.live-status{grid-column:auto}
+  .player-controls{grid-template-columns:1fr 1fr}
+  .brand h1{font-size:14px}
+}
+
+/* MOBILE SIDEBAR DRAWER FIX */
+.mobile-sidebar-open{display:none}
+.mobile-sidebar-backdrop{display:none}
+@media(max-width:760px){
+ .mobile-sidebar-open{display:inline-flex;align-items:center;justify-content:center;gap:2px;flex:0 0 40px;width:40px;height:40px;min-height:40px;padding:0;border:1px solid #343943;border-radius:9px;background:#151820;color:#fff;font-size:24px;line-height:1;font-weight:900;cursor:pointer}
+ .mobile-sidebar-open .mobile-menu-label{display:none!important}
+ .topbar{gap:8px}
+ .sidebar{position:fixed!important;left:0;top:58px;bottom:0;width:min(88vw,350px);height:auto!important;max-height:none!important;z-index:150;background:#090b0f;border:1px solid #2a2f38!important;border-left:0!important;border-radius:0 14px 14px 0;padding:14px 12px 20px!important;overflow-y:auto!important;transform:translateX(-105%);transition:transform .25s ease;box-shadow:18px 0 40px rgba(0,0,0,.55);order:unset!important}
+ .sidebar.mobile-drawer-open{transform:translateX(0)}
+ .mobile-sidebar-backdrop.is-visible{display:block;position:fixed;inset:58px 0 0;z-index:140;background:rgba(0,0,0,.62);backdrop-filter:blur(2px)}
+ .sidebar.channels-expanded{max-height:none!important}
+ .mobile-channel-toggle{display:none!important}
+ body.sidebar-open{overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none!important}}
 
 </style>
+
+
+<style id="mobile-menu-and-playlist-final-fix">
+@media(max-width:760px){
+  .topbar{display:flex!important;align-items:center!important;gap:8px!important;justify-content:flex-start!important;padding-left:10px!important;padding-right:10px!important;overflow:visible!important}
+  #mobileSidebarOpen{display:inline-flex!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:125!important;border:1px solid #555!important;background:#222!important;color:#fff!important;font-size:30px!important;line-height:1!important;box-shadow:0 2px 10px #0006!important}
+  .topbar-brand{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
+  .topbar-right{flex:0 0 auto!important}
+  .login-link{display:none!important}
+  .mobile-sidebar-backdrop.is-visible{z-index:139!important}
+  .sidebar{z-index:150!important;top:58px!important;width:min(88vw,350px)!important;max-height:none!important;bottom:0!important}
+  .sidebar.mobile-drawer-open{transform:translateX(0)!important}
+  .m3u-grid{grid-template-columns:1fr!important}
+  .m3u-box input[type=file]{width:100%;max-width:100%;min-height:44px}
+  .saved-playlist-status{font-size:12px!important;line-height:1.65!important;overflow-wrap:anywhere}
+}
+@media(min-width:761px){#mobileSidebarOpen{display:none!important}}
+</style>
+
 </head>
 <body>
 <header class="topbar">
+  <button type="button" id="mobileSidebarOpen" class="mobile-sidebar-open" aria-label="Open channel sidebar" aria-expanded="false">⋮<span class="mobile-menu-label">Menu</span></button>
   <div class="topbar-brand">
     <div class="brand-logo">JS</div>
     <div class="brand-text"><h1>JSPORTS NETWORK</h1><small>LIVE TV • SPORTS • ENTERTAINMENT</small></div>
@@ -562,13 +607,13 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
     <a href="#home" class="active">Home</a>
     <a href="#livePlayer">Live TV</a>
     <a href="#featuredTitle">Featured</a>
-    <a href="#indiaOtt">🇮🇳 India OTT</a>
     <a href="#ottHub">OTT Apps</a>
     <a href="#m3uPanel">My Playlist</a>
   </nav>
   <div class="topbar-right"><span class="secure-label">● OFFICIAL LINKS</span><a class="login-link" href="#m3uPanel">MY PLAYLIST</a></div>
 </header>
 
+<div class="mobile-sidebar-backdrop" id="mobileSidebarBackdrop" aria-hidden="true"></div>
 <div class="app-layout">
   <aside class="sidebar" aria-label="Channel navigation">
     <div class="sidebar-head"><div><strong>ALL CHANNELS</strong><small>Search, filter & scroll to browse every channel</small></div><button type="button" class="mobile-channel-toggle" id="mobileChannelToggle" aria-expanded="false">সব চ্যানেল দেখুন ↓</button><span class="side-count">LIVE TV</span></div>
@@ -632,21 +677,6 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
       </div>
       <div id="m3uMessage" class="m3u-message" role="status" aria-live="polite"></div>
       <div class="saved-playlist-row"><div><strong>💾 SAVED PLAYLIST</strong><div id="savedPlaylistStatus" class="saved-playlist-status">এখনও কোনো Playlist সংরক্ষণ করা হয়নি।</div></div><button class="secondary-btn" id="clearSavedPlaylistBtn" type="button">CLEAR PLAYLIST</button></div>
-    </section>
-
-    <section class="india-ott" id="indiaOtt" aria-labelledby="indiaOttTitle">
-      <div class="india-ott-head"><div><h2 id="indiaOttTitle">🇮🇳 INDIA FREE OTT + LIVE TV</h2><p>Indian movies, web series and official live television links</p></div><span class="highlight-tag">FREE / FREEMIUM</span></div>
-      <div class="india-ott-grid">
-        <article class="india-ott-card"><div class="india-ott-logo" style="color:#20c997">WAVES</div><h3>WAVES · Prasar Bharati</h3><p>Free movies, classic shows, regional content and Doordarshan / Live TV channels.</p><div class="india-ott-actions"><a class="india-ott-movies" href="https://wavespb.com/" target="_blank" rel="noopener noreferrer">🎬 MOVIES & SERIES</a><a class="india-ott-live" href="https://wavespb.com/" target="_blank" rel="noopener noreferrer">🔴 LIVE TV</a></div></article>
-        <article class="india-ott-card"><div class="india-ott-logo" style="color:#ffb21e">MX PLAYER</div><h3>Amazon MX Player</h3><p>Free ad-supported Indian originals, Hindi series, movies and dubbed content (catalogue may change).</p><div class="india-ott-actions"><a class="india-ott-movies" href="https://www.primevideo.com/" target="_blank" rel="noopener noreferrer">🎬 FREE CONTENT</a><a class="india-ott-live" href="https://www.primevideo.com/" target="_blank" rel="noopener noreferrer">▶ WATCH</a></div></article>
-        <article class="india-ott-card"><div class="india-ott-logo" style="color:#78c8ff">AIRTEL XSTREAM</div><h3>Airtel Xstream Play</h3><p>Free catalogue for eligible accounts: movies, web series and channel-based entertainment.</p><div class="india-ott-actions"><a class="india-ott-movies" href="https://www.airtelxstream.in/free" target="_blank" rel="noopener noreferrer">🎬 FREE MOVIES</a><a class="india-ott-live" href="https://www.airtelxstream.in/free" target="_blank" rel="noopener noreferrer">📺 TV / CHANNELS</a></div></article>
-        <article class="india-ott-card"><div class="india-ott-logo" style="color:#fff">TVF</div><h3>TVF Play</h3><p>Popular Indian comedy, drama and original web-series selections.</p><div class="india-ott-actions"><a class="india-ott-movies" href="https://tvfplay.com/" target="_blank" rel="noopener noreferrer">🎞️ WEB SERIES</a><a class="india-ott-live" href="https://tvfplay.com/" target="_blank" rel="noopener noreferrer">▶ WATCH</a></div></article>
-        <article class="india-ott-card"><div class="india-ott-logo" style="color:#f6b93b">SHEMAROO</div><h3>ShemarooMe</h3><p>Classic Indian movies, regional cinema, devotional and entertainment titles; free selection varies.</p><div class="india-ott-actions"><a class="india-ott-movies" href="https://www.shemaroome.com/" target="_blank" rel="noopener noreferrer">🎬 MOVIES</a><a class="india-ott-live" href="https://www.shemaroome.com/" target="_blank" rel="noopener noreferrer">▶ WATCH</a></div></article>
-        <article class="india-ott-card"><div class="india-ott-logo" style="color:#f45b67">DANGAL PLAY</div><h3>Dangal Play</h3><p>Indian TV serials, Bhojpuri and regional entertainment. Free availability varies by title.</p><div class="india-ott-actions"><a class="india-ott-movies" href="https://www.dangalplay.com/" target="_blank" rel="noopener noreferrer">🎞️ SHOWS</a><a class="india-ott-live" href="https://www.dangalplay.com/" target="_blank" rel="noopener noreferrer">▶ WATCH</a></div></article>
-        <article class="india-ott-card"><div class="india-ott-logo" style="color:#ff4b4b">YOUTUBE</div><h3>YouTube · Official Movies</h3><p>Movies and web series posted by official Indian studios and channels, plus live news.</p><div class="india-ott-actions"><a class="india-ott-movies" href="https://www.youtube.com/movies" target="_blank" rel="noopener noreferrer">🎬 MOVIES</a><a class="india-ott-live" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">🔴 LIVE</a></div></article>
-        <article class="india-ott-card"><div class="india-ott-logo" style="color:#ff6b6b">VI MOVIES & TV</div><h3>Vi Movies & TV</h3><p>Free and bundled content, including live TV; access depends on user eligibility and account.</p><div class="india-ott-actions"><a class="india-ott-movies" href="https://www.myvi.in/" target="_blank" rel="noopener noreferrer">🎬 ENTERTAINMENT</a><a class="india-ott-live" href="https://www.myvi.in/" target="_blank" rel="noopener noreferrer">📺 LIVE TV</a></div></article>
-      </div>
-      <p class="india-ott-note">Free catalogues, sign-in requirements and region eligibility may change. These buttons open official platforms; Jsports Network does not host OTT films, series or TV streams. Live TV links may open the provider’s web/app page rather than an embedded player.</p>
     </section>
 
     <section class="ott-hub" id="ottHub" aria-labelledby="ottHubTitle">
@@ -734,6 +764,7 @@ const categories=["সব চ্যানেল","Sports","Cricket","Football","
 let activeCategory="সব চ্যানেল";
 let playlistChannels=[];
 const PLAYLIST_STORAGE_KEY="jsports_network_saved_playlist_v1";
+const PLAYLIST_META_KEY="jsports_network_saved_playlist_meta_v1";
 const FAVORITES_STORAGE_KEY="jsports_network_favorites_v1";
 const RECENT_STORAGE_KEY="jsports_network_recent_v1";
 let favoriteChannels=[];
@@ -747,12 +778,33 @@ let activeStreamUrl="";
 const qualitySelect=document.getElementById("streamQuality");
 const lowBandwidthBtn=document.getElementById("lowBandwidthBtn");
 let lowBandwidthMode=false;
-try{lowBandwidthMode=localStorage.getItem("jsports_network_low_bandwidth_v1")==="1";}catch(e){}
+try{
+  const savedLowData=localStorage.getItem("jsports_network_low_bandwidth_v1");
+  // Phone-first default: conserve data on small screens unless user previously chose otherwise.
+  lowBandwidthMode=savedLowData===null ? (window.matchMedia("(max-width:760px)").matches) : savedLowData==="1";
+  if(savedLowData===null && lowBandwidthMode) localStorage.setItem("jsports_network_low_bandwidth_v1","1");
+}catch(e){lowBandwidthMode=window.matchMedia("(max-width:760px)").matches;}
 function updateLowBandwidthUI(){if(!lowBandwidthBtn)return;lowBandwidthBtn.classList.toggle("active",lowBandwidthMode);lowBandwidthBtn.setAttribute("aria-pressed",String(lowBandwidthMode));lowBandwidthBtn.textContent=lowBandwidthMode?"⚡ LOW DATA: ON":"⚡ LOW DATA: OFF";lowBandwidthBtn.title=lowBandwidthMode?"Low data mode ON: adaptive stream capped at up to 360p when available":"Turn on low data mode to limit adaptive HLS quality to around 360p";if(qualitySelect&&lowBandwidthMode)qualitySelect.disabled=true;}
 updateLowBandwidthUI();
 const grid=document.getElementById("channelGrid");
 const mobileChannelToggle=document.getElementById("mobileChannelToggle");
 const sidebar=document.querySelector(".sidebar");
+
+// Accessible mobile side-drawer navigation
+const mobileSidebarOpenBtn=document.getElementById("mobileSidebarOpen");
+const mobileSidebarBackdrop=document.getElementById("mobileSidebarBackdrop");
+function setMobileSidebar(open){
+ if(!sidebar||!mobileSidebarOpenBtn||!mobileSidebarBackdrop)return;
+ sidebar.classList.toggle("mobile-drawer-open",open);
+ mobileSidebarBackdrop.classList.toggle("is-visible",open);
+ document.body.classList.toggle("sidebar-open",open);
+ mobileSidebarOpenBtn.setAttribute("aria-expanded",String(open));
+ mobileSidebarOpenBtn.setAttribute("aria-label",open?"Close channel sidebar":"Open channel sidebar");
+ mobileSidebarOpenBtn.innerHTML=open?'✕<span class="mobile-menu-label">Close</span>':'⋮<span class="mobile-menu-label">Menu</span>';
+}
+if(mobileSidebarOpenBtn)mobileSidebarOpenBtn.addEventListener("click",()=>setMobileSidebar(!sidebar.classList.contains("mobile-drawer-open")));
+if(mobileSidebarBackdrop)mobileSidebarBackdrop.addEventListener("click",()=>setMobileSidebar(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setMobileSidebar(false)});
 if(mobileChannelToggle&&sidebar){
   mobileChannelToggle.addEventListener("click",()=>{
     const expanded=sidebar.classList.toggle("channels-expanded");
@@ -767,7 +819,7 @@ const video=document.getElementById("liveVideo");
 const playerScreen=document.getElementById("playerScreen");
 const volumeSlider=document.getElementById("volumeSlider");
 const volumeValue=document.getElementById("volumeValue");
-const savedVolume=Number(localStorage.getItem("jsports_network_volume_v1"));
+let savedVolume=0.8;try{const storedVolume=localStorage.getItem("jsports_network_volume_v1");if(storedVolume!==null)savedVolume=Number(storedVolume);}catch(e){}
 video.volume=Number.isFinite(savedVolume)&&savedVolume>=0&&savedVolume<=1?savedVolume:0.8;
 volumeSlider.value=Math.round(video.volume*100);
 volumeValue.textContent=volumeSlider.value+"%";
@@ -785,32 +837,40 @@ function showMessage(text,type="success"){
 function updateSavedPlaylistStatus(){
   const status=document.getElementById("savedPlaylistStatus");
   if(!status)return;
-  status.textContent=playlistChannels.length
-    ? playlistChannels.length+"টি Playlist channel এই browser-এ সংরক্ষিত আছে। Refresh করলেও থাকবে।"
-    : "এখনও কোনো Playlist সংরক্ষণ করা হয়নি।";
+  if(!playlistChannels.length){status.textContent="এখনও কোনো Playlist সংরক্ষণ করা হয়নি।";return;}
+  let meta={};try{meta=JSON.parse(localStorage.getItem(PLAYLIST_META_KEY)||"{}");}catch(e){}
+  const savedAt=meta.savedAt?new Date(meta.savedAt):null;
+  const timeText=savedAt&&!Number.isNaN(savedAt.getTime())?" · Saved: "+savedAt.toLocaleString():"";
+  const source=meta.source?" · "+meta.source:"";
+  status.textContent="✓ "+playlistChannels.length+"টি Playlist channel saved in this browser"+source+timeText+". Refresh করলেও থাকবে।";
 }
-function savePlaylistChannels(){
+function savePlaylistChannels(sourceName="Playlist"){
   try{
-    localStorage.setItem(PLAYLIST_STORAGE_KEY,JSON.stringify(playlistChannels));
+    const payload=JSON.stringify(playlistChannels);
+    localStorage.setItem(PLAYLIST_STORAGE_KEY,payload);
+    const meta={source:String(sourceName||"Playlist"),savedAt:new Date().toISOString(),count:playlistChannels.length};
+    localStorage.setItem(PLAYLIST_META_KEY,JSON.stringify(meta));
+    // Verify read-back instead of merely claiming success.
+    const check=localStorage.getItem(PLAYLIST_STORAGE_KEY);
+    if(check!==payload)throw new Error("Storage verification failed");
     updateSavedPlaylistStatus();
     return true;
   }catch(error){
     updateSavedPlaylistStatus();
-    showMessage("চ্যানেল যোগ হয়েছে, কিন্তু browser storage-এ সংরক্ষণ করা যায়নি। Browser storage space/settings পরীক্ষা করুন।","error");
+    showMessage("Playlist load হয়েছে, কিন্তু browser-এ স্থায়ীভাবে Save হয়নি। Storage/Privacy setting পরীক্ষা করুন; refresh করলে মুছে যেতে পারে।","error");
     return false;
   }
 }
 function restoreSavedPlaylist(){
   try{
     const saved=localStorage.getItem(PLAYLIST_STORAGE_KEY);
-    if(!saved)return;
-    const data=JSON.parse(saved);
-    if(Array.isArray(data)){
-      playlistChannels=data.filter(c=>c&&typeof c.name==="string"&&/^https?:\/\//i.test(c.streamUrl||"")&&c.isPlaylist===true);
+    if(saved){
+      const data=JSON.parse(saved);
+      if(Array.isArray(data))playlistChannels=data.filter(c=>c&&typeof c.name==="string"&&/^https?:\/\//i.test(c.streamUrl||"")&&c.isPlaylist===true);
     }
   }catch(error){
     playlistChannels=[];
-    try{localStorage.removeItem(PLAYLIST_STORAGE_KEY);}catch(ignore){}
+    try{localStorage.removeItem(PLAYLIST_STORAGE_KEY);localStorage.removeItem(PLAYLIST_META_KEY);}catch(ignore){}
   }
   updateSavedPlaylistStatus();
   if(playlistChannels.length){
@@ -965,7 +1025,17 @@ function playStream(channel){
   if(!src){showPlayerError("এই চ্যানেলের সরাসরি stream URL নেই।");return;}
   const isHls=/\.m3u8($|[?#])/i.test(src)||channel.isPlaylist;
   if(isHls && window.Hls && Hls.isSupported()){
-    hlsInstance=new Hls({enableWorker:true,capLevelToPlayerSize:true,startLevel:-1,abrEwmaDefaultEstimate:450000,abrBandWidthFactor:0.8,abrBandWidthUpFactor:0.7,manifestLoadingMaxRetry:3,levelLoadingMaxRetry:3});
+    hlsInstance=new Hls({
+      enableWorker:true,capLevelToPlayerSize:true,startLevel:-1,
+      // Prefer quick startup and modest buffering; avoid huge buffer memory on phones.
+      abrEwmaDefaultEstimate:lowBandwidthMode?250000:450000,
+      abrBandWidthFactor:0.78,abrBandWidthUpFactor:0.65,
+      maxBufferLength:lowBandwidthMode?12:20,maxMaxBufferLength:lowBandwidthMode?24:40,
+      maxBufferSize:lowBandwidthMode?18*1000*1000:40*1000*1000,
+      maxBufferHole:0.5,backBufferLength:lowBandwidthMode?8:20,
+      manifestLoadingMaxRetry:3,levelLoadingMaxRetry:4,
+      fragLoadingMaxRetry:4,fragLoadingRetryDelay:700,fragLoadingMaxRetryTimeout:8000
+    });
     hlsInstance.on(Hls.Events.MANIFEST_PARSED,()=>{availableHlsLevels=hlsInstance.levels||[];updateQualityOptions();document.getElementById("playerStatus").textContent="● STREAM READY";video.play().catch(()=>{setPlayerLoading(false);});updatePlayerButtons();});
     hlsInstance.on(Hls.Events.LEVELS_UPDATED,()=>{availableHlsLevels=hlsInstance.levels||[];updateQualityOptions();});
     hlsInstance.on(Hls.Events.ERROR,(event,data)=>{
@@ -1005,6 +1075,7 @@ function showPlayerError(text){
   updatePlayerButtons();
 }
 function selectChannel(channel){
+  setMobileSidebar(false);
   currentChannel=channel;
   recordRecentlyWatched(channel);
   document.querySelectorAll(".channel-card.selected").forEach(el=>el.classList.remove("selected"));
@@ -1197,7 +1268,7 @@ async function loadCombinedPlaylists(){
     if(!merged.length)throw new Error("কোনো stream পাওয়া যায়নি।");
     combinedPlaylistChannels=merged;
     playlistChannels=merged;
-    savePlaylistChannels();
+    savePlaylistChannels("Combined BD + India + Sports playlist");
     activeCategory="সব চ্যানেল";country.value="all";search.value="";
     makeCategories();render();updateSavedPlaylistStatus();
     download.disabled=false;
@@ -1248,10 +1319,10 @@ function normalizeCategory(group,name=""){
   return "General TV";
 }
 function addPlaylist(text,sourceName){
-  const parsed=parseM3U(text);
+  const parsed=parseM3U(text,sourceName||"M3U Playlist");
   if(!parsed.length){showMessage("Playlist পড়া হয়েছে, কিন্তু কোনো বৈধ HTTP/HTTPS channel stream পাওয়া যায়নি। M3U ফাইলের format পরীক্ষা করুন।","error");return;}
   playlistChannels=parsed;
-  const saved=savePlaylistChannels();
+  const saved=savePlaylistChannels(sourceName);
   activeCategory="সব চ্যানেল";makeCategories();country.value="Playlist";search.value="";render();
   if(saved)showMessage(sourceName+" থেকে "+parsed.length+"টি channel যোগ হয়েছে এবং এই browser-এ সংরক্ষিত হয়েছে। Refresh করলেও থাকবে।","success");
   document.getElementById("m3uPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -1272,8 +1343,8 @@ document.getElementById("loadUrlBtn").addEventListener("click",async()=>{
 document.getElementById("m3uFile").addEventListener("change",event=>{
   const file=event.target.files&&event.target.files[0];if(!file)return;
   const reader=new FileReader();
-  reader.onload=()=>addPlaylist(String(reader.result||""),file.name);
-  reader.onerror=()=>showMessage("ফাইলটি পড়া যায়নি। অন্য M3U ফাইল চেষ্টা করুন।","error");
+  reader.onload=()=>{addPlaylist(String(reader.result||""),file.name);event.target.value="";};
+  reader.onerror=()=>{showMessage("ফাইলটি পড়া যায়নি। অন্য M3U ফাইল চেষ্টা করুন।","error");event.target.value="";};
   reader.readAsText(file);
 });
 search.addEventListener("input",render);country.addEventListener("change",render);
@@ -1314,7 +1385,7 @@ qualitySelect.addEventListener("change",()=>{qualitySelect.dataset.userSelected=
 lowBandwidthBtn.addEventListener("click",()=>{lowBandwidthMode=!lowBandwidthMode;try{localStorage.setItem("jsports_network_low_bandwidth_v1",lowBandwidthMode?"1":"0");}catch(e){}updateLowBandwidthUI();if(hlsInstance&&availableHlsLevels.length){if(lowBandwidthMode){qualitySelect.value="auto";delete qualitySelect.dataset.userSelected;qualitySelect.disabled=true;}else{delete qualitySelect.dataset.userSelected;}applyQualitySetting();}else if(lowBandwidthMode){document.getElementById("playerText").textContent="Low Bandwidth Mode চালু। HLS stream হলে quality সর্বোচ্চ প্রায় 360p-এ সীমিত হবে; native বা fixed-quality stream-এ এই control প্রভাব ফেলতে পারে না।";}else{document.getElementById("playerText").textContent="Low Bandwidth Mode বন্ধ। Stream-এর quality স্বাভাবিক AUTO/Manual control-এ থাকবে।";}});
 document.getElementById("clearSavedPlaylistBtn").addEventListener("click",()=>{
   playlistChannels=[];
-  try{localStorage.removeItem(PLAYLIST_STORAGE_KEY);}catch(error){}
+  try{localStorage.removeItem(PLAYLIST_STORAGE_KEY);localStorage.removeItem(PLAYLIST_META_KEY);}catch(error){}
   country.value="all";search.value="";activeCategory="সব চ্যানেল";
   updateSavedPlaylistStatus();makeCategories();render();
   showMessage("এই browser থেকে সংরক্ষিত Playlist মুছে ফেলা হয়েছে।","success");
