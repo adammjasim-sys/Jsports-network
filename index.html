@@ -543,12 +543,13 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 @media(max-width:600px){.saved-channel-card{gap:6px;padding:8px!important}.saved-channel-actions{gap:3px}.saved-watch-btn,.saved-remove-btn{padding:6px 7px;font-size:10px}.saved-channel-card .highlight-logo{width:34px;height:34px;flex-shrink:0}}
 
 
-/* Mobile quick-access M3U upload button */
-.mobile-m3u-upload-shortcut{display:none}
+/* Use the same M3U file-upload control on PC and mobile; remove duplicate mobile shortcut. */
+.mobile-m3u-upload-shortcut{display:none!important}
+.m3u-file-picker{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:44px;padding:10px 14px;background:#e5091b;color:#fff;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;margin:7px 0;touch-action:manipulation}
+#m3uFile{display:block;width:100%;max-width:100%;box-sizing:border-box;font-size:12px;}
 @media(max-width:760px){
- .mobile-m3u-upload-shortcut{display:block;margin:10px 0;padding:10px;background:#111c2c;border:1px solid #34465f;border-radius:10px}
- .mobile-m3u-upload-btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;padding:11px 10px;background:linear-gradient(135deg,#ff5964,#d91e32);color:#fff;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;touch-action:manipulation}
- .mobile-m3u-upload-shortcut p{font-size:11px;color:#aebdd0;line-height:1.5;margin:7px 2px 0}
+ .m3u-file-picker{width:100%;min-height:48px;font-size:13px}
+ #m3uFile{width:100%;font-size:13px;min-height:42px}
 }
 
 </style>
@@ -595,12 +596,13 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none!important}}
 
 
-/* Mobile quick-access M3U upload button */
-.mobile-m3u-upload-shortcut{display:none}
+/* Use the same M3U file-upload control on PC and mobile; remove duplicate mobile shortcut. */
+.mobile-m3u-upload-shortcut{display:none!important}
+.m3u-file-picker{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:44px;padding:10px 14px;background:#e5091b;color:#fff;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;margin:7px 0;touch-action:manipulation}
+#m3uFile{display:block;width:100%;max-width:100%;box-sizing:border-box;font-size:12px;}
 @media(max-width:760px){
- .mobile-m3u-upload-shortcut{display:block;margin:10px 0;padding:10px;background:#111c2c;border:1px solid #34465f;border-radius:10px}
- .mobile-m3u-upload-btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;padding:11px 10px;background:linear-gradient(135deg,#ff5964,#d91e32);color:#fff;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;touch-action:manipulation}
- .mobile-m3u-upload-shortcut p{font-size:11px;color:#aebdd0;line-height:1.5;margin:7px 2px 0}
+ .m3u-file-picker{width:100%;min-height:48px;font-size:13px}
+ #m3uFile{width:100%;font-size:13px;min-height:42px}
 }
 
 </style>
@@ -673,12 +675,13 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
   .sidebar .channel-info h3{font-size:7.5px!important}
 }
 
-/* Mobile quick-access M3U upload button */
-.mobile-m3u-upload-shortcut{display:none}
+/* Use the same M3U file-upload control on PC and mobile; remove duplicate mobile shortcut. */
+.mobile-m3u-upload-shortcut{display:none!important}
+.m3u-file-picker{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:44px;padding:10px 14px;background:#e5091b;color:#fff;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;margin:7px 0;touch-action:manipulation}
+#m3uFile{display:block;width:100%;max-width:100%;box-sizing:border-box;font-size:12px;}
 @media(max-width:760px){
- .mobile-m3u-upload-shortcut{display:block;margin:10px 0;padding:10px;background:#111c2c;border:1px solid #34465f;border-radius:10px}
- .mobile-m3u-upload-btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;padding:11px 10px;background:linear-gradient(135deg,#ff5964,#d91e32);color:#fff;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;touch-action:manipulation}
- .mobile-m3u-upload-shortcut p{font-size:11px;color:#aebdd0;line-height:1.5;margin:7px 2px 0}
+ .m3u-file-picker{width:100%;min-height:48px;font-size:13px}
+ #m3uFile{width:100%;font-size:13px;min-height:42px}
 }
 
 </style>
@@ -743,12 +746,13 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 .saved-playlist-empty{grid-column:1/-1;border:1px dashed #333;border-radius:9px;padding:12px;color:#888;font-size:11px}
 @media(max-width:760px){.saved-playlist-channels{grid-template-columns:1fr;gap:7px}.saved-playlist-item{padding:9px}.saved-playlist-item .saved-playlist-name{font-size:11px}.saved-playlist-item button{min-height:38px;padding:8px 10px}}
 
-/* Mobile quick-access M3U upload button */
-.mobile-m3u-upload-shortcut{display:none}
+/* Use the same M3U file-upload control on PC and mobile; remove duplicate mobile shortcut. */
+.mobile-m3u-upload-shortcut{display:none!important}
+.m3u-file-picker{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:44px;padding:10px 14px;background:#e5091b;color:#fff;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;margin:7px 0;touch-action:manipulation}
+#m3uFile{display:block;width:100%;max-width:100%;box-sizing:border-box;font-size:12px;}
 @media(max-width:760px){
- .mobile-m3u-upload-shortcut{display:block;margin:10px 0;padding:10px;background:#111c2c;border:1px solid #34465f;border-radius:10px}
- .mobile-m3u-upload-btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;padding:11px 10px;background:linear-gradient(135deg,#ff5964,#d91e32);color:#fff;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;touch-action:manipulation}
- .mobile-m3u-upload-shortcut p{font-size:11px;color:#aebdd0;line-height:1.5;margin:7px 2px 0}
+ .m3u-file-picker{width:100%;min-height:48px;font-size:13px}
+ #m3uFile{width:100%;font-size:13px;min-height:42px}
 }
 
 </style>
@@ -1720,12 +1724,13 @@ renderActivity();
 .saved-playlist-channels.expanded{display:grid!important}
 @media(max-width:760px){.m3u-file-picker{width:100%;min-height:46px;font-size:13px}#m3uFile{font-size:12px}.saved-playlist-summary{width:100%}.saved-list-toggle{width:100%;min-height:38px}.saved-playlist-row{align-items:flex-start!important;gap:8px!important}.saved-playlist-channels.expanded{grid-template-columns:1fr!important}}
 
-/* Mobile quick-access M3U upload button */
-.mobile-m3u-upload-shortcut{display:none}
+/* Use the same M3U file-upload control on PC and mobile; remove duplicate mobile shortcut. */
+.mobile-m3u-upload-shortcut{display:none!important}
+.m3u-file-picker{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:44px;padding:10px 14px;background:#e5091b;color:#fff;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;margin:7px 0;touch-action:manipulation}
+#m3uFile{display:block;width:100%;max-width:100%;box-sizing:border-box;font-size:12px;}
 @media(max-width:760px){
- .mobile-m3u-upload-shortcut{display:block;margin:10px 0;padding:10px;background:#111c2c;border:1px solid #34465f;border-radius:10px}
- .mobile-m3u-upload-btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;padding:11px 10px;background:linear-gradient(135deg,#ff5964,#d91e32);color:#fff;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;touch-action:manipulation}
- .mobile-m3u-upload-shortcut p{font-size:11px;color:#aebdd0;line-height:1.5;margin:7px 2px 0}
+ .m3u-file-picker{width:100%;min-height:48px;font-size:13px}
+ #m3uFile{width:100%;font-size:13px;min-height:42px}
 }
 
 </style>
