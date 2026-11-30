@@ -558,6 +558,20 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
  #m3uFile{width:100%;font-size:13px;min-height:42px}
 }
 
+
+.movie-live-section{margin:26px 0 32px;padding:16px;background:linear-gradient(145deg,#171717,#0b0b0b);border:1px solid #302525;border-radius:14px}
+.movie-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.movie-service-card{display:flex;min-height:145px;flex-direction:column;gap:7px;padding:13px;border:1px solid #303030;border-radius:11px;background:#111;color:#eee;text-decoration:none;transition:.2s}
+.movie-service-card:hover{border-color:#a52a35;background:#1b1112;transform:translateY(-2px)}
+.movie-service-logo{font-size:19px;font-weight:900;letter-spacing:1px;color:#f5f5f5;padding:7px 0}
+.movie-service-card strong{font-size:13px}.movie-service-card small{color:#999;font-size:10px;line-height:1.5;flex:1}
+.movie-open{font-size:9px;font-weight:800;color:#ff6975;letter-spacing:.5px}
+.movie-playlist-wrap{border-top:1px solid #292929;padding-top:13px}
+.movie-playlist-wrap h3{font-size:13px;margin:0 0 6px}.movie-playlist-wrap p,.movie-disclaimer{font-size:10px;color:#999;line-height:1.6}
+#moviePlaylistGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(max-width:760px){.movie-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#moviePlaylistGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.movie-live-section{padding:10px}.movie-service-grid{gap:6px}.movie-service-card{min-height:130px;padding:9px}.movie-service-logo{font-size:15px}.movie-service-card strong{font-size:11px}.movie-service-card small{font-size:9px}}
+
 </style>
 
 <style id="mobile-easy-mode">
@@ -877,6 +891,7 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
     <a href="#home" class="active">Home</a>
     <a href="#livePlayer">Live TV</a>
     <a href="#featuredTitle">Featured</a>
+    <a href="#englishMovies">English Movies</a>
     <a href="#ottHub">OTT Apps</a>
     <a href="#m3uPanel">My Playlist</a>
   </nav>
@@ -968,6 +983,20 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
       <div id="m3uMessage" class="m3u-message" role="status" aria-live="polite"></div>
       <div class="saved-playlist-row"><div class="saved-playlist-summary"><strong>💾 SAVED PLAYLIST</strong><div id="savedPlaylistStatus" class="saved-playlist-status">এখনও কোনো Playlist সংরক্ষণ করা হয়নি।</div><button class="secondary-btn saved-list-toggle" id="toggleSavedPlaylistBtn" type="button" aria-expanded="false">VIEW CHANNELS (0)</button></div><button class="secondary-btn" id="clearSavedPlaylistBtn" type="button">CLEAR PLAYLIST</button></div>
       <div id="savedPlaylistChannels" class="saved-playlist-channels" aria-live="polite"></div>
+    </section>
+
+
+    <section class="movie-live-section highlight-section" id="englishMovies" aria-labelledby="englishMoviesTitle">
+      <div class="highlight-heading"><div><h2 id="englishMoviesTitle">🎬 ENGLISH MOVIES · FREE LIVE TV</h2><p>বৈধ Free movie/live-TV platform এবং আপনার M3U playlist থেকে Movie channel—এক জায়গায়। Official service নতুন tab-এ খুলবে।</p></div><span class="highlight-tag">MOVIES</span></div>
+      <div class="movie-service-grid">
+        <a class="movie-service-card" href="https://pluto.tv/" target="_blank" rel="noopener noreferrer"><span class="movie-service-logo">PLUTO TV</span><strong>Pluto TV</strong><small>Free live themed movie channels + on-demand (region-dependent)</small><span class="movie-open">OPEN OFFICIAL ↗</span></a>
+        <a class="movie-service-card" href="https://www.plex.tv/" target="_blank" rel="noopener noreferrer"><span class="movie-service-logo">PLEX</span><strong>Plex</strong><small>Free ad-supported movies and live channels (availability varies)</small><span class="movie-open">OPEN OFFICIAL ↗</span></a>
+        <a class="movie-service-card" href="https://www.tubi.tv/" target="_blank" rel="noopener noreferrer"><span class="movie-service-logo">TUBI</span><strong>Tubi</strong><small>Free movie library and live channels in supported regions</small><span class="movie-open">OPEN OFFICIAL ↗</span></a>
+        <a class="movie-service-card" href="https://www.therokuchannel.roku.com/" target="_blank" rel="noopener noreferrer"><span class="movie-service-logo">ROKU</span><strong>The Roku Channel</strong><small>Free movies, series and live channels where available</small><span class="movie-open">OPEN OFFICIAL ↗</span></a>
+        <a class="movie-service-card" href="https://play.xumo.com/" target="_blank" rel="noopener noreferrer"><span class="movie-service-logo">XUMO</span><strong>Xumo Play</strong><small>Free live entertainment and movie channels (region-dependent)</small><span class="movie-open">OPEN OFFICIAL ↗</span></a>
+      </div>
+      <div class="movie-playlist-wrap"><h3>📺 MOVIE CHANNELS FROM YOUR M3U</h3><p>আপনার Load করা M3U-তে Movie/Film/Cinema/Hollywood হিসেবে চিহ্নিত channel থাকলে এখানে দেখাবে। Channel click করলে main player-এ play হবে।</p><div class="highlight-grid" id="moviePlaylistGrid"></div></div>
+      <p class="movie-disclaimer">Free streaming service-এর channel list এবং region availability পরিবর্তন হয়। Official platform-এ দেখার জন্য link দেওয়া হয়েছে; direct stream/M3U link নয়।</p>
     </section>
 
     <section class="ott-hub" id="ottHub" aria-labelledby="ottHubTitle">
@@ -1487,8 +1516,26 @@ function renderHighlights(){
   else featuredGrid.innerHTML='<div class="highlight-empty">Featured channel এখনো পাওয়া যায়নি।</div>';
 }
 
+
+function renderMovieChannels(){
+  const movieGrid=document.getElementById("moviePlaylistGrid");
+  if(!movieGrid)return;
+  const all=[...channels,...playlistChannels];
+  const movieChannels=all.filter(c=>{
+    const text=((c.category||"")+" "+(c.groupTitle||"")+" "+(c.name||"")).toLowerCase();
+    return c.category==="Movies"||/\b(movie|movies|film|films|cinema|hollywood)\b/.test(text);
+  });
+  movieGrid.innerHTML="";
+  if(movieChannels.length){
+    movieChannels.slice(0,30).forEach(c=>movieGrid.appendChild(makeHighlightCard(c,"featured")));
+  }else{
+    movieGrid.innerHTML='<div class="highlight-empty">এখনো Movie channel পাওয়া যায়নি। M3U Playlist Load করুন অথবা M3U-তে movie/film/cinema group-title থাকা channel ব্যবহার করুন।</div>';
+  }
+}
+
 function render(){
   renderHighlights();
+  renderMovieChannels();
   const q=search.value.toLowerCase().trim(),selectedCountry=country.value;
   const all=[...channels,...playlistChannels];
   const results=all.map((c,index)=>({...c,index})).filter(c=>{
