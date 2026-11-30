@@ -297,35 +297,41 @@ button,a,select,input{touch-action:manipulation}
   .player-screen{max-height: min(68vw,650px)}
 }
 @media(max-width:760px){
-  .topbar{position:sticky;top:0;height:58px;padding:0 12px;z-index:120}
+  .topbar{position:sticky;top:0;height:58px;padding:0 7px;z-index:120}
   .topbar-brand{gap:8px}.brand-text h1{font-size:12px}.brand-text small{font-size:6px;letter-spacing:.7px}
   .topbar-right{gap:0}.login-link{min-height:36px;display:flex;align-items:center;padding:8px 10px;font-size:8px}
   .app-layout{display:flex;flex-direction:column;min-height:0}
   /* Keep channel picker above the player on phones; it scrolls independently. */
   .sidebar{order:0;position:relative;top:auto;width:100%;height:auto;max-height:43vh;min-height:0;overflow-y:auto;overflow-x:hidden;border-right:0;border-top:0;border-bottom:1px solid #292929;padding:12px 12px 14px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-  .main-content{order:1;width:100%;padding:12px 11px 24px;overflow:hidden}
-  .sidebar-head{margin-bottom:10px}.side-search input{height:42px;font-size:13px}.side-country{min-height:40px;font-size:12px;margin-bottom:10px}
-  .category-bar{gap:7px;padding-bottom:11px}.cat-btn{min-height:36px;padding:8px 11px;font-size:10px}
-  .side-list-heading{margin:12px 2px 8px}
-  .channel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  .channel-card{position:relative;padding:9px 7px;min-height:62px;gap:4px}
-  .card-top{gap:7px;padding-right:23px}.logo{width:34px;height:34px;flex-basis:34px;font-size:9px}
-  .channel-info h3{font-size:11px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
-  .meta{font-size:8px}.channel-label{margin-left:41px;font-size:8px}
+  .main-content{order:0;min-width:0;width:100%;padding:6px 5px 20px;overflow:hidden}
+  .sidebar-head{margin:3px 0 6px;gap:3px}.sidebar-head strong{font-size:8px;letter-spacing:.2px}.sidebar-head small{font-size:7px}.side-count{font-size:7px;padding:3px 4px}
+  .side-search{margin-bottom:5px}.side-search input{height:32px;font-size:10px;padding:6px 5px 6px 24px}.side-search span{left:7px;top:9px;font-size:10px}
+  .side-country{min-height:32px;font-size:9px;margin-bottom:6px;padding:6px 4px;border-radius:7px}
+  .category-bar{gap:3px;padding-bottom:5px}.cat-btn{min-height:28px;padding:5px 4px;font-size:7px;border-radius:5px}
+  .side-list-heading{margin:7px 1px 5px}.side-list-heading strong{font-size:8px}.side-list-heading .total{font-size:7px}
+  .channel-grid{grid-template-columns:1fr;gap:3px}
+  .channel-card{position:relative;padding:5px 3px;min-height:45px;gap:3px;border-radius:5px}
+  .card-top{gap:4px;padding-right:17px}.logo{width:24px;height:24px;flex-basis:24px;font-size:7px}
+  .channel-info h3{font-size:8px;white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+  .meta{font-size:6px}.channel-label{margin-left:27px;font-size:6px}
+  .favorite-toggle{width:18px;height:18px;right:2px;top:2px;font-size:12px}
   .favorite-toggle{width:28px;height:28px;right:4px;top:4px;font-size:16px}
-  .hero{min-height:190px;padding:22px 17px;margin-bottom:14px}
+  .hero{display:none;min-height:190px;padding:22px 17px;margin-bottom:14px}
   .hero h2{font-size:clamp(23px,7vw,30px);line-height:1.1}.hero p{font-size:11px;max-width:75%;line-height:1.55}
   .hero-ball{right:3%;top:23%;font-size:clamp(52px,16vw,78px)}
   .hero-bottom{left:17px;right:17px;bottom:10px;font-size:6px}
-  .player{margin-bottom:17px;border-radius:9px}
-  .player-head{padding:10px 11px;gap:8px}.player-title{font-size:11px}
-  .player-tools{width:100%;gap:7px}.player-tools label{font-size:8px}.player-tools select{flex:1;min-width:0;width:auto;padding:9px;font-size:10px}
+  .mobile-m3u-upload-shortcut{display:block;margin:0 0 6px;padding:5px;background:#111;border:1px solid #333;border-radius:6px}
+  .mobile-m3u-upload-btn{display:flex;min-height:35px;align-items:center;justify-content:center;padding:5px;background:#e5091b;color:white;border-radius:5px;font-size:9px;font-weight:800;text-align:center;cursor:pointer}
+  .mobile-m3u-upload-shortcut #m3uFile{display:block;width:100%;box-sizing:border-box;min-height:37px;margin-top:4px;padding:4px;font-size:8px;background:#171717;color:#eee;border:1px solid #333;border-radius:5px}
+  .player{margin-bottom:8px;border-radius:6px}
+  .player-head{padding:6px 5px;gap:4px}.player-title{font-size:8px}
+  .player-tools{width:100%;gap:3px}.player-tools label{font-size:6px}.player-tools select{flex:1;min-width:0;width:auto;padding:4px;font-size:7px}.low-bandwidth-btn{padding:4px 5px;font-size:6px}
   .live-status{font-size:8px;white-space:nowrap}
   .player-screen{width:100%;aspect-ratio:16/9;min-height:0;max-height:none;padding:0}
   #liveVideo{width:100%;height:100%;max-height:none;object-fit:contain}
-  .player-content{padding:15px;max-width:100%}.player-content h3{font-size:15px}.player-content p{font-size:10px;line-height:1.55}
-  .player-controls{padding:9px;gap:7px}.player-control-btn{min-height:40px;padding:9px 10px;font-size:9px}
-  .player-control-hint{width:100%;font-size:9px}.player-note{font-size:9px;padding:9px 11px}
+  .player-content{padding:5px;max-width:100%}.player-content h3{font-size:8px}.player-content p{font-size:7px;line-height:1.35}.player-icon{width:26px;height:26px;font-size:10px;margin-bottom:4px}
+  .player-controls{padding:4px;gap:3px}.player-control-btn{min-height:28px;padding:4px 5px;font-size:6px}
+  .player-control-hint{width:100%;font-size:6px}.player-note{font-size:6px;padding:4px 5px}.volume-control{gap:3px}.volume-control input{max-width:48px}
   .highlight-section{margin:19px 0 22px}.highlight-heading{align-items:flex-start}.highlight-heading h2{font-size:16px}.highlight-heading p{font-size:9px}
   .highlight-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
   .highlight-card{min-height:59px;padding:9px;gap:7px}.highlight-logo{width:34px;height:34px;flex-basis:34px}
@@ -761,7 +767,7 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 <style id="mobile-m3u-upload-fix">
 /* Mobile/desktop M3U file upload fix */
 #m3uPanel .m3u-file-picker{display:flex!important;width:100%;min-height:48px;align-items:center;justify-content:center;box-sizing:border-box;padding:12px 14px;margin:8px 0;background:#e5091b;color:#fff;border-radius:8px;font-weight:800;font-size:13px;text-align:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#m3uPanel #m3uFile{display:block!important;width:100%;max-width:100%;min-height:44px;box-sizing:border-box;padding:8px;font-size:13px;color:#ddd;background:#151515;border:1px solid #333;border-radius:7px;cursor:pointer}
+#m3uPanel #m3uFile{display:none!important;width:100%;max-width:100%;min-height:44px;box-sizing:border-box;padding:8px;font-size:13px;color:#ddd;background:#151515;border:1px solid #333;border-radius:7px;cursor:pointer}
 #m3uPanel #m3uFile::file-selector-button{min-height:34px;margin-right:8px;padding:6px 10px;border:0;border-radius:5px;background:#292929;color:#fff;font-weight:700;cursor:pointer}
 #m3uPanel .m3u-paste-box #m3uPasteText{display:block;width:100%;min-height:150px;box-sizing:border-box;font-size:13px;touch-action:manipulation}
 #m3uPanel .m3u-paste-box .field-row{display:flex;gap:8px;flex-wrap:wrap}
@@ -770,6 +776,48 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
  #m3uPanel .m3u-paste-box #m3uPasteText{min-height:170px}
  #m3uPanel .m3u-paste-box .field-row button{flex:1;min-width:130px;min-height:44px}
 }
+</style>
+
+
+<style id="final-mobile-layout-and-upload-country-fix">
+.mobile-m3u-upload-shortcut{display:block!important;margin:0 0 10px;padding:8px;background:#111;border:1px solid #333;border-radius:8px}
+.mobile-m3u-upload-btn{display:flex;min-height:42px;align-items:center;justify-content:center;padding:10px;background:#e5091b;color:#fff;border-radius:6px;font-size:12px;font-weight:800;text-align:center;cursor:pointer}
+.mobile-m3u-upload-shortcut #m3uFile{display:block!important;width:100%;box-sizing:border-box;min-height:42px;margin-top:6px;padding:6px;font-size:12px;background:#171717;color:#eee;border:1px solid #333;border-radius:6px}
+#m3uPanel #m3uFile{display:none!important}
+@media(max-width:760px){
+ .app-layout{display:grid!important;grid-template-columns:minmax(105px,34vw) minmax(0,1fr)!important;grid-template-rows:calc(100dvh - 58px)!important;align-items:stretch!important;min-height:0!important;height:calc(100dvh - 58px)!important;overflow:hidden!important;gap:0!important}
+ .sidebar{grid-column:1!important;grid-row:1!important;position:relative!important;top:auto!important;width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:6px 4px!important;border:0!important;border-right:1px solid #2a2a2a!important}
+ .main-content{grid-column:2!important;grid-row:1!important;display:block!important;width:100%!important;min-width:0!important;max-width:none!important;height:100%!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;padding:5px!important;margin:0!important}
+ .mobile-m3u-upload-shortcut{display:block!important;margin:0 0 5px!important;padding:4px!important}
+ .mobile-m3u-upload-btn{font-size:8px!important;min-height:30px!important;padding:5px!important}
+ .mobile-m3u-upload-shortcut #m3uFile{min-height:34px!important;font-size:8px!important;padding:3px!important;margin-top:3px!important}
+ .hero{display:none!important}
+ .player{margin:0 0 7px!important;border-radius:5px!important}
+ .player-head{padding:5px!important}.player-title{font-size:8px!important}
+ .player-tools{display:flex!important;flex-wrap:wrap!important;gap:3px!important}
+ .player-tools label{font-size:6px!important}.player-tools select{min-width:0!important;flex:1!important;font-size:7px!important;padding:3px!important}
+ .low-bandwidth-btn{font-size:6px!important;padding:3px!important}
+ .player-screen{aspect-ratio:16/9!important;min-height:0!important;max-height:none!important}
+ .player-controls{display:grid!important;grid-template-columns:1fr 1fr!important;gap:3px!important;padding:3px!important}
+ .player-control-btn{min-height:25px!important;font-size:6px!important;padding:3px!important}
+ .volume-control{grid-column:1/-1!important;width:100%!important;min-width:0!important;font-size:6px!important}
+ .volume-control input{width:42px!important}.player-control-hint{font-size:5px!important}
+ .player-note{font-size:6px!important;padding:3px!important}
+ .sidebar .channel-grid{grid-template-columns:1fr!important;gap:3px!important}
+ .sidebar .channel-card{display:flex!important;flex-direction:row!important;min-height:39px!important;padding:3px!important;gap:3px!important}
+ .sidebar .card-top{gap:3px!important;padding-right:14px!important}
+ .sidebar .logo{width:20px!important;height:20px!important;flex:0 0 20px!important}
+ .sidebar .channel-info h3{font-size:7px!important;line-height:1.15!important}
+ .sidebar .meta{font-size:5px!important}.sidebar .channel-label{display:none!important}
+ .sidebar .favorite-toggle{width:15px!important;height:15px!important;font-size:9px!important}
+ .sidebar-head strong,.side-list-heading strong{font-size:7px!important}
+ .sidebar-head small,.side-count{display:none!important}
+ .side-search input{height:30px!important;font-size:9px!important;padding:4px 4px 4px 22px!important}
+ .side-country{font-size:8px!important;min-height:28px!important;padding:4px!important}
+ .cat-btn{font-size:6px!important;min-height:24px!important;padding:3px!important}
+ .category-bar{gap:2px!important}
+}
+@media(max-width:390px){.app-layout{grid-template-columns:minmax(95px,35vw) minmax(0,1fr)!important}.main-content{padding:4px!important}}
 </style>
 
 </head>
@@ -811,8 +859,9 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
       <div class="hero-bottom"><span>SPORTS • NEWS • ENTERTAINMENT</span><span>01 / JSPORTS</span></div>
     </section>
     <div class="mobile-m3u-upload-shortcut">
-      <label for="m3uFile" class="mobile-m3u-upload-btn">📂 মোবাইল থেকে M3U ফাইল আপলোড করুন</label>
-      <p>ফোনের Files / Downloads থেকে আপনার .m3u বা .m3u8 ফাইল বেছে নিন।</p>
+      <label for="m3uFile" class="mobile-m3u-upload-btn">📂 M3U ফাইল নির্বাচন / আপলোড করুন</label>
+      <input id="m3uFile" type="file" accept=".m3u,.m3u8,.txt,audio/x-mpegurl,application/vnd.apple.mpegurl,application/x-mpegURL,text/plain">
+      <p>ফোনের Files / Downloads থেকে ফাইল নির্বাচন করুন। ফাইল পড়া হলে চ্যানেল তালিকায় যুক্ত হবে।</p>
     </div>
 
     <section class="player" id="livePlayer">
@@ -854,7 +903,7 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
       </div>
       <div class="m3u-grid">
         <div class="m3u-box"><h3>🌐 OPTION 1 — M3U URL</h3><div class="field-row"><input id="m3uUrl" type="url" placeholder="https://example.com/playlist.m3u"><button class="primary-btn" id="loadUrlBtn" type="button">LOAD URL</button></div><p>CORS বন্ধ থাকলে URL লোড নাও হতে পারে। সে ক্ষেত্রে File Upload ব্যবহার করুন।</p></div>
-        <div class="m3u-box"><h3>📁 OPTION 2 — UPLOAD FILE</h3><label class="m3u-file-picker" for="m3uFile">📂 M3U FILE SELECT / LOAD</label><input id="m3uFile" type="file" accept=".m3u,.m3u8,.txt,audio/x-mpegurl,application/vnd.apple.mpegurl,application/x-mpegURL,text/plain"><p>Mobile বা Computer—দুটো থেকেই .m3u / .m3u8 ফাইল নির্বাচন করুন।</p></div>
+        <div class="m3u-box"><h3>📁 OPTION 2 — UPLOAD FILE</h3><label class="m3u-file-picker" for="m3uFile">📂 M3U FILE SELECT / LOAD</label><p>Mobile বা Computer—দুটো থেকেই .m3u / .m3u8 ফাইল নির্বাচন করুন।</p></div>
       </div>
       <div class="m3u-box m3u-paste-box" style="margin-top:12px">
         <h3>📝 OPTION 3 — PASTE M3U TEXT / LINK</h3>
@@ -1120,7 +1169,7 @@ async function restoreSavedPlaylist(){
     }catch(error){playlistChannels=[];}
   }
   updateSavedPlaylistStatus();
-  if(playlistChannels.length){combinedPlaylistChannels=playlistChannels.slice();const download=document.getElementById("downloadCombinedBtn");if(download)download.disabled=false;makeCategories();render();}
+  if(playlistChannels.length){combinedPlaylistChannels=playlistChannels.slice();refreshPlaylistCountryOptions();const download=document.getElementById("downloadCombinedBtn");if(download)download.disabled=false;makeCategories();render();}
 }
 function channelKey(channel){
   return [channel.name||"",channel.streamUrl||channel.url||""].join("|");
@@ -1462,7 +1511,10 @@ function parseM3U(text,sourceName="M3U Playlist",sourceCountry="Playlist",forceS
       if(/^https?:\/\//i.test(line)){
         const group=current.group||sourceName;
         const category=forceSports?classifySportsCategory(group,current.name):normalizeCategory(group,current.name);
-        parsed.push({name:current.name,short:current.short,category,country:sourceCountry,url:"",type:"stream",streamUrl:line,logo:current.logo,color:"#247b72",isPlaylist:true,playlistSource:sourceName,groupTitle:group});
+        const isoCountry=(current.country||"").trim().toUpperCase();
+        const countryNames={BD:"বাংলাদেশ",BANGLADESH:"বাংলাদেশ",IN:"ভারত",IND:"ভারত",INDIA:"ভারত",PK:"পাকিস্তান",PAK:"পাকিস্তান",US:"যুক্তরাষ্ট্র",USA:"যুক্তরাষ্ট্র",GB:"যুক্তরাজ্য",UK:"যুক্তরাজ্য",AE:"সংযুক্ত আরব আমিরাত",UAE:"সংযুক্ত আরব আমিরাত",CA:"কানাডা",AU:"অস্ট্রেলিয়া",JP:"জাপান",KR:"দক্ষিণ কোরিয়া",CN:"চীন",RU:"রাশিয়া",BR:"ব্রাজিল",FR:"ফ্রান্স",DE:"জার্মানি",ES:"স্পেন",IT:"ইতালি",TR:"তুরস্ক",SA:"সৌদি আরব",EG:"মিশর",ID:"ইন্দোনেশিয়া",MY:"মালয়েশিয়া",TH:"থাইল্যান্ড",PH:"ফিলিপাইন",SG:"সিঙ্গাপুর",NZ:"নিউজিল্যান্ড",ZA:"দক্ষিণ আফ্রিকা"};
+        const detectedCountry=countryNames[isoCountry]||current.country||sourceCountry||"আন্তর্জাতিক";
+        parsed.push({name:current.name,short:current.short,category,country:detectedCountry,url:"",type:"stream",streamUrl:line,logo:current.logo,color:"#247b72",isPlaylist:true,playlistSource:sourceName,groupTitle:group});
       }
       current=null;
     }
@@ -1568,10 +1620,22 @@ function normalizeCategory(group,name=""){
   if(g.includes("entertain"))return "Entertainment";
   return "General TV";
 }
+function refreshPlaylistCountryOptions(){
+  const known=new Set([...channels,...playlistChannels].map(c=>c.country).filter(Boolean));
+  const builtins=["বাংলাদেশ","ভারত","পাকিস্তান","আন্তর্জাতিক"];
+  const current=country.value||"all";
+  country.innerHTML='<option value="all">🌍 সব দেশ</option>';
+    [...new Set([...builtins,...known])].sort((a,b)=>a.localeCompare(b,"bn")).forEach(name=>{
+      const opt=document.createElement("option");opt.value=name;opt.textContent="🌐 "+name;country.appendChild(opt);
+    });
+  const playlistOpt=document.createElement("option");playlistOpt.value="Playlist";playlistOpt.textContent="📂 M3U Playlist সব";country.appendChild(playlistOpt);
+  if([...country.options].some(o=>o.value===current))country.value=current;else country.value="all";
+}
 async function addPlaylist(text,sourceName){
   const parsed=parseM3U(text,sourceName||"M3U Playlist");
   if(!parsed.length){showMessage("Playlist পড়া হয়েছে, কিন্তু কোনো বৈধ HTTP/HTTPS channel stream পাওয়া যায়নি। M3U ফাইলের format পরীক্ষা করুন।","error");return;}
   playlistChannels=parsed;
+  refreshPlaylistCountryOptions();
   const saved=await savePlaylistChannels(sourceName);
   activeCategory="সব চ্যানেল";makeCategories();country.value="Playlist";search.value="";render();
   if(saved)showMessage(sourceName+" থেকে "+parsed.length+"টি channel যোগ হয়েছে এবং এই browser-এ সংরক্ষিত হয়েছে। Refresh করলেও থাকবে।","success");
