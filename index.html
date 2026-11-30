@@ -757,6 +757,21 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 
 </style>
 
+
+<style id="mobile-m3u-upload-fix">
+/* Mobile/desktop M3U file upload fix */
+#m3uPanel .m3u-file-picker{display:flex!important;width:100%;min-height:48px;align-items:center;justify-content:center;box-sizing:border-box;padding:12px 14px;margin:8px 0;background:#e5091b;color:#fff;border-radius:8px;font-weight:800;font-size:13px;text-align:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#m3uPanel #m3uFile{display:block!important;width:100%;max-width:100%;min-height:44px;box-sizing:border-box;padding:8px;font-size:13px;color:#ddd;background:#151515;border:1px solid #333;border-radius:7px;cursor:pointer}
+#m3uPanel #m3uFile::file-selector-button{min-height:34px;margin-right:8px;padding:6px 10px;border:0;border-radius:5px;background:#292929;color:#fff;font-weight:700;cursor:pointer}
+#m3uPanel .m3u-paste-box #m3uPasteText{display:block;width:100%;min-height:150px;box-sizing:border-box;font-size:13px;touch-action:manipulation}
+#m3uPanel .m3u-paste-box .field-row{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){
+ #m3uPanel #m3uFile{min-height:48px;font-size:13px}
+ #m3uPanel .m3u-paste-box #m3uPasteText{min-height:170px}
+ #m3uPanel .m3u-paste-box .field-row button{flex:1;min-width:130px;min-height:44px}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar">
@@ -839,7 +854,7 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
       </div>
       <div class="m3u-grid">
         <div class="m3u-box"><h3>🌐 OPTION 1 — M3U URL</h3><div class="field-row"><input id="m3uUrl" type="url" placeholder="https://example.com/playlist.m3u"><button class="primary-btn" id="loadUrlBtn" type="button">LOAD URL</button></div><p>CORS বন্ধ থাকলে URL লোড নাও হতে পারে। সে ক্ষেত্রে File Upload ব্যবহার করুন।</p></div>
-        <div class="m3u-box"><h3>📁 OPTION 2 — UPLOAD FILE</h3><label class="m3u-file-picker" for="m3uFile">📂 M3U FILE SELECT / LOAD</label><input id="m3uFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl"><p>Mobile বা Computer—দুটো থেকেই .m3u / .m3u8 ফাইল নির্বাচন করুন।</p></div>
+        <div class="m3u-box"><h3>📁 OPTION 2 — UPLOAD FILE</h3><label class="m3u-file-picker" for="m3uFile">📂 M3U FILE SELECT / LOAD</label><input id="m3uFile" type="file" accept=".m3u,.m3u8,.txt,audio/x-mpegurl,application/vnd.apple.mpegurl,application/x-mpegURL,text/plain"><p>Mobile বা Computer—দুটো থেকেই .m3u / .m3u8 ফাইল নির্বাচন করুন।</p></div>
       </div>
       <div class="m3u-box m3u-paste-box" style="margin-top:12px">
         <h3>📝 OPTION 3 — PASTE M3U TEXT / LINK</h3>
@@ -1593,12 +1608,27 @@ document.getElementById("loadPasteBtn").addEventListener("click",async()=>{
   finally{btn.disabled=false;btn.textContent="LOAD PASTED PLAYLIST";}
 });
 document.getElementById("clearPasteBtn").addEventListener("click",()=>{document.getElementById("m3uPasteText").value="";showMessage("Paste box পরিষ্কার করা হয়েছে।","success");});
-document.getElementById("m3uFile").addEventListener("change",event=>{
-  const file=event.target.files&&event.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=()=>{addPlaylist(String(reader.result||""),file.name);event.target.value="";};
-  reader.onerror=()=>{showMessage("ফাইলটি পড়া যায়নি। অন্য M3U ফাইল চেষ্টা করুন।","error");event.target.value="";};
-  reader.readAsText(file);
+document.getElementById("m3uFile").addEventListener("change",async event=>{
+  const input=event.currentTarget;
+  const file=input.files&&input.files[0];
+  if(!file)return;
+  showMessage("📂 "+file.name+" ফাইল পড়া হচ্ছে...","success");
+  try{
+    let text;
+    if(typeof file.text==="function"){text=await file.text();}
+    else{
+      text=await new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onload=()=>resolve(String(reader.result||""));
+        reader.onerror=()=>reject(reader.error||new Error("File read error"));
+        reader.readAsText(file);
+      });
+    }
+    if(!String(text||"").trim())throw new Error("Empty file");
+    await addPlaylist(text,file.name);
+  }catch(error){
+    showMessage("ফাইলটি পড়া যায়নি বা খালি। .m3u/.m3u8 playlist ফাইল আবার নির্বাচন করুন।","error");
+  }finally{input.value="";}
 });
 search.addEventListener("input",render);country.addEventListener("change",render);
 // Native media events keep loading, status and custom controls in sync.
@@ -1703,43 +1733,3 @@ renderActivity();
 </script>
 </body>
 </html>
-<style id="sidebar-player-always-side-by-side">
-/* Keep channel sidebar and large player visible together at all viewport sizes */
-@media(max-width:760px){
-  .app-layout{display:grid!important;grid-template-columns:minmax(110px,34vw) minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:start!important;gap:0!important}
-  .sidebar{display:block!important;visibility:visible!important;position:sticky!important;grid-column:1!important;grid-row:1!important;top:58px!important;transform:none!important;left:auto!important;right:auto!important;width:auto!important;max-width:none!important;height:calc(100dvh - 58px)!important;max-height:calc(100dvh - 58px)!important;overflow-y:auto!important;z-index:5!important}
-  .main-content{display:block!important;visibility:visible!important;grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important;max-width:none!important}
-  .mobile-sidebar-open,.mobile-sidebar-backdrop,.mobile-channel-toggle{display:none!important}
-  body.sidebar-open{overflow:auto!important}
-  .sidebar.mobile-drawer-open{transform:none!important}
-}
-@media(max-width:390px){.app-layout{grid-template-columns:minmax(100px,33vw) minmax(0,1fr)!important}.sidebar{padding-left:3px!important;padding-right:3px!important}}
-
-/* Final cascade override: Saved Playlist list stays collapsed until the VIEW button is pressed. */
-#m3uFile{display:block;width:100%;max-width:100%;font-size:12px}
-.m3u-file-picker{display:flex;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;background:#e5091b;color:#fff;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;margin:7px 0}
-.saved-playlist-summary{display:flex;flex-direction:column;gap:6px;min-width:0}
-.saved-list-toggle{align-self:flex-start;min-height:32px}
-.saved-playlist-channels{display:none!important}
-.saved-playlist-channels.expanded{display:grid!important}
-@media(max-width:760px){.m3u-file-picker{width:100%;min-height:46px;font-size:13px}#m3uFile{font-size:12px}.saved-playlist-summary{width:100%}.saved-list-toggle{width:100%;min-height:38px}.saved-playlist-row{align-items:flex-start!important;gap:8px!important}.saved-playlist-channels.expanded{grid-template-columns:1fr!important}}
-
-/* Use the same M3U file-upload control on PC and mobile; remove duplicate mobile shortcut. */
-.mobile-m3u-upload-shortcut{display:none!important}
-.m3u-file-picker{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:44px;padding:10px 14px;background:#e5091b;color:#fff;border-radius:8px;font-weight:800;font-size:13px;cursor:pointer;margin:7px 0;touch-action:manipulation}
-#m3uFile{display:block;width:100%;max-width:100%;box-sizing:border-box;font-size:12px;}
-@media(max-width:760px){
- .m3u-file-picker{width:100%;min-height:48px;font-size:13px}
- #m3uFile{width:100%;font-size:13px;min-height:42px}
-}
-
-
-/* M3U text paste controls: mobile-friendly sizing */
-#m3uPasteText{font-size:13px;touch-action:manipulation}
-#m3uPanel .m3u-paste-box .field-row{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:760px){#m3uPasteText{min-height:170px;font-size:13px}#m3uPanel .m3u-paste-box .field-row button{flex:1;min-width:130px;min-height:44px}}
-
-</style>
-#m3uPasteText{font-size:13px;touch-action:manipulation}
-#m3uPanel .m3u-paste-box .field-row{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:760px){#m3uPasteText{min-height:170px;font-size:13px}#m3uPanel .m3u-paste-box .field-row button{flex:1;min-width:130px;min-height:44px}}
