@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adammjasim-sys.github.io/Jsports-network/sitemap.xml
