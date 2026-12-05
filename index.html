@@ -924,6 +924,17 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 @media(max-width:390px){@media(max-width:760px){.app-layout{grid-template-columns:minmax(98px,36vw) minmax(0,1fr)!important}.main-content{padding:4px!important}}}
 @media(min-width:761px){.mobile-quick-m3u{display:none!important}}
 </style>
+
+<style id="visible-brand-intro">
+.brand-intro{display:flex;align-items:center;gap:13px;margin:0 0 12px;padding:13px 15px;border:1px solid #343943;border-left:3px solid #e5091b;border-radius:10px;background:linear-gradient(110deg,#171a21,#0d0f14);color:#fff}
+.brand-intro-logo{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(140deg,#ff3444,#a90012);font-size:15px;font-weight:900;letter-spacing:.5px}
+.brand-intro-copy{min-width:0}
+.brand-intro-copy h2{margin:0 0 4px;font-size:clamp(14px,2vw,20px);line-height:1.2;letter-spacing:.7px;font-weight:900}
+.brand-intro-copy p{margin:0 0 4px;color:#ff7882;font-size:clamp(8px,1.1vw,11px);font-weight:800;letter-spacing:.7px}
+.brand-intro-copy span{display:block;color:#aaa;font-size:10px;line-height:1.4}
+@media(max-width:760px){.brand-intro{gap:8px;margin:0 0 8px;padding:8px;border-radius:7px}.brand-intro-logo{width:30px;height:30px;flex-basis:30px;border-radius:7px;font-size:11px}.brand-intro-copy h2{font-size:11px;letter-spacing:.3px}.brand-intro-copy p{font-size:7px;letter-spacing:.2px}.brand-intro-copy span{font-size:7px}}
+</style>
+
 </head>
 <body>
 <header class="topbar">
@@ -957,6 +968,14 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
   </aside>
 
   <main class="main-content" id="home">
+    <section class="brand-intro" aria-labelledby="brandIntroTitle">
+      <div class="brand-intro-logo" aria-hidden="true">JS</div>
+      <div class="brand-intro-copy">
+        <h2 id="brandIntroTitle">JSPORTS NETWORK</h2>
+        <p>SPORTS • CRICKET • FOOTBALL • LIVE TV</p>
+        <span>Official channel links & your personal M3U playlist player</span>
+      </div>
+    </section>
     <section class="hero">
       <div class="hero-shade"></div>
       <div class="hero-copy"><span class="hero-label">WELCOME TO JSPORTS NETWORK</span><h2>YOUR WORLD OF<br><em>LIVE SPORTS & TV</em></h2><p>ক্রিকেট, ফুটবল, আন্তর্জাতিক সংবাদ, বিনোদন ও পছন্দের টিভি প্ল্যাটফর্ম—সব এক জায়গায়।</p><a class="hero-button" href="#livePlayer">▶ WATCH LIVE</a></div>
