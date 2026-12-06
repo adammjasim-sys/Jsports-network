@@ -617,6 +617,21 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 @media(max-width:760px){.movie-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#moviePlaylistGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:450px){.movie-live-section{padding:10px}.movie-service-grid{gap:6px}.movie-service-card{min-height:130px;padding:9px}.movie-service-logo{font-size:15px}.movie-service-card strong{font-size:11px}.movie-service-card small{font-size:9px}}
 
+
+/* JSPORTS ADMIN LOGIN */
+.login-link{border:0;cursor:pointer;font-family:inherit}
+.admin-auth-overlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.78);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:18px}
+.admin-auth-overlay.open{display:flex}
+.admin-auth-card{width:min(100%,410px);background:#111820;border:1px solid #3b414b;border-radius:16px;padding:23px;box-shadow:0 25px 80px #000b}
+.admin-auth-card h2{font-size:19px;margin:0 0 7px}.admin-auth-card p{font-size:12px;line-height:1.65;color:#aab3bf;margin:0 0 17px}
+.admin-auth-card label{display:block;font-size:11px;color:#cbd2dc;margin:12px 0 6px}
+.admin-auth-card input{width:100%;background:#080d14;border:1px solid #343d49;border-radius:8px;color:#fff;padding:12px}
+.admin-auth-actions{display:flex;gap:9px;margin-top:16px}.admin-auth-actions button{flex:1;border:0;border-radius:8px;padding:11px;cursor:pointer;font-weight:800;font-size:11px}
+#adminAuthSubmit{background:#e5091b;color:#fff}#adminAuthClose,#adminLogout{background:#293442;color:#fff}
+#adminAuthMessage{display:none;margin-top:12px;padding:10px;border-radius:8px;background:#202a36;color:#dce5ef;font-size:11px;line-height:1.5}
+#adminAuthMessage.show{display:block}#adminAuthMessage.error{background:#3b2025;color:#ffc5ca}#adminAuthMessage.success{background:#15352d;color:#aaf0d2}
+.admin-session-label{display:none;color:#9ce8c8;font-size:10px}
+
 </style>
 
 <style id="mobile-easy-mode">
@@ -965,7 +980,7 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
     <a href="#ottHub">OTT Apps</a>
     <a href="#m3uPanel">My Playlist</a>
   </nav>
-  <div class="topbar-right"><span class="secure-label">● OFFICIAL LINKS</span><a class="login-link" href="#m3uPanel">MY PLAYLIST</a></div>
+  <div class="topbar-right"><span class="secure-label">● OFFICIAL LINKS</span><button class="login-link" id="adminLoginOpen" type="button">ADMIN LOGIN</button></div>
 </header>
 
 <div class="mobile-sidebar-backdrop" id="mobileSidebarBackdrop" aria-hidden="true"></div>
@@ -2050,6 +2065,78 @@ renderActivity();
   // A query switch is available for TV browsers that report unusual screen sizes: append ?tv=1.
 })();
 
+</script>
+
+<div class="admin-auth-overlay" id="adminAuthOverlay" role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle">
+  <div class="admin-auth-card">
+    <h2 id="adminAuthTitle">Jsports Network Admin</h2>
+    <p>শুধু অনুমোদিত Admin অ্যাকাউন্ট দিয়ে প্রবেশ করুন। নতুন অ্যাকাউন্ট তৈরির অপশন এখানে নেই।</p>
+    <form id="adminAuthForm">
+      <label for="adminEmail">Admin Email</label>
+      <input id="adminEmail" type="email" autocomplete="username" value="adamm.jasim@gmail.com" required>
+      <label for="adminPassword">Password</label>
+      <input id="adminPassword" type="password" autocomplete="current-password" required>
+      <div class="admin-auth-actions">
+        <button id="adminAuthSubmit" type="submit">LOGIN</button>
+        <button id="adminAuthClose" type="button">CLOSE</button>
+      </div>
+    </form>
+    <div id="adminAuthMessage" role="status" aria-live="polite"></div>
+    <div class="admin-auth-actions" id="adminSignedInActions" style="display:none">
+      <button id="adminLogout" type="button">LOG OUT</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const SUPABASE_URL='https://vfcmzvtofozwdpxrnubu.supabase.co';
+  const SUPABASE_KEY='sb_publishable_srqCGw2cm7-O1HeJEyQphg_ZBdhla2G';
+  const ADMIN_UID='148d9bb6-ea46-4602-99a6-026ded406266';
+  const overlay=document.getElementById('adminAuthOverlay');
+  const form=document.getElementById('adminAuthForm');
+  const email=document.getElementById('adminEmail');
+  const password=document.getElementById('adminPassword');
+  const msg=document.getElementById('adminAuthMessage');
+  const submit=document.getElementById('adminAuthSubmit');
+  const logout=document.getElementById('adminLogout');
+  const signedActions=document.getElementById('adminSignedInActions');
+  const openBtn=document.getElementById('adminLoginOpen');
+  if(!window.supabase||!openBtn||!overlay)return;
+  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  function message(text,type){msg.textContent=text;msg.className='show '+(type||'');}
+  function show(){overlay.classList.add('open');msg.className='';}
+  function hide(){overlay.classList.remove('open');}
+  function setAdmin(user){
+    const allowed=!!user&&user.id===ADMIN_UID;
+    openBtn.textContent=allowed?'ADMIN ACCOUNT':'ADMIN LOGIN';
+    form.style.display=allowed?'none':'block';
+    signedActions.style.display=allowed?'flex':'none';
+    if(allowed)message('Admin হিসেবে সফলভাবে Login হয়েছে।','success');
+    return allowed;
+  }
+  openBtn.addEventListener('click',async function(){
+    show();
+    const {data}=await client.auth.getUser();
+    if(data&&data.user&&!setAdmin(data.user)){
+      await client.auth.signOut();
+      message('এই অ্যাকাউন্টের Admin অনুমতি নেই।','error');
+    }
+  });
+  document.getElementById('adminAuthClose').addEventListener('click',hide);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)hide();});
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();submit.disabled=true;submit.textContent='PLEASE WAIT…';
+    const {data,error}=await client.auth.signInWithPassword({email:email.value.trim(),password:password.value});
+    submit.disabled=false;submit.textContent='LOGIN';
+    if(error){message('Login হয়নি। Email ও Password যাচাই করুন; Invitation গ্রহণ করে Password সেট করা হয়েছে কি না নিশ্চিত করুন।','error');return;}
+    password.value='';
+    if(!setAdmin(data.user)){await client.auth.signOut();message('এই অ্যাকাউন্টটি Admin হিসেবে অনুমোদিত নয়।','error');return;}
+  });
+  logout.addEventListener('click',async function(){await client.auth.signOut();setAdmin(null);password.value='';message('আপনি Logout করেছেন।');});
+  client.auth.getUser().then(({data})=>{if(data&&data.user&&data.user.id===ADMIN_UID)openBtn.textContent='ADMIN ACCOUNT';});
+})();
 </script>
 </body>
 </html>
