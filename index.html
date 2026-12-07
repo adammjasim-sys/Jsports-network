@@ -2154,15 +2154,26 @@ renderActivity();
     message('নতুন পাসওয়ার্ড সফলভাবে সেট হয়েছে। এখন Admin Login করুন।','success');
     await client.auth.signOut();
   });
+  function showPasswordRecovery(){
+    overlay.classList.add('open');
+    form.style.display='none';
+    resetForm.style.display='block';
+    signedActions.style.display='none';
+    message('নতুন পাসওয়ার্ড দিন এবং Confirm করুন।','success');
+  }
   client.auth.onAuthStateChange((event,session)=>{
-    if(event==='PASSWORD_RECOVERY'){
-      overlay.classList.add('open');
-      form.style.display='none';
-      resetForm.style.display='block';
-      signedActions.style.display='none';
-      message('নতুন পাসওয়ার্ড দিন এবং Confirm করুন।','success');
-    }
+    if(event==='PASSWORD_RECOVERY') showPasswordRecovery();
   });
+  // Also handle recovery links when the auth event fires before the listener is attached.
+  (async()=>{
+    const recoveryHash=window.location.hash||'';
+    const recoveryQuery=window.location.search||'';
+    if(/type=recovery/i.test(recoveryHash)||/type=recovery/i.test(recoveryQuery)){
+      const {data,error}=await client.auth.getSession();
+      if(data&&data.session&&!error) showPasswordRecovery();
+      else message('Recovery link-এর session পাওয়া যায়নি। Gmail থেকে সর্বশেষ Reset Password link আবার খুলুন।','error');
+    }
+  })();
   form.addEventListener('submit',async function(e){
     e.preventDefault();submit.disabled=true;submit.textContent='PLEASE WAIT…';
     const {data,error}=await client.auth.signInWithPassword({email:email.value.trim(),password:password.value});
