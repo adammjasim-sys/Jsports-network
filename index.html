@@ -2117,7 +2117,10 @@ renderActivity();
   const signedActions=document.getElementById('adminSignedInActions');
   const openBtn=document.getElementById('adminLoginOpen');
   if(!window.supabase||!openBtn||!overlay)return;
-  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  // Handle recovery URLs ourselves so hash, PKCE code, and token-hash links all work.
+  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+    auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:false,flowType:'pkce'}
+  });
   function message(text,type){msg.textContent=text;msg.className='show '+(type||'');}
   function show(){overlay.classList.add('open');msg.className='';}
   function hide(){overlay.classList.remove('open');}
@@ -2161,17 +2164,72 @@ renderActivity();
     signedActions.style.display='none';
     message('নতুন পাসওয়ার্ড দিন এবং Confirm করুন।','success');
   }
+  let recoveryFormShown=false;
+  function showPasswordRecovery(){
+    if(recoveryFormShown)return;
+    recoveryFormShown=true;
+    overlay.classList.add('open');
+    form.style.display='none';
+    resetForm.style.display='block';
+    signedActions.style.display='none';
+    password.value='';
+    message('নতুন পাসওয়ার্ড দিন এবং Confirm করুন।','success');
+    setTimeout(()=>newPassword.focus(),100);
+  }
+  function cleanRecoveryUrl(){
+    try{
+      const url=new URL(window.location.href);
+      ['code','type','token_hash','error','error_code','error_description'].forEach(key=>url.searchParams.delete(key));
+      window.history.replaceState({},document.title,url.pathname+(url.search||''));
+      if(window.location.hash)window.history.replaceState({},document.title,url.pathname+(url.search||''));
+    }catch(e){}
+  }
   client.auth.onAuthStateChange((event,session)=>{
-    if(event==='PASSWORD_RECOVERY') showPasswordRecovery();
+    if(event==='PASSWORD_RECOVERY')showPasswordRecovery();
   });
-  // Also handle recovery links when the auth event fires before the listener is attached.
-  (async()=>{
-    const recoveryHash=window.location.hash||'';
-    const recoveryQuery=window.location.search||'';
-    if(/type=recovery/i.test(recoveryHash)||/type=recovery/i.test(recoveryQuery)){
+  // Supports Supabase implicit links (#access_token), PKCE links (?code), and token-hash links.
+  (async function detectRecoveryLink(){
+    const query=new URLSearchParams(window.location.search);
+    const hash=new URLSearchParams((window.location.hash||'').replace(/^#/,''));
+    const type=query.get('type')||hash.get('type')||'';
+    const tokenHash=query.get('token_hash')||hash.get('token_hash');
+    const code=query.get('code');
+    const accessToken=hash.get('access_token')||query.get('access_token');
+    const refreshToken=hash.get('refresh_token')||query.get('refresh_token');
+    const hasRecoveryMarker=type.toLowerCase()==='recovery';
+    const hasAuthError=query.has('error')||hash.has('error');
+    if(hasAuthError){
+      const detail=query.get('error_description')||hash.get('error_description')||query.get('error')||hash.get('error');
+      overlay.classList.add('open');
+      message('Recovery link গ্রহণ করা যায়নি: '+(detail?decodeURIComponent(detail.replace(/\\+/g,' ')):'লিংকটি মেয়াদোত্তীর্ণ বা ইতিমধ্যে ব্যবহার করা হয়েছে। Gmail থেকে নতুন Reset Password link নিন।'),'error');
+      return;
+    }
+    if(!hasRecoveryMarker&&!tokenHash&&!code&&!(accessToken&&refreshToken))return;
+    try{
+      let result=null;
+      if(tokenHash&&hasRecoveryMarker){
+        result=await client.auth.verifyOtp({token_hash:tokenHash,type:'recovery'});
+      }else if(code){
+        result=await client.auth.exchangeCodeForSession(code);
+      }else if(accessToken&&refreshToken){
+        result=await client.auth.setSession({access_token:accessToken,refresh_token:refreshToken});
+      }else{
+        result=await client.auth.getSession();
+      }
+      if(result&&result.error)throw result.error;
       const {data,error}=await client.auth.getSession();
-      if(data&&data.session&&!error) showPasswordRecovery();
-      else message('Recovery link-এর session পাওয়া যায়নি। Gmail থেকে সর্বশেষ Reset Password link আবার খুলুন।','error');
+      if(error)throw error;
+      if(data&&data.session){
+        showPasswordRecovery();
+        cleanRecoveryUrl();
+      }else{
+        throw new Error('Supabase session পাওয়া যায়নি।');
+      }
+    }catch(error){
+      overlay.classList.add('open');
+      form.style.display='block';
+      resetForm.style.display='none';
+      message('Recovery link কাজ করেনি: '+(error&&error.message?error.message:'লিংকটি মেয়াদোত্তীর্ণ বা ব্যবহৃত হয়েছে। Gmail থেকে নতুন Reset Password link খুলুন।'),'error');
     }
   })();
   form.addEventListener('submit',async function(e){
