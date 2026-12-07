@@ -2081,6 +2081,16 @@ renderActivity();
         <button id="adminAuthClose" type="button">CLOSE</button>
       </div>
     </form>
+    <form id="adminPasswordResetForm" style="display:none">
+      <label for="adminNewPassword">New Password</label>
+      <input id="adminNewPassword" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="adminConfirmPassword">Confirm New Password</label>
+      <input id="adminConfirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+      <div class="admin-auth-actions">
+        <button id="adminSaveNewPassword" type="submit">SAVE NEW PASSWORD</button>
+        <button id="adminCancelPasswordReset" type="button">CLOSE</button>
+      </div>
+    </form>
     <div id="adminAuthMessage" role="status" aria-live="polite"></div>
     <div class="admin-auth-actions" id="adminSignedInActions" style="display:none">
       <button id="adminLogout" type="button">LOG OUT</button>
@@ -2096,6 +2106,9 @@ renderActivity();
   const ADMIN_UID='148d9bb6-ea46-4602-99a6-026ded406266';
   const overlay=document.getElementById('adminAuthOverlay');
   const form=document.getElementById('adminAuthForm');
+  const resetForm=document.getElementById('adminPasswordResetForm');
+  const newPassword=document.getElementById('adminNewPassword');
+  const confirmPassword=document.getElementById('adminConfirmPassword');
   const email=document.getElementById('adminEmail');
   const password=document.getElementById('adminPassword');
   const msg=document.getElementById('adminAuthMessage');
@@ -2125,7 +2138,31 @@ renderActivity();
     }
   });
   document.getElementById('adminAuthClose').addEventListener('click',hide);
+  document.getElementById('adminCancelPasswordReset').addEventListener('click',hide);
   overlay.addEventListener('click',e=>{if(e.target===overlay)hide();});
+  resetForm.addEventListener('submit',async function(e){
+    e.preventDefault();
+    if(newPassword.value.length<8){message('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।','error');return;}
+    if(newPassword.value!==confirmPassword.value){message('দুটি পাসওয়ার্ড মিলছে না।','error');return;}
+    const save=document.getElementById('adminSaveNewPassword');
+    save.disabled=true;save.textContent='SAVING…';
+    const {error}=await client.auth.updateUser({password:newPassword.value});
+    save.disabled=false;save.textContent='SAVE NEW PASSWORD';
+    if(error){message('পাসওয়ার্ড পরিবর্তন হয়নি: '+error.message,'error');return;}
+    newPassword.value='';confirmPassword.value='';
+    resetForm.style.display='none';form.style.display='block';
+    message('নতুন পাসওয়ার্ড সফলভাবে সেট হয়েছে। এখন Admin Login করুন।','success');
+    await client.auth.signOut();
+  });
+  client.auth.onAuthStateChange((event,session)=>{
+    if(event==='PASSWORD_RECOVERY'){
+      overlay.classList.add('open');
+      form.style.display='none';
+      resetForm.style.display='block';
+      signedActions.style.display='none';
+      message('নতুন পাসওয়ার্ড দিন এবং Confirm করুন।','success');
+    }
+  });
   form.addEventListener('submit',async function(e){
     e.preventDefault();submit.disabled=true;submit.textContent='PLEASE WAIT…';
     const {data,error}=await client.auth.signInWithPassword({email:email.value.trim(),password:password.value});
