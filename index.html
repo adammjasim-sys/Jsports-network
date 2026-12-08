@@ -1887,14 +1887,88 @@ function refreshPlaylistCountryOptions(){
   const playlistOpt=document.createElement("option");playlistOpt.value="Playlist";playlistOpt.textContent="📂 M3U Playlist সব";country.appendChild(playlistOpt);
   if([...country.options].some(o=>o.value===current))country.value=current;else country.value="all";
 }
+async function uploadM3UToSupabase(rawText,sourceName,parsedChannels){
+  const client=window.jsportsSupabase;
+  if(!client)throw new Error("Supabase connection is not ready. Refresh and try again.");
+  const {data:userData,error:userError}=await client.auth.getUser();
+  if(userError||!userData||!userData.user||userData.user.id!=="148d9bb6-ea46-4602-99a6-026ded406266"){
+    throw new Error("M3U ফাইল স্থায়ীভাবে Save করতে Admin Login করুন।");
+  }
+  const safeName=String(sourceName||"playlist.m3u").replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,100)||"playlist.m3u";
+  const unique=(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2));
+  const storagePath=unique+"-"+safeName;
+  const {error:uploadError}=await client.storage.from("m3u-playlists").upload(storagePath,new Blob([rawText],{type:"audio/x-mpegurl"}),{contentType:"audio/x-mpegurl",upsert:false});
+  if(uploadError)throw new Error("Supabase Storage upload failed: "+uploadError.message);
+  let playlistId=null;
+  try{
+    const {data:playlist,error:playlistError}=await client.from("playlists").insert({
+      name:safeName,original_filename:String(sourceName||safeName),storage_path:storagePath,
+      channel_count:parsedChannels.length,status:"processing"
+    }).select("id").single();
+    if(playlistError)throw playlistError;
+    playlistId=playlist.id;
+    for(let i=0;i<parsedChannels.length;i+=400){
+      const rows=parsedChannels.slice(i,i+400).map(c=>({
+        playlist_id:playlistId,name:c.name,stream_url:c.streamUrl,
+        logo_url:c.logo||null,country:c.country||null,category:c.category||null,
+        group_title:c.groupTitle||null,tvg_name:c.name||null
+      }));
+      const {error:channelError}=await client.from("channels").insert(rows);
+      if(channelError)throw channelError;
+    }
+    const {error:readyError}=await client.from("playlists").update({status:"ready",channel_count:parsedChannels.length}).eq("id",playlistId);
+    if(readyError)throw readyError;
+    return {id:playlistId,path:storagePath,count:parsedChannels.length};
+  }catch(error){
+    if(playlistId)await client.from("playlists").delete().eq("id",playlistId);
+    await client.storage.from("m3u-playlists").remove([storagePath]);
+    throw error;
+  }
+}
+async function loadCloudM3UPlaylists(client){
+  try{
+    const {data:files,error:fileError}=await client.from("playlists").select("id,name,original_filename,created_at,channel_count,status").eq("status","ready").order("created_at",{ascending:false});
+    if(fileError)throw fileError;
+    if(!files||!files.length)return;
+    const cloudChannels=[];
+    for(const file of files){
+      let offset=0,rows=[];
+      while(true){
+        const {data:batch,error}=await client.from("channels").select("name,stream_url,logo_url,country,category,group_title,tvg_name,tvg_id").eq("playlist_id",file.id).order("created_at",{ascending:true}).range(offset,offset+999);
+        if(error)throw error;
+        rows=rows.concat(batch||[]);
+        if(!batch||batch.length<1000)break;
+        offset+=1000;
+      }
+      rows.forEach(c=>{
+        if(!c.stream_url)return;
+        cloudChannels.push({name:c.name||c.tvg_name||"TV Channel",short:(c.name||"TV").slice(0,8).toUpperCase(),category:c.category||"General TV",country:c.country||"আন্তর্জাতিক",url:"",type:"stream",streamUrl:c.stream_url,logo:c.logo_url||"",color:"#247b72",isPlaylist:true,playlistSource:file.original_filename||file.name,groupTitle:c.group_title||c.category||""});
+      });
+    }
+    const local=Array.isArray(playlistChannels)?playlistChannels:[];
+    const seen=new Set(cloudChannels.map(c=>c.streamUrl));
+    playlistChannels=cloudChannels.concat(local.filter(c=>c&&c.streamUrl&&!seen.has(c.streamUrl)));
+    combinedPlaylistChannels=playlistChannels.slice();
+    refreshPlaylistCountryOptions();makeCategories();render();updateSavedPlaylistStatus();
+    const status=document.getElementById("savedPlaylistStatus");
+    if(status)status.textContent="✓ Supabase-এ "+files.length+"টি M3U ফাইল এবং "+cloudChannels.length+"টি channel স্থায়ীভাবে সংরক্ষিত আছে। সব ডিভাইসে দেখা যাবে।";
+  }catch(error){
+    console.error("Could not load cloud M3U playlists:",error);
+    showMessage("Supabase থেকে সংরক্ষিত M3U ফাইল লোড করা যায়নি: "+error.message,"error");
+  }
+}
 async function addPlaylist(text,sourceName){
   const parsed=parseM3U(text,sourceName||"M3U Playlist");
   if(!parsed.length){showMessage("Playlist পড়া হয়েছে, কিন্তু কোনো বৈধ HTTP/HTTPS channel stream পাওয়া যায়নি। M3U ফাইলের format পরীক্ষা করুন।","error");return;}
-  playlistChannels=parsed;
+  let cloudSaved;
+  try{cloudSaved=await uploadM3UToSupabase(text,sourceName,parsed);}
+  catch(error){showMessage(error.message||"Supabase-এ Playlist Save করা যায়নি।","error");return;}
+  const existing=new Set(playlistChannels.map(c=>c&&c.streamUrl).filter(Boolean));
+  playlistChannels=playlistChannels.concat(parsed.filter(c=>!existing.has(c.streamUrl)));
   refreshPlaylistCountryOptions();
-  const saved=await savePlaylistChannels(sourceName);
+  await savePlaylistChannels(sourceName);
   activeCategory="সব চ্যানেল";makeCategories();country.value="Playlist";search.value="";render();
-  if(saved)showMessage(sourceName+" থেকে "+parsed.length+"টি channel যোগ হয়েছে এবং এই browser-এ সংরক্ষিত হয়েছে। Refresh করলেও থাকবে।","success");
+  showMessage("✓ "+sourceName+" থেকে "+parsed.length+"টি channel এবং সম্পূর্ণ M3U ফাইল Supabase-এ স্থায়ীভাবে Save হয়েছে। মোট "+playlistChannels.length+"টি channel।","success");
   document.getElementById("m3uPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 document.getElementById("loadUrlBtn").addEventListener("click",async()=>{
@@ -2121,6 +2195,8 @@ renderActivity();
   const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
     auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:false,flowType:'pkce'}
   });
+  window.jsportsSupabase=client;
+  if(typeof loadCloudM3UPlaylists==="function")loadCloudM3UPlaylists(client);
   function message(text,type){msg.textContent=text;msg.className='show '+(type||'');}
   function show(){overlay.classList.add('open');msg.className='';}
   function hide(){overlay.classList.remove('open');}
