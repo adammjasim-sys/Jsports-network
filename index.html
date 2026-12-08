@@ -2089,7 +2089,7 @@ document.getElementById("clearSavedPlaylistBtn").addEventListener("click",()=>{
   updateSavedPlaylistStatus();makeCategories();render();
   showMessage("এই browser থেকে সংরক্ষিত Playlist মুছে ফেলা হয়েছে।","success");
 });
-restoreSavedPlaylist();
+window.jsportsLocalPlaylistReady=restoreSavedPlaylist();
 restoreActivity();
 startAutomaticPlaylistRefresh();
 makeCategories();render();
@@ -2196,7 +2196,7 @@ renderActivity();
     auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:false,flowType:'pkce'}
   });
   window.jsportsSupabase=client;
-  if(typeof loadCloudM3UPlaylists==="function")loadCloudM3UPlaylists(client);
+  if(typeof loadCloudM3UPlaylists==="function")Promise.resolve(window.jsportsLocalPlaylistReady).then(()=>loadCloudM3UPlaylists(client));
   function message(text,type){msg.textContent=text;msg.className='show '+(type||'');}
   function show(){overlay.classList.add('open');msg.className='';}
   function hide(){overlay.classList.remove('open');}
