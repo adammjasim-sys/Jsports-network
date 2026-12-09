@@ -625,7 +625,7 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 .admin-auth-card{width:min(100%,410px);background:#111820;border:1px solid #3b414b;border-radius:16px;padding:23px;box-shadow:0 25px 80px #000b}
 .admin-auth-card h2{font-size:19px;margin:0 0 7px}.admin-auth-card p{font-size:12px;line-height:1.65;color:#aab3bf;margin:0 0 17px}
 .admin-auth-card label{display:block;font-size:11px;color:#cbd2dc;margin:12px 0 6px}
-.admin-auth-card input{width:100%;background:#080d14;border:1px solid #343d49;border-radius:8px;color:#fff;padding:12px}
+.admin-auth-card input{width:100%;background:#080d14;border:1px solid #343d49;border-radius:8px;color:#fff;padding:12px}\n.admin-forgot-link{display:block;margin:9px 0 2px auto;padding:0;border:0;background:none;color:#ff737d;font-size:11px;text-decoration:underline;cursor:pointer}
 .admin-auth-actions{display:flex;gap:9px;margin-top:16px}.admin-auth-actions button{flex:1;border:0;border-radius:8px;padding:11px;cursor:pointer;font-weight:800;font-size:11px}
 #adminAuthSubmit{background:#e5091b;color:#fff}#adminAuthClose,#adminLogout{background:#293442;color:#fff}
 #adminAuthMessage{display:none;margin-top:12px;padding:10px;border-radius:8px;background:#202a36;color:#dce5ef;font-size:11px;line-height:1.5}
@@ -2186,7 +2186,7 @@ renderActivity();
   const email=document.getElementById('adminEmail');
   const password=document.getElementById('adminPassword');
   const msg=document.getElementById('adminAuthMessage');
-  const submit=document.getElementById('adminAuthSubmit');
+  const submit=document.getElementById('adminAuthSubmit');\n  const forgot=document.getElementById('adminForgotPassword');
   const logout=document.getElementById('adminLogout');
   const signedActions=document.getElementById('adminSignedInActions');
   const openBtn=document.getElementById('adminLoginOpen');
@@ -2216,7 +2216,7 @@ renderActivity();
       message('এই অ্যাকাউন্টের Admin অনুমতি নেই।','error');
     }
   });
-  document.getElementById('adminAuthClose').addEventListener('click',hide);
+  document.getElementById('adminAuthClose').addEventListener('click',hide);\n  forgot.addEventListener('click',async function(){\n    const address=email.value.trim();\n    if(!address){message('আগে Admin Email লিখুন।','error');email.focus();return;}\n    forgot.disabled=true;forgot.textContent='SENDING…';\n    const redirectTo=window.location.origin+window.location.pathname;\n    const {error}=await client.auth.resetPasswordForEmail(address,{redirectTo});\n    forgot.disabled=false;forgot.textContent='Forgot Password? / পাসওয়ার্ড ভুলে গেছেন?';\n    if(error){message('Reset email পাঠানো যায়নি: '+error.message,'error');return;}\n    message('Password reset link আপনার Gmail-এ পাঠানো হয়েছে। Inbox ও Spam folder দেখুন। লিংকটি খুলে নতুন password দিন।','success');\n  });
   document.getElementById('adminCancelPasswordReset').addEventListener('click',hide);
   overlay.addEventListener('click',e=>{if(e.target===overlay)hide();});
   resetForm.addEventListener('submit',async function(e){
