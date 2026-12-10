@@ -2101,6 +2101,7 @@ document.getElementById("toggleSavedPlaylistBtn").addEventListener("click",()=>{
   const container=document.getElementById("savedPlaylistChannels"),button=document.getElementById("toggleSavedPlaylistBtn");
   const expanded=container.dataset.expanded==="true";
   container.dataset.expanded=String(!expanded);container.classList.toggle("expanded",!expanded);
+  renderSavedPlaylistChannels();
   button.setAttribute("aria-expanded",String(!expanded));button.textContent=(expanded?"VIEW CHANNELS (":"HIDE CHANNELS (")+playlistChannels.length+")";
 });
 document.getElementById("clearSavedPlaylistBtn").addEventListener("click",()=>{
