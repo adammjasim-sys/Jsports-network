@@ -1773,6 +1773,13 @@ grid.addEventListener("click",event=>{
 function normalizePlaylistCountry(rawCountry,channelName="",groupTitle="",sourceCountry=""){
   const aliases={BD:"বাংলাদেশ",BANGLADESH:"বাংলাদেশ",IN:"ভারত",IND:"ভারত",INDIA:"ভারত",PK:"পাকিস্তান",PAK:"পাকিস্তান",PAKISTAN:"পাকিস্তান",US:"যুক্তরাষ্ট্র",USA:"যুক্তরাষ্ট্র","UNITED STATES":"যুক্তরাষ্ট্র",GB:"যুক্তরাজ্য",UK:"যুক্তরাজ্য","UNITED KINGDOM":"যুক্তরাজ্য",AE:"সংযুক্ত আরব আমিরাত",UAE:"সংযুক্ত আরব আমিরাত",CA:"কানাডা",AU:"অস্ট্রেলিয়া",JP:"জাপান",KR:"দক্ষিণ কোরিয়া",CN:"চীন",RU:"রাশিয়া",BR:"ব্রাজিল",FR:"ফ্রান্স",DE:"জার্মানি",ES:"স্পেন",IT:"ইতালি",TR:"তুরস্ক",SA:"সৌদি আরব",EG:"মিশর",ID:"ইন্দোনেশিয়া",MY:"মালয়েশিয়া",TH:"থাইল্যান্ড",PH:"ফিলিপাইন",SG:"সিঙ্গাপুর",NZ:"নিউজিল্যান্ড",ZA:"দক্ষিণ আফ্রিকা","INTERNATIONAL":"আন্তর্জাতিক","WORLD":"আন্তর্জাতিক","GLOBAL":"আন্তর্জাতিক"};
   const clean=v=>String(v||"").trim(),raw=clean(rawCountry),upper=raw.toUpperCase();
+  // Collapse combined-country and continent/region labels so they never appear as fake countries.
+  if(raw.includes("/")){
+    if(/^ভারত\s*\//.test(raw))return "ভারত";
+    if(/^অস্ট্রেলিয়া\s*\//.test(raw))return "অস্ট্রেলিয়া";
+    return "আন্তর্জাতিক";
+  }
+  if(["এশিয়া","উত্তর ও মধ্য আমেরিকা","দক্ষিণ আমেরিকা","ইউরোপ","আফ্রিকা","মধ্যপ্রাচ্য"].includes(raw))return "আন্তর্জাতিক";
   if(raw&&raw!=="Playlist"&&raw!=="M3U Playlist"&&raw!=="Unknown")return aliases[upper]||raw;
   const clues=(clean(groupTitle)+" "+clean(channelName)+" "+clean(sourceCountry)).toUpperCase();
   const rules=[
@@ -1911,6 +1918,8 @@ function normalizeCategory(group,name=""){
   return "General TV";
 }
 function refreshPlaylistCountryOptions(){
+  // Normalize legacy static and saved channel labels before building the country menu.
+  [...channels,...playlistChannels].forEach(c=>{if(c&&typeof c==="object")c.country=normalizePlaylistCountry(c.country,c.name,c.groupTitle||c.category,c.playlistSource);});
   // Show only countries that are actually represented by at least one loaded channel.
   const known=new Set(
     [...channels,...playlistChannels]
