@@ -1704,7 +1704,7 @@ function render(renderSections=true){
     const matchSearch=hay.includes(q);
     const matchCountry=selectedCountry==="all"||(selectedCountry==="Playlist"?c.isPlaylist:c.country===selectedCountry);
     const matchCategory=activeCategory==="সব চ্যানেল"||c.category===activeCategory;
-    if(matchSearch&&matchCountry&&matchCategory)results.push(c);
+    if(matchSearch&&matchCountry&&matchCategory)results.push(index);
   }
   document.getElementById("channelCount").textContent=results.length+" Channels";
   if(mobileChannelToggle){
@@ -1713,8 +1713,9 @@ function render(renderSections=true){
   }
   grid.innerHTML="";
   if(!results.length){grid.innerHTML='<div class="empty">কোনো চ্যানেল পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';return;}
-  results.slice(0,channelRenderLimit).forEach(c=>{
-    const card=document.createElement("article");card.className="channel-card";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Select channel "+c.name);card.dataset.channelIndex=String(all.indexOf(c));
+  results.slice(0,channelRenderLimit).forEach(index=>{
+    const c=all[index];
+    const card=document.createElement("article");card.className="channel-card";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Select channel "+c.name);card.dataset.channelIndex=String(index);
     const favBtn=document.createElement("button");favBtn.type="button";favBtn.className="favorite-toggle";
     const isFav=favoriteChannels.some(item=>channelKey(item)===channelKey(c));
     favBtn.textContent=isFav?"★":"☆";favBtn.classList.toggle("is-favorite",isFav);
