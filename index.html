@@ -1343,11 +1343,15 @@ function renderSavedPlaylistChannels(){
   const toggle=document.getElementById("toggleSavedPlaylistBtn");
   if(toggle){const expanded=container.dataset.expanded==="true";toggle.textContent=(expanded?"HIDE CHANNELS (":"VIEW CHANNELS (")+playlistChannels.length+")";toggle.setAttribute("aria-expanded",String(expanded));}
   container.innerHTML="";
+  if(container.dataset.expanded!=="true"){
+    if(!playlistChannels.length)container.innerHTML='<div class="saved-playlist-empty">নতুন M3U Playlist যোগ করলে চ্যানেলগুলো এখানে নামসহ দেখা যাবে।</div>';
+    return;
+  }
   if(!playlistChannels.length){
     container.innerHTML='<div class="saved-playlist-empty">নতুন M3U Playlist যোগ করলে চ্যানেলগুলো এখানে নামসহ দেখা যাবে। এখান থেকে Play করে Player-এ চালাতে পারবেন।</div>';
     return;
   }
-  playlistChannels.forEach((channel,index)=>{
+  playlistChannels.slice(0,100).forEach((channel,index)=>{
     const item=document.createElement("div");item.className="saved-playlist-item";
     const name=document.createElement("div");name.className="saved-playlist-name";name.textContent=channel.name||("Channel "+(index+1));
     const meta=document.createElement("span");meta.className="saved-playlist-meta";meta.textContent=(channel.category||"TV")+(channel.playlistSource?" · "+channel.playlistSource:"");name.appendChild(meta);
@@ -1688,6 +1692,7 @@ function renderMovieChannels(){
   }
 }
 
+let channelRenderLimit=100;
 function render(){
   renderHighlights();
   renderMovieChannels();
@@ -1707,7 +1712,7 @@ function render(){
   }
   grid.innerHTML="";
   if(!results.length){grid.innerHTML='<div class="empty">কোনো চ্যানেল পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';return;}
-  results.forEach(c=>{
+  results.slice(0,channelRenderLimit).forEach(c=>{
     const card=document.createElement("article");card.className="channel-card";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Select channel "+c.name);card.dataset.channelIndex=String(c.index);
     const favBtn=document.createElement("button");favBtn.type="button";favBtn.className="favorite-toggle";
     const isFav=favoriteChannels.some(item=>channelKey(item)===channelKey(c));
@@ -1736,6 +1741,23 @@ function render(){
     if(c.url){const site=document.createElement("a");site.className="site-btn";site.href=c.url;site.target="_blank";site.rel="noopener";site.textContent="Website ↗";actions.appendChild(site);}
     card.append(top,label,actions);grid.appendChild(card);
   });
+  if(results.length>100){
+    const more=document.createElement("button");
+    more.type="button";more.className="secondary-btn";more.textContent="আরও ১০০টি চ্যানেল দেখুন ("+results.length+"টির মধ্যে)";
+    more.style.cssText="display:block;width:100%;margin:12px 0;padding:14px";
+    more.addEventListener("click",()=>{
+      const current=grid.querySelectorAll(".channel-card").length;
+      const next=results.slice(current,Math.min(current+100,results.length));
+      next.forEach(c=>{
+        const tempSearch=search.value, tempCountry=country.value, tempCategory=activeCategory;
+        // Re-rendering in bounded chunks keeps mobile memory usage stable.
+        channelRenderLimit=Math.min(current+100,results.length);
+      });
+      channelRenderLimit=Math.min(current+100,results.length);
+      render();
+    });
+    grid.appendChild(more);
+  }
 }
 // Robust channel selection: handle clicks anywhere inside a sidebar channel row.
 grid.addEventListener("click",event=>{
