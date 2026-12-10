@@ -1637,7 +1637,7 @@ function makeHighlightCard(channel,kind="live"){
   const logo=document.createElement("span");logo.className="highlight-logo";
   logo.style.background=channel.color||"#242424";logo.textContent=channel.short||"TV";
   const logoSrc=channel.logo||(channel.url?("https://www.google.com/s2/favicons?domain="+encodeURIComponent(new URL(channel.url).hostname)+"&sz=128"):"");
-  if(logoSrc){const img=document.createElement("img");img.src=logoSrc;img.alt=channel.name+" logo";img.loading="lazy";img.onerror=()=>{img.remove();logo.textContent=channel.short||"TV";};logo.textContent="";logo.appendChild(img);}
+  if(logoSrc){const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.src=logoSrc;img.alt=channel.name+" logo";img.loading="lazy";img.onerror=()=>{img.remove();logo.textContent=channel.short||"TV";};logo.textContent="";logo.appendChild(img);}
   const copy=document.createElement("span");copy.className="highlight-copy";
   const strong=document.createElement("strong");strong.textContent=channel.name;
   const small=document.createElement("small");small.textContent=(channel.category||"TV")+" · "+(channel.country||"Playlist");
@@ -1693,18 +1693,19 @@ function renderMovieChannels(){
 }
 
 let channelRenderLimit=40;
-function render(){
-  renderHighlights();
-  renderMovieChannels();
+function render(renderSections=true){
+  if(renderSections){renderHighlights();renderMovieChannels();}
   const q=search.value.toLowerCase().trim(),selectedCountry=country.value;
-  const all=[...channels,...playlistChannels];
-  const results=all.map((c,index)=>({...c,index})).filter(c=>{
+  const all=channels.concat(playlistChannels);
+  const results=[];
+  for(let index=0;index<all.length;index++){
+    const c=all[index];
     const hay=(c.name+" "+c.country+" "+c.category).toLowerCase();
     const matchSearch=hay.includes(q);
     const matchCountry=selectedCountry==="all"||(selectedCountry==="Playlist"?c.isPlaylist:c.country===selectedCountry);
     const matchCategory=activeCategory==="সব চ্যানেল"||c.category===activeCategory;
-    return matchSearch&&matchCountry&&matchCategory;
-  });
+    if(matchSearch&&matchCountry&&matchCategory)results.push(c);
+  }
   document.getElementById("channelCount").textContent=results.length+" Channels";
   if(mobileChannelToggle){
     const total=[...channels,...playlistChannels].length;
@@ -1713,7 +1714,7 @@ function render(){
   grid.innerHTML="";
   if(!results.length){grid.innerHTML='<div class="empty">কোনো চ্যানেল পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';return;}
   results.slice(0,channelRenderLimit).forEach(c=>{
-    const card=document.createElement("article");card.className="channel-card";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Select channel "+c.name);card.dataset.channelIndex=String(c.index);
+    const card=document.createElement("article");card.className="channel-card";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Select channel "+c.name);card.dataset.channelIndex=String(all.indexOf(c));
     const favBtn=document.createElement("button");favBtn.type="button";favBtn.className="favorite-toggle";
     const isFav=favoriteChannels.some(item=>channelKey(item)===channelKey(c));
     favBtn.textContent=isFav?"★":"☆";favBtn.classList.toggle("is-favorite",isFav);
@@ -1748,7 +1749,7 @@ function render(){
     more.addEventListener("click",()=>{
       const current=grid.querySelectorAll(".channel-card").length;
       channelRenderLimit=Math.min(current+40,results.length);
-      render();
+      render(false);
     });
     grid.appendChild(more);
   }
