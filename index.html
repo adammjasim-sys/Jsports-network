@@ -1911,15 +1911,26 @@ function normalizeCategory(group,name=""){
   return "General TV";
 }
 function refreshPlaylistCountryOptions(){
-  const known=new Set([...channels,...playlistChannels].map(c=>c.country).filter(Boolean));
-  const builtins=["বাংলাদেশ","ভারত","পাকিস্তান","আন্তর্জাতিক"];
+  // Show only countries that are actually represented by at least one loaded channel.
+  const known=new Set(
+    [...channels,...playlistChannels]
+      .map(c=>(c&&typeof c.country==="string"?c.country.trim():""))
+      .filter(name=>name && name!=="Playlist" && name!=="M3U Playlist" && name!=="Unknown")
+  );
   const current=country.value||"all";
   country.innerHTML='<option value="all">🌍 সব দেশ</option>';
-    [...new Set([...builtins,...known])].sort((a,b)=>a.localeCompare(b,"bn")).forEach(name=>{
-      const opt=document.createElement("option");opt.value=name;opt.textContent="🌐 "+name;country.appendChild(opt);
-    });
-  const playlistOpt=document.createElement("option");playlistOpt.value="Playlist";playlistOpt.textContent="📂 M3U Playlist সব";country.appendChild(playlistOpt);
-  if([...country.options].some(o=>o.value===current))country.value=current;else country.value="all";
+  [...known].sort((a,b)=>a.localeCompare(b,"bn")).forEach(name=>{
+    const opt=document.createElement("option");
+    opt.value=name;
+    opt.textContent="🌐 "+name;
+    country.appendChild(opt);
+  });
+  const playlistOpt=document.createElement("option");
+  playlistOpt.value="Playlist";
+  playlistOpt.textContent="📂 M3U Playlist সব";
+  country.appendChild(playlistOpt);
+  if([...country.options].some(o=>o.value===current))country.value=current;
+  else country.value="all";
 }
 async function uploadM3UToSupabase(rawText,sourceName,parsedChannels){
   const client=window.jsportsSupabase;
