@@ -1946,28 +1946,35 @@ async function loadCloudM3UPlaylists(client){
     const {data:files,error:fileError}=await client.from("playlists").select("id,name,original_filename,created_at,channel_count,status").eq("status","ready").order("created_at",{ascending:false});
     if(fileError)throw fileError;
     if(!files||!files.length)return;
-    const cloudChannels=[];
+    const cloudByUrl=new Map();
     for(const file of files){
-      let offset=0,rows=[];
+      let offset=0;
       while(true){
         const {data:batch,error}=await client.from("channels").select("name,stream_url,logo_url,country,category,group_title,tvg_name,tvg_id").eq("playlist_id",file.id).order("created_at",{ascending:true}).range(offset,offset+999);
         if(error)throw error;
-        rows=rows.concat(batch||[]);
+        (batch||[]).forEach(c=>{
+          if(!c.stream_url)return;
+          const existing=cloudByUrl.get(c.stream_url);
+          if(existing){
+            if(!existing.logo&&c.logo_url)existing.logo=c.logo_url;
+            if((!existing.country||existing.country==="আন্তর্জাতিক")&&c.country)existing.country=c.country;
+            if((!existing.category||existing.category==="General TV")&&c.category)existing.category=c.category;
+            return;
+          }
+          cloudByUrl.set(c.stream_url,{name:c.name||c.tvg_name||"TV Channel",short:(c.name||"TV").slice(0,8).toUpperCase(),category:c.category||"General TV",country:c.country||"আন্তর্জাতিক",url:"",type:"stream",streamUrl:c.stream_url,logo:c.logo_url||"",color:"#247b72",isPlaylist:true,playlistSource:file.original_filename||file.name,groupTitle:c.group_title||c.category||""});
+        });
         if(!batch||batch.length<1000)break;
         offset+=1000;
       }
-      rows.forEach(c=>{
-        if(!c.stream_url)return;
-        cloudChannels.push({name:c.name||c.tvg_name||"TV Channel",short:(c.name||"TV").slice(0,8).toUpperCase(),category:c.category||"General TV",country:c.country||"আন্তর্জাতিক",url:"",type:"stream",streamUrl:c.stream_url,logo:c.logo_url||"",color:"#247b72",isPlaylist:true,playlistSource:file.original_filename||file.name,groupTitle:c.group_title||c.category||""});
-      });
     }
+    const cloudChannels=[...cloudByUrl.values()];
     const local=Array.isArray(playlistChannels)?playlistChannels:[];
     const seen=new Set(cloudChannels.map(c=>c.streamUrl));
     playlistChannels=cloudChannels.concat(local.filter(c=>c&&c.streamUrl&&!seen.has(c.streamUrl)));
     combinedPlaylistChannels=playlistChannels.slice();
     refreshPlaylistCountryOptions();makeCategories();render();updateSavedPlaylistStatus();
     const status=document.getElementById("savedPlaylistStatus");
-    if(status)status.textContent="✓ Supabase-এ "+files.length+"টি M3U ফাইল এবং "+cloudChannels.length+"টি channel স্থায়ীভাবে সংরক্ষিত আছে। সব ডিভাইসে দেখা যাবে।";
+    if(status)status.textContent="✓ Supabase-এ "+files.length+"টি M3U ফাইল এবং "+cloudChannels.length+"টি unique channel দেখানো হচ্ছে। সব M3U ফাইল সংরক্ষিত আছে।";
   }catch(error){
     console.error("Could not load cloud M3U playlists:",error);
     showMessage("Supabase থেকে সংরক্ষিত M3U ফাইল লোড করা যায়নি: "+error.message,"error");
