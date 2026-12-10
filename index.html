@@ -1692,7 +1692,7 @@ function renderMovieChannels(){
   }
 }
 
-let channelRenderLimit=100;
+let channelRenderLimit=40;
 function render(){
   renderHighlights();
   renderMovieChannels();
@@ -1725,7 +1725,7 @@ function render(){
     card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();selectChannel(c);grid.querySelectorAll(".channel-card.selected").forEach(el=>el.classList.remove("selected"));card.classList.add("selected");}});
     const top=document.createElement("div");top.className="card-top";
     const logo=document.createElement("div");logo.className="logo";logo.style.background=c.color||"#236b91";logo.textContent=c.short||"TV";
-    const logoSrc=c.logo||(c.url?("https://www.google.com/s2/favicons?domain="+encodeURIComponent(new URL(c.url).hostname)+"&sz=128"):"");
+    const logoSrc=c.logo||"";
     if(logoSrc){const img=document.createElement("img");img.src=logoSrc;img.alt="";img.style.cssText="width:100%;height:100%;object-fit:contain;background:#fff";img.onerror=()=>{img.remove();logo.textContent=c.short||"TV";};logo.textContent="";logo.appendChild(img);}
     const info=document.createElement("div");info.className="channel-info";
     const name=document.createElement("h3");name.textContent=c.name;
@@ -1743,17 +1743,11 @@ function render(){
   });
   if(results.length>100){
     const more=document.createElement("button");
-    more.type="button";more.className="secondary-btn";more.textContent="আরও ১০০টি চ্যানেল দেখুন ("+results.length+"টির মধ্যে)";
+    more.type="button";more.className="secondary-btn";more.textContent="আরও ৪০টি চ্যানেল দেখুন ("+results.length+"টির মধ্যে)";
     more.style.cssText="display:block;width:100%;margin:12px 0;padding:14px";
     more.addEventListener("click",()=>{
       const current=grid.querySelectorAll(".channel-card").length;
-      const next=results.slice(current,Math.min(current+100,results.length));
-      next.forEach(c=>{
-        const tempSearch=search.value, tempCountry=country.value, tempCategory=activeCategory;
-        // Re-rendering in bounded chunks keeps mobile memory usage stable.
-        channelRenderLimit=Math.min(current+100,results.length);
-      });
-      channelRenderLimit=Math.min(current+100,results.length);
+      channelRenderLimit=Math.min(current+40,results.length);
       render();
     });
     grid.appendChild(more);
