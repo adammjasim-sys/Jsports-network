@@ -1741,7 +1741,7 @@ function render(){
     if(c.url){const site=document.createElement("a");site.className="site-btn";site.href=c.url;site.target="_blank";site.rel="noopener";site.textContent="Website ↗";actions.appendChild(site);}
     card.append(top,label,actions);grid.appendChild(card);
   });
-  if(results.length>100){
+  if(results.length>channelRenderLimit){
     const more=document.createElement("button");
     more.type="button";more.className="secondary-btn";more.textContent="আরও ৪০টি চ্যানেল দেখুন ("+results.length+"টির মধ্যে)";
     more.style.cssText="display:block;width:100%;margin:12px 0;padding:14px";
@@ -2055,7 +2055,7 @@ document.getElementById("m3uFile").addEventListener("change",async event=>{
     showMessage("ফাইলটি পড়া যায়নি বা খালি। .m3u/.m3u8 playlist ফাইল আবার নির্বাচন করুন।","error");
   }finally{input.value="";}
 });
-search.addEventListener("input",render);country.addEventListener("change",render);
+search.addEventListener("input",()=>{channelRenderLimit=40;render();});country.addEventListener("change",()=>{channelRenderLimit=40;render();});
 // Native media events keep loading, status and custom controls in sync.
 video.addEventListener("loadstart",()=>{if(video.style.display!=="none")setPlayerLoading(true,"স্ট্রিম লোড হচ্ছে...");});
 video.addEventListener("waiting",()=>setPlayerLoading(true,"বাফার হচ্ছে..."));
