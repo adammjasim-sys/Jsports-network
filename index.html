@@ -2122,18 +2122,32 @@ makeCategories();render();
 renderActivity();
 
 
-// Android / Smart TV remote navigation: arrows move between channel cards; OK/Enter opens.
+// Smart TV support: auto-detect common TV browsers; ?tv=1 remains available as a manual override.
 (function enableTVRemoteNavigation(){
+  const ua=navigator.userAgent||'';
+  const tvPattern=/smart-tv|smarttv|tizen|web0s|webos|netcast|hbbtv|googletv|google tv|android tv|aft[a-z0-9]+|bravia|viera|vidaa|roku|appletv|apple tv|hisense|philips.*tv|sony.*tv|lg tv|samsung.*tv/i;
   const isTVParam=new URLSearchParams(location.search).get('tv')==='1';
-  if(isTVParam)document.body.classList.add('tv-mode');
-  const channelGrid=document.getElementById('channelGrid');
+  const isTV=isTVParam||tvPattern.test(ua);
+  if(isTV){
+    document.body.classList.add('tv-mode');
+    document.documentElement.classList.add('tv-device');
+    document.body.dataset.tvBrowser='true';
+  }
   function visibleCards(){return [...document.querySelectorAll('.sidebar .channel-card')].filter(el=>el.offsetParent!==null);}
   function focusFirst(){const first=visibleCards()[0];if(first){first.focus();first.scrollIntoView({block:'nearest',inline:'nearest'});}}
+  if(isTV)window.addEventListener('load',()=>setTimeout(focusFirst,900),{once:true});
   document.addEventListener('keydown',event=>{
     const key=event.key;
     const active=document.activeElement;
     const inTextField=active&&(active.tagName==='INPUT'||active.tagName==='TEXTAREA'||active.isContentEditable);
     if(inTextField)return;
+    if(['MediaPlayPause','PlayPause'].includes(key)){
+      event.preventDefault();
+      if(video.paused)video.play().catch(()=>{});else video.pause();
+      updatePlayerButtons();return;
+    }
+    if(key==='MediaPlay'){event.preventDefault();video.play().catch(()=>{});updatePlayerButtons();return;}
+    if(key==='MediaPause'||key==='MediaStop'){event.preventDefault();video.pause();updatePlayerButtons();return;}
     if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)){
       const cards=visibleCards();if(!cards.length)return;
       if(!active||!active.classList||!active.classList.contains('channel-card')){
@@ -2162,7 +2176,7 @@ renderActivity();
       }
     }
   });
-  // A query switch is available for TV browsers that report unusual screen sizes: append ?tv=1.
+  // For TV browsers with unusual user-agent strings, append ?tv=1 to the site URL.
 })();
 
 </script>
@@ -2388,6 +2402,19 @@ renderActivity();
   .sidebar{min-width:0}
   .main-content{min-width:0}
   .player-screen{width:100%;aspect-ratio:16/9}
+}
+
+/* TV browser usability: larger readable controls and visible remote focus. */
+body.tv-mode .channel-card,body.tv-mode button,body.tv-mode select,body.tv-mode a{ -webkit-tap-highlight-color:transparent; }
+body.tv-mode .channel-card:focus,body.tv-mode .channel-card:focus-visible,
+body.tv-mode button:focus-visible,body.tv-mode select:focus-visible,body.tv-mode a:focus-visible{
+  outline:4px solid #ff3548!important;outline-offset:3px!important;position:relative;z-index:12;
+}
+@media(min-width:761px){
+  body.tv-mode .app-layout{grid-template-columns:minmax(280px,25vw) minmax(0,1fr)!important}
+  body.tv-mode .sidebar{overflow-y:auto;scroll-behavior:smooth}
+  body.tv-mode .channel-card{min-height:82px}
+  body.tv-mode .player-screen{min-height:300px}
 }
 </style>
 
