@@ -133,13 +133,13 @@ async function loadCloud(){
   cloudSay('Cloud playlist লোড হচ্ছে…');
   const {data:files,error}=await sb.from('playlists').select('id,name,original_filename,channel_count,status').eq('status','ready').order('created_at',{ascending:false});
   if(error)throw error;
-  const all=[];
+  const all=[],seenUrls=new Set();
   for(const file of (files||[])){
    let from=0;
    while(true){
     const {data:batch,error:chErr}=await sb.from('channels').select('name,stream_url,logo_url,country,category,group_title').eq('playlist_id',file.id).order('created_at',{ascending:true}).range(from,from+999);
     if(chErr)throw chErr;
-    (batch||[]).forEach(c=>{if(c.stream_url)all.push({name:c.name||'TV Channel',url:c.stream_url,logo:c.logo_url||'',group:c.group_title||c.country||c.category||'অন্যান্য',country:c.country||'',category:c.category||''})});
+    (batch||[]).forEach(c=>{if(c.stream_url&&!seenUrls.has(c.stream_url)){seenUrls.add(c.stream_url);all.push({name:c.name||'TV Channel',url:c.stream_url,logo:c.logo_url||'',group:c.group_title||c.country||c.category||'অন্যান্য',country:c.country||'',category:c.category||''})}});
     if(!batch||batch.length<1000)break;from+=1000;
    }
   }
