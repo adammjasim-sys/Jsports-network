@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808"><title>Jsports IPTV App</title>
+<meta name="description" content="Jsports Network IPTV player for user-provided M3U and M3U8 playlists.">
+<link rel="canonical" href="https://adammjasim-sys.github.io/Jsports-network/iptv.html">
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#141414;--line:#292929;--red:#e5091b;--muted:#999}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:14px Arial,"Noto Sans Bengali",sans-serif}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090909;z-index:5}
+.brand{font-weight:900;letter-spacing:.8px}.brand b{background:var(--red);padding:10px;border-radius:9px;margin-right:9px}
+a{color:#fff;text-decoration:none}.back{color:#ff7780;font-size:12px}
+.layout{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:calc(100vh - 66px)}
+aside{border-right:1px solid var(--line);padding:15px;height:calc(100vh - 66px);position:sticky;top:66px;overflow:auto}
+main{padding:20px;min-width:0;max-width:1500px;width:100%;margin:auto}
+h1{font-size:21px;margin:0 0 8px}p{color:#aaa;line-height:1.6}
+input,button,select{font:inherit}input,select{width:100%;padding:12px;background:#1b1b1b;border:1px solid #333;border-radius:9px;color:#fff;min-width:0}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 14px;background:var(--red);color:#fff;font-weight:700}
+button.secondary{background:#292929;border:1px solid #444}
+.stack{display:grid;gap:9px;margin-bottom:16px}.row{display:flex;gap:8px}.row>*{min-width:0}
+.note{font-size:11px;color:#999;line-height:1.6}.status{font-size:12px;color:#ffb0b5;min-height:18px}
+.player{background:#000;border:1px solid #333;border-radius:13px;overflow:hidden}
+video{display:block;width:100%;aspect-ratio:16/9;max-height:70vh;background:#000}
+.now{padding:12px 15px;background:#151515;font-weight:700}
+.tools{display:grid;grid-template-columns:1fr 180px;gap:10px;margin:15px 0}
+.cats{display:flex;gap:7px;overflow:auto;padding:5px 0 12px}.cat{white-space:nowrap;background:#202020;border:1px solid #333;border-radius:20px;padding:8px 12px;font-size:11px}.cat.active{background:var(--red)}
+.listhead{display:flex;justify-content:space-between;align-items:center;margin:10px 0;font-weight:700}
+.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.channel{background:#151515;border:1px solid #292929;border-radius:10px;padding:12px;text-align:left;min-width:0;display:flex;align-items:center;gap:10px}
+.channel:hover,.channel:focus{border-color:#e5091b;background:#202020}.logo{width:34px;height:34px;flex:0 0 34px;border-radius:8px;background:#292929;display:grid;place-items:center;font-size:10px}
+.chname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.empty{padding:25px;color:#aaa;text-align:center;background:#151515;border-radius:10px;grid-column:1/-1}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{height:auto;position:relative;top:auto;border-right:0;border-bottom:1px solid var(--line)}.channels{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:14px}.tools{grid-template-columns:1fr}}
+@media(max-width:420px){header{padding:0 12px}.channels{grid-template-columns:1fr}.row{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="brand"><b>JS</b> JSPORTS IPTV</div><a class="back" href="./">← মূল ওয়েবসাইট</a></header>
+<div class="layout">
+<aside>
+<h1>Playlist যোগ করুন</h1>
+<p class="note">নিজের বা ব্যবহারের অনুমতি আছে এমন M3U/M3U8 playlist ব্যবহার করুন।</p>
+<div class="stack">
+<label class="note" for="playlistUrl">M3U URL</label><input id="playlistUrl" type="url" placeholder="https://example.com/playlist.m3u">
+<button id="loadUrl">URL থেকে Load</button>
+<div class="note">URL সার্ভারের CORS নীতির কারণে লোড না হলে ফাইল আপলোড ব্যবহার করুন।</div>
+<label class="note" for="playlistFile">M3U ফাইল</label><input id="playlistFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl">
+<div class="status" id="status" role="status"></div>
+</div>
+<div class="stack">
+<label class="note" for="search">চ্যানেল খুঁজুন</label><input id="search" type="search" placeholder="চ্যানেলের নাম লিখুন">
+<label class="note" for="country">দেশ / গ্রুপ</label><select id="country"><option value="">সব দেশ ও গ্রুপ</option></select>
+<button class="secondary" id="clear">এই ডিভাইসের তালিকা মুছুন</button>
+</div>
+<p class="note">এই প্রথম সংস্করণে আপলোড করা তালিকা এই ডিভাইসের ব্রাউজারে রাখা হয়। অন্য ডিভাইসে দেখাতে Cloud Playlist Storage সংযোগ প্রয়োজন।</p>
+</aside>
+<main>
+<h1>Live TV</h1><p class="note">Playlist থেকে একটি চ্যানেল নির্বাচন করুন। কিছু stream বন্ধ, geo-restricted বা unsupported হতে পারে।</p>
+<section class="player"><video id="video" controls playsinline></video><div class="now" id="now">কোনো চ্যানেল নির্বাচন করা হয়নি</div></section>
+<div class="tools"><input id="filter" type="search" placeholder="এই তালিকায় চ্যানেল খুঁজুন"><select id="sort"><option value="name">নাম অনুযায়ী</option><option value="group">গ্রুপ অনুযায়ী</option></select></div>
+<div class="cats" id="cats"></div>
+<div class="listhead"><span>CHANNELS</span><span id="count" class="note">0</span></div>
+<div class="channels" id="channels"><div class="empty">M3U URL দিন অথবা M3U ফাইল আপলোড করুন।</div></div>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), video=$('video');
+let entries=[],active='সব',hls=null;
+const DB='jsports-iptv-v1';
+function say(t){$('status').textContent=t}
+function parseM3U(src){
+ const lines=src.replace(/^\uFEFF/,'').split(/\r?\n/);let pending=null,out=[];
+ for(const raw of lines){const line=raw.trim();if(!line)continue;
+  if(line.startsWith('#EXTINF:')){
+   const comma=line.indexOf(','),name=comma>=0?line.slice(comma+1).trim():'Unnamed channel';
+   const attr=k=>{const m=line.match(new RegExp(k+'="([^"]*)"','i'));return m?m[1]:''};
+   pending={name:name||'Unnamed channel',group:attr('group-title')||'অন্যান্য',logo:attr('tvg-logo')};
+  }else if(!line.startsWith('#')&&pending){out.push({...pending,url:line});pending=null}
+ }
+ return out;
+}
+function persist(){try{localStorage.setItem(DB,JSON.stringify(entries))}catch(e){say('তালিকাটি বড় হওয়ায় এই ব্রাউজারে সংরক্ষণ করা যায়নি; ফাইলটি আবার আপলোড করুন।')}}
+function draw(){
+ const q=($('search').value+' '+$('filter').value).trim().toLowerCase(),grp=$('country').value;
+ const groups=[...new Set(entries.map(x=>x.group))].sort((a,b)=>a.localeCompare(b));
+ $('country').innerHTML='<option value="">সব দেশ ও গ্রুপ</option>'+groups.map(g=>'<option></option>').join('');
+ [...$('country').options].slice(1).forEach((o,i)=>{o.value=groups[i];o.textContent=groups[i]});
+ if(grp&&groups.includes(grp))$('country').value=grp;
+ const filtered=entries.filter(x=>(!grp||x.group===grp)&&(active==='সব'||x.group===active)&&(!q||(x.name+' '+x.group).toLowerCase().includes(q)));
+ $('count').textContent=filtered.length+' / '+entries.length;
+ const cats=['সব',...groups.slice(0,60)];$('cats').innerHTML='';
+ cats.forEach(g=>{const b=document.createElement('button');b.className='cat'+(active===g?' active':'');b.textContent=g;b.onclick=()=>{active=g;draw()};$('cats').append(b)});
+ $('channels').innerHTML='';
+ if(!filtered.length){$('channels').innerHTML='<div class="empty">কোনো চ্যানেল পাওয়া যায়নি। Playlist যোগ করুন বা Filter পরিবর্তন করুন।</div>';return}
+ const frag=document.createDocumentFragment();
+ filtered.forEach(ch=>{const b=document.createElement('button');b.className='channel';b.type='button';const logo=document.createElement('span');logo.className='logo';logo.textContent=ch.name.slice(0,2).toUpperCase();const wrap=document.createElement('span');wrap.style.minWidth='0';const name=document.createElement('span');name.className='chname';name.textContent=ch.name;const meta=document.createElement('span');meta.className='note';meta.textContent=ch.group;wrap.append(name,document.createElement('br'),meta);b.append(logo,wrap);b.onclick=()=>play(ch);frag.append(b)});
+ $('channels').append(frag);
+}
+function play(ch){
+ $('now').textContent='▶ '+ch.name+' — '+ch.group;
+ if(hls){hls.destroy();hls=null}video.pause();video.removeAttribute('src');video.load();
+ if(/\.m3u8($|\?)/i.test(ch.url)&&window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true});hls.loadSource(ch.url);hls.attachMedia(video);hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)say('Stream চালানো যায়নি। URL বা stream support যাচাই করুন।')})}
+ else if(video.canPlayType('application/vnd.apple.mpegurl'))video.src=ch.url;
+ else video.src=ch.url;
+ video.play().catch(()=>say('এই stream চালু করা যায়নি। অন্য চ্যানেল চেষ্টা করুন।'));
+}
+function accept(text){const data=parseM3U(text);if(!data.length){say('M3U-তে কোনো channel URL পাওয়া যায়নি।');return}entries=data;active='সব';persist();draw();say(data.length+'টি চ্যানেল লোড হয়েছে।')}
+$('loadUrl').onclick=async()=>{const url=$('playlistUrl').value.trim();if(!url)return say('আগে M3U URL লিখুন।');try{say('Playlist লোড হচ্ছে…');const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);accept(await r.text())}catch(e){say('URL লোড হয়নি: CORS/নেটওয়ার্ক বাধা থাকতে পারে। ফাইল আপলোড চেষ্টা করুন।')}};
+$('playlistFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{accept(await f.text())}catch(err){say('ফাইল পড়া যায়নি।')}};
+$('search').oninput=draw;$('filter').oninput=draw;$('country').onchange=()=>{active='সব';draw()};
+$('clear').onclick=()=>{if(!confirm('এই ডিভাইসের সংরক্ষিত Playlist মুছবেন?'))return;entries=[];localStorage.removeItem(DB);$('channels').innerHTML='<div class="empty">কোনো Playlist নেই।</div>';draw();say('এই ডিভাইসের তালিকা মুছে ফেলা হয়েছে।')};
+try{const saved=JSON.parse(localStorage.getItem(DB)||'[]');if(Array.isArray(saved)){entries=saved;draw();if(entries.length)say(entries.length+'টি সংরক্ষিত চ্যানেল পাওয়া গেছে।')}}catch(e){}
+})();
+</script>
+</body></html>
