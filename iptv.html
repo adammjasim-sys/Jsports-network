@@ -184,7 +184,7 @@ function play(ch){
  else video.src=ch.url;
  video.play().catch(()=>say('এই stream চালু করা যায়নি। অন্য চ্যানেল চেষ্টা করুন।'));
 }
-function accept(text){const data=parseM3U(text);if(!data.length){say('M3U-তে কোনো channel URL পাওয়া যায়নি।');return}entries=data;active='সব';persist();draw();say(data.length+'টি চ্যানেল লোড হয়েছে।')}
+function accept(text,sourceName){const data=parseM3U(text);if(!data.length){say('M3U-তে কোনো channel URL পাওয়া যায়নি।');return}entries=data;active='সব';persist();draw();say(data.length+'টি চ্যানেল লোড হয়েছে।');if(adminUser){say(data.length+'টি চ্যানেল Cloud-এ Save হচ্ছে…');saveCloud(text,sourceName,data).then(()=>loadCloud()).catch(e=>say('Cloud Save হয়নি: '+e.message))}else{say(data.length+'টি চ্যানেল শুধু এই ডিভাইসে লোড হয়েছে। Cloud Save করতে Admin Login করুন।'}}
 $('loadUrl').onclick=async()=>{const url=$('playlistUrl').value.trim();if(!url)return say('আগে M3U URL লিখুন।');try{say('Playlist লোড হচ্ছে…');const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);accept(await r.text(),'M3U_URL.m3u')}catch(e){say('URL লোড হয়নি: CORS/নেটওয়ার্ক বাধা থাকতে পারে। ফাইল আপলোড চেষ্টা করুন।')}};
 $('playlistFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{accept(await f.text(),f.name)}catch(err){say('ফাইল পড়া যায়নি।')}};
 $('search').oninput=draw;$('filter').oninput=draw;$('country').onchange=()=>{active='সব';draw()};
