@@ -71,7 +71,7 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:70vh;background:#000
 <div class="channels" id="channels"><div class="empty">M3U URL দিন অথবা M3U ফাইল আপলোড করুন।</div></div>
 </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2';"></script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <script>
 (()=>{
@@ -81,6 +81,7 @@ const DB='jsports-iptv-v1';
 const SUPABASE_URL='https://vfcmzvtofozwdpxrnubu.supabase.co';
 const SUPABASE_KEY='sb_publishable_srqCGw2cm7-O1HeJEyQphg_ZBdhla2G';
 const ADMIN_UID='148d9bb6-ea46-4602-99a6-026ded406266';
+if(!window.supabase||typeof window.supabase.createClient!=='function'){cloudSay('Supabase লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে Refresh করুন।');return;}
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:false,flowType:'pkce'}});
 function cloudSay(t){$('cloudStatus').textContent=t}
 async function checkAdmin(){
