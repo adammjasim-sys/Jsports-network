@@ -76,7 +76,7 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:70vh;background:#000
 <script>
 (()=>{
 const $=id=>document.getElementById(id), video=$('video');
-let entries=[],active='সব',hls=null,adminUser=null;
+let entries=[],active='সব',hls=null,adminUser=null,shownLimit=300;
 const DB='jsports-iptv-v1';
 const SUPABASE_URL='https://vfcmzvtofozwdpxrnubu.supabase.co';
 const SUPABASE_KEY='sb_publishable_srqCGw2cm7-O1HeJEyQphg_ZBdhla2G';
@@ -173,8 +173,9 @@ function draw(){
  $('channels').innerHTML='';
  if(!filtered.length){$('channels').innerHTML='<div class="empty">কোনো চ্যানেল পাওয়া যায়নি। Playlist যোগ করুন বা Filter পরিবর্তন করুন।</div>';return}
  const frag=document.createDocumentFragment();
- filtered.forEach(ch=>{const b=document.createElement('button');b.className='channel';b.type='button';const logo=document.createElement('span');logo.className='logo';logo.textContent=ch.name.slice(0,2).toUpperCase();const wrap=document.createElement('span');wrap.style.minWidth='0';const name=document.createElement('span');name.className='chname';name.textContent=ch.name;const meta=document.createElement('span');meta.className='note';meta.textContent=ch.group;wrap.append(name,document.createElement('br'),meta);b.append(logo,wrap);b.onclick=()=>play(ch);frag.append(b)});
+ filtered.slice(0,shownLimit).forEach(ch=>{const b=document.createElement('button');b.className='channel';b.type='button';const logo=document.createElement('span');logo.className='logo';logo.textContent=ch.name.slice(0,2).toUpperCase();const wrap=document.createElement('span');wrap.style.minWidth='0';const name=document.createElement('span');name.className='chname';name.textContent=ch.name;const meta=document.createElement('span');meta.className='note';meta.textContent=ch.group;wrap.append(name,document.createElement('br'),meta);b.append(logo,wrap);b.onclick=()=>play(ch);frag.append(b)});
  $('channels').append(frag);
+ if(filtered.length>shownLimit){const more=document.createElement('button');more.className='secondary';more.style.gridColumn='1/-1';more.textContent='আরও '+Math.min(300,filtered.length-shownLimit)+'টি চ্যানেল দেখুন';more.onclick=()=>{shownLimit+=300;draw()};$('channels').append(more)}
 }
 function play(ch){
  $('now').textContent='▶ '+ch.name+' — '+ch.group;
@@ -187,7 +188,7 @@ function play(ch){
 function accept(text,sourceName){const data=parseM3U(text);if(!data.length){say('M3U-তে কোনো channel URL পাওয়া যায়নি।');return}entries=data;active='সব';persist();draw();say(data.length+'টি চ্যানেল লোড হয়েছে।');if(adminUser){say(data.length+'টি চ্যানেল Cloud-এ Save হচ্ছে…');saveCloud(text,sourceName,data).then(()=>loadCloud()).catch(e=>say('Cloud Save হয়নি: '+e.message))}else{say(data.length+'টি চ্যানেল শুধু এই ডিভাইসে লোড হয়েছে। Cloud Save করতে Admin Login করুন।'}}
 $('loadUrl').onclick=async()=>{const url=$('playlistUrl').value.trim();if(!url)return say('আগে M3U URL লিখুন।');try{say('Playlist লোড হচ্ছে…');const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);accept(await r.text(),'M3U_URL.m3u')}catch(e){say('URL লোড হয়নি: CORS/নেটওয়ার্ক বাধা থাকতে পারে। ফাইল আপলোড চেষ্টা করুন।')}};
 $('playlistFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{accept(await f.text(),f.name)}catch(err){say('ফাইল পড়া যায়নি।')}};
-$('search').oninput=draw;$('filter').oninput=draw;$('country').onchange=()=>{active='সব';draw()};
+$('search').oninput=()=>{shownLimit=300;draw()};$('filter').oninput=()=>{shownLimit=300;draw()};$('country').onchange=()=>{active='সব';shownLimit=300;draw()};
 $('clear').onclick=()=>{if(!confirm('এই ডিভাইসের সংরক্ষিত Playlist মুছবেন?'))return;entries=[];localStorage.removeItem(DB);$('channels').innerHTML='<div class="empty">কোনো Playlist নেই।</div>';draw();say('এই ডিভাইসের তালিকা মুছে ফেলা হয়েছে।')};
 try{const saved=JSON.parse(localStorage.getItem(DB)||'[]');if(Array.isArray(saved)){entries=saved;draw();if(entries.length)say(entries.length+'টি সংরক্ষিত চ্যানেল পাওয়া গেছে।')}}catch(e){}
 checkAdmin().then(loadCloud);
