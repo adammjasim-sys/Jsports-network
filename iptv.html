@@ -32,6 +32,28 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:70vh;background:#000
 .chname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.empty{padding:25px;color:#aaa;text-align:center;background:#151515;border-radius:10px;grid-column:1/-1}
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{height:auto;position:relative;top:auto;border-right:0;border-bottom:1px solid var(--line)}.channels{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:14px}.tools{grid-template-columns:1fr}}
 @media(max-width:420px){header{padding:0 12px}.channels{grid-template-columns:1fr}.row{flex-direction:column}}
+
+/* Smart TV / remote-control support */
+:focus-visible{outline:3px solid #ff4050!important;outline-offset:3px!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.channel:focus-visible{border-color:#ff4050!important}
+@media(min-width:1100px){
+ .layout{grid-template-columns:330px minmax(0,1fr)}
+ .channels{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ .channel{min-height:66px;padding:14px;font-size:15px}
+ .logo{width:42px;height:42px;flex-basis:42px}
+ .chname{font-size:14px}
+ main{padding:24px 28px}
+ video{max-height:68vh}
+}
+@media(min-width:1600px){
+ .layout{grid-template-columns:360px minmax(0,1fr)}
+ .channels{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .channel{min-height:74px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .channel,.cat,button{transition:border-color .12s ease,background .12s ease}
+}
+
 </style>
 </head>
 <body>
@@ -84,6 +106,44 @@ const ADMIN_UID='148d9bb6-ea46-4602-99a6-026ded406266';
 if(!window.supabase||typeof window.supabase.createClient!=='function'){cloudSay('Supabase লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে Refresh করুন।');return;}
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:false,flowType:'pkce'}});
 function cloudSay(t){$('cloudStatus').textContent=t}
+
+function enableTVRemote(){
+ document.addEventListener('keydown',e=>{
+  const dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+  const d=dirs[e.key];
+  if(!d)return;
+  const activeEl=document.activeElement;
+  if(activeEl&&(activeEl.tagName==='INPUT'||activeEl.tagName==='SELECT'||activeEl.tagName==='TEXTAREA'||activeEl.tagName==='VIDEO'))return;
+  const items=[...document.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),video[controls]')]
+   .filter(el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');
+  if(!items.length)return;
+  const current=items.includes(activeEl)?activeEl:null;
+  if(!current){(d[1]>0||d[0]>0?items[0]:items[items.length-1]).focus();e.preventDefault();return}
+  const a=current.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;
+  let best=null,bestScore=Infinity;
+  for(const el of items){
+   if(el===current)continue;
+   const r=el.getBoundingClientRect(),dx=(r.left+r.width/2)-ax,dy=(r.top+r.height/2)-ay;
+   const primary=dx*d[0]+dy*d[1];
+   if(primary<=8)continue;
+   const secondary=Math.abs(dx*d[1]-dy*d[0]);
+   const score=primary+secondary*2.2;
+   if(score<bestScore){best=el;bestScore=score}
+  }
+  if(!best){
+   let edge=-Infinity;
+   for(const el of items){
+    if(el===current)continue;
+    const r=el.getBoundingClientRect(),dx=(r.left+r.width/2)-ax,dy=(r.top+r.height/2)-ay;
+    const primary=dx*d[0]+dy*d[1],secondary=Math.abs(dx*d[1]-dy*d[0]);
+    const score=-primary-secondary*2.2;
+    if(score>edge){edge=score;best=el}
+   }
+  }
+  if(best){best.focus({preventScroll:true});best.scrollIntoView({block:'nearest',inline:'nearest'});e.preventDefault()}
+ });
+}
+
 async function checkAdmin(){
  const {data,error}=await sb.auth.getUser();
  adminUser=!error&&data&&data.user&&data.user.id===ADMIN_UID?data.user:null;
@@ -192,6 +252,7 @@ $('playlistFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{
 $('search').oninput=()=>{shownLimit=300;draw()};$('filter').oninput=()=>{shownLimit=300;draw()};$('country').onchange=()=>{active='সব';shownLimit=300;draw()};
 $('clear').onclick=()=>{if(!confirm('এই ডিভাইসের সংরক্ষিত Playlist মুছবেন?'))return;entries=[];localStorage.removeItem(DB);$('channels').innerHTML='<div class="empty">কোনো Playlist নেই।</div>';draw();say('এই ডিভাইসের তালিকা মুছে ফেলা হয়েছে।')};
 try{const saved=JSON.parse(localStorage.getItem(DB)||'[]');if(Array.isArray(saved)){entries=saved;draw();if(entries.length)say(entries.length+'টি সংরক্ষিত চ্যানেল পাওয়া গেছে।')}}catch(e){}
+enableTVRemote();
 checkAdmin().then(loadCloud);
 sb.auth.onAuthStateChange(()=>{checkAdmin()});
 })();
