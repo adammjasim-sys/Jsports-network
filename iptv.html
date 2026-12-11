@@ -38,8 +38,16 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:70vh;background:#000
 <header><div class="brand"><b>JS</b> JSPORTS IPTV</div><a class="back" href="./">← মূল ওয়েবসাইট</a></header>
 <div class="layout">
 <aside>
+<h1>Cloud Admin Login</h1>
+<p class="note">Admin login করলে M3U playlist Supabase-এ স্থায়ীভাবে Save হবে এবং সব ডিভাইসে দেখা যাবে।</p>
+<div class="stack" id="cloudAdmin">
+<label class="note" for="adminEmail">Admin Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email">
+<label class="note" for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Admin password">
+<div class="row"><button id="adminLogin">Login</button><button class="secondary" id="adminLogout" style="display:none">Logout</button></div>
+<div class="status" id="cloudStatus" role="status">Supabase সংযোগ প্রস্তুত হচ্ছে…</div>
+</div>
 <h1>Playlist যোগ করুন</h1>
-<p class="note">নিজের বা ব্যবহারের অনুমতি আছে এমন M3U/M3U8 playlist ব্যবহার করুন।</p>
+<p class="note">নিজের বা ব্যবহারের অনুমতি আছে এমন M3U/M3U8 playlist ব্যবহার করুন। Admin login ছাড়া শুধু এই ডিভাইসে লোড হবে।</p>
 <div class="stack">
 <label class="note" for="playlistUrl">M3U URL</label><input id="playlistUrl" type="url" placeholder="https://example.com/playlist.m3u">
 <button id="loadUrl">URL থেকে Load</button>
@@ -52,7 +60,7 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:70vh;background:#000
 <label class="note" for="country">দেশ / গ্রুপ</label><select id="country"><option value="">সব দেশ ও গ্রুপ</option></select>
 <button class="secondary" id="clear">এই ডিভাইসের তালিকা মুছুন</button>
 </div>
-<p class="note">এই প্রথম সংস্করণে আপলোড করা তালিকা এই ডিভাইসের ব্রাউজারে রাখা হয়। অন্য ডিভাইসে দেখাতে Cloud Playlist Storage সংযোগ প্রয়োজন।</p>
+<p class="note">Cloud playlist সব ডিভাইসে পাওয়া যাবে। Admin login ছাড়া নতুন playlist শুধু এই ডিভাইসে থাকবে।</p>
 </aside>
 <main>
 <h1>Live TV</h1><p class="note">Playlist থেকে একটি চ্যানেল নির্বাচন করুন। কিছু stream বন্ধ, geo-restricted বা unsupported হতে পারে।</p>
@@ -63,12 +71,82 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:70vh;background:#000
 <div class="channels" id="channels"><div class="empty">M3U URL দিন অথবা M3U ফাইল আপলোড করুন।</div></div>
 </main>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id), video=$('video');
-let entries=[],active='সব',hls=null;
+let entries=[],active='সব',hls=null,adminUser=null;
 const DB='jsports-iptv-v1';
+const SUPABASE_URL='https://vfcmzvtofozwdpxrnubu.supabase.co';
+const SUPABASE_KEY='sb_publishable_srqCGw2cm7-O1HeJEyQphg_ZBdhla2G';
+const ADMIN_UID='148d9bb6-ea46-4602-99a6-026ded406266';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:false,flowType:'pkce'}});
+function cloudSay(t){$('cloudStatus').textContent=t}
+async function checkAdmin(){
+ const {data,error}=await sb.auth.getUser();
+ adminUser=!error&&data&&data.user&&data.user.id===ADMIN_UID?data.user:null;
+ $('adminLogin').style.display=adminUser?'none':'block';
+ $('adminEmail').style.display=adminUser?'none':'block';
+ $('adminPassword').style.display=adminUser?'none':'block';
+ $('adminLogout').style.display=adminUser?'block':'none';
+ cloudSay(adminUser?'Admin Login সফল। নতুন Playlist Cloud-এ Save হবে।':'Admin Login করুন—Cloud Upload চালু হবে।');
+ return adminUser;
+}
+$('adminLogin').onclick=async()=>{
+ const email=$('adminEmail').value.trim(),password=$('adminPassword').value;
+ if(!email||!password)return cloudSay('Admin email ও password লিখুন।');
+ $('adminLogin').disabled=true;cloudSay('Login হচ্ছে…');
+ const {data,error}=await sb.auth.signInWithPassword({email,password});
+ $('adminLogin').disabled=false;
+ if(error){cloudSay('Login হয়নি: '+error.message);return}
+ if(!data.user||data.user.id!==ADMIN_UID){await sb.auth.signOut();cloudSay('এই অ্যাকাউন্টটি Admin হিসেবে অনুমোদিত নয়।');return}
+ $('adminPassword').value='';await checkAdmin();
+};
+$('adminLogout').onclick=async()=>{await sb.auth.signOut();await checkAdmin()};
+async function saveCloud(rawText,sourceName,channels){
+ if(!adminUser)throw new Error('Cloud Save করতে Admin Login করুন।');
+ const safeName=String(sourceName||'playlist.m3u').replace(/[^a-zA-Z0-9._-]/g,'_').slice(0,100)||'playlist.m3u';
+ const unique=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));
+ const storagePath=unique+'-'+safeName;
+ const {error:upErr}=await sb.storage.from('m3u-playlists').upload(storagePath,new Blob([rawText],{type:'audio/x-mpegurl'}),{contentType:'audio/x-mpegurl',upsert:false});
+ if(upErr)throw new Error('Storage upload: '+upErr.message);
+ let playlistId=null;
+ try{
+  const {data:pl,error:plErr}=await sb.from('playlists').insert({name:safeName,original_filename:String(sourceName||safeName),storage_path:storagePath,channel_count:channels.length,status:'processing'}).select('id').single();
+  if(plErr)throw plErr;playlistId=pl.id;
+  for(let i=0;i<channels.length;i+=400){
+   const rows=channels.slice(i,i+400).map(c=>({playlist_id:playlistId,name:c.name,stream_url:c.url,logo_url:c.logo||null,country:c.country||null,category:c.category||null,group_title:c.group||null,tvg_name:c.name||null}));
+   const {error}=await sb.from('channels').insert(rows);if(error)throw error;
+  }
+  const {error:readyErr}=await sb.from('playlists').update({status:'ready',channel_count:channels.length}).eq('id',playlistId);
+  if(readyErr)throw readyErr;
+  cloudSay(channels.length+'টি চ্যানেল Cloud-এ Save হয়েছে।');
+ }catch(err){
+  if(playlistId)await sb.from('playlists').delete().eq('id',playlistId);
+  await sb.storage.from('m3u-playlists').remove([storagePath]);
+  throw err;
+ }
+}
+async function loadCloud(){
+ try{
+  cloudSay('Cloud playlist লোড হচ্ছে…');
+  const {data:files,error}=await sb.from('playlists').select('id,name,original_filename,channel_count,status').eq('status','ready').order('created_at',{ascending:false});
+  if(error)throw error;
+  const all=[];
+  for(const file of (files||[])){
+   let from=0;
+   while(true){
+    const {data:batch,error:chErr}=await sb.from('channels').select('name,stream_url,logo_url,country,category,group_title').eq('playlist_id',file.id).order('created_at',{ascending:true}).range(from,from+999);
+    if(chErr)throw chErr;
+    (batch||[]).forEach(c=>{if(c.stream_url)all.push({name:c.name||'TV Channel',url:c.stream_url,logo:c.logo_url||'',group:c.group_title||c.country||c.category||'অন্যান্য',country:c.country||'',category:c.category||''})});
+    if(!batch||batch.length<1000)break;from+=1000;
+   }
+  }
+  if(all.length){entries=all;persist();draw();say(all.length.toLocaleString()+'টি Cloud channel লোড হয়েছে ('+(files||[]).length+'টি Playlist)।')}
+  cloudSay('Cloud সংযুক্ত। '+(files||[]).length+'টি Playlist পাওয়া গেছে।');
+ }catch(err){cloudSay('Cloud Load হয়নি: '+err.message)}
+}
 function say(t){$('status').textContent=t}
 function parseM3U(src){
  const lines=src.replace(/^\uFEFF/,'').split(/\r?\n/);let pending=null,out=[];
@@ -107,11 +185,13 @@ function play(ch){
  video.play().catch(()=>say('এই stream চালু করা যায়নি। অন্য চ্যানেল চেষ্টা করুন।'));
 }
 function accept(text){const data=parseM3U(text);if(!data.length){say('M3U-তে কোনো channel URL পাওয়া যায়নি।');return}entries=data;active='সব';persist();draw();say(data.length+'টি চ্যানেল লোড হয়েছে।')}
-$('loadUrl').onclick=async()=>{const url=$('playlistUrl').value.trim();if(!url)return say('আগে M3U URL লিখুন।');try{say('Playlist লোড হচ্ছে…');const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);accept(await r.text())}catch(e){say('URL লোড হয়নি: CORS/নেটওয়ার্ক বাধা থাকতে পারে। ফাইল আপলোড চেষ্টা করুন।')}};
-$('playlistFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{accept(await f.text())}catch(err){say('ফাইল পড়া যায়নি।')}};
+$('loadUrl').onclick=async()=>{const url=$('playlistUrl').value.trim();if(!url)return say('আগে M3U URL লিখুন।');try{say('Playlist লোড হচ্ছে…');const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);accept(await r.text(),'M3U_URL.m3u')}catch(e){say('URL লোড হয়নি: CORS/নেটওয়ার্ক বাধা থাকতে পারে। ফাইল আপলোড চেষ্টা করুন।')}};
+$('playlistFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{accept(await f.text(),f.name)}catch(err){say('ফাইল পড়া যায়নি।')}};
 $('search').oninput=draw;$('filter').oninput=draw;$('country').onchange=()=>{active='সব';draw()};
 $('clear').onclick=()=>{if(!confirm('এই ডিভাইসের সংরক্ষিত Playlist মুছবেন?'))return;entries=[];localStorage.removeItem(DB);$('channels').innerHTML='<div class="empty">কোনো Playlist নেই।</div>';draw();say('এই ডিভাইসের তালিকা মুছে ফেলা হয়েছে।')};
 try{const saved=JSON.parse(localStorage.getItem(DB)||'[]');if(Array.isArray(saved)){entries=saved;draw();if(entries.length)say(entries.length+'টি সংরক্ষিত চ্যানেল পাওয়া গেছে।')}}catch(e){}
+checkAdmin().then(loadCloud);
+sb.auth.onAuthStateChange(()=>{checkAdmin()});
 })();
 </script>
 </body></html>
