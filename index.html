@@ -1717,6 +1717,35 @@ function renderMovieChannels(){
 }
 
 let channelRenderLimit=40;
+function makeSidebarChannelCard(c,index){
+  const card=document.createElement("article");card.className="channel-card";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Select channel "+c.name);card.dataset.channelIndex=String(index);
+  const favBtn=document.createElement("button");favBtn.type="button";favBtn.className="favorite-toggle";
+  const isFav=favoriteChannels.some(item=>channelKey(item)===channelKey(c));
+  favBtn.textContent=isFav?"★":"☆";favBtn.classList.toggle("is-favorite",isFav);
+  favBtn.setAttribute("aria-label",isFav?"Remove from favorites":"Add to favorites");
+  favBtn.title=isFav?"Remove from favorites":"Add to favorites";
+  favBtn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();toggleFavorite(c);});
+  card.appendChild(favBtn);
+  if(currentChannel&&currentChannel.name===c.name&&currentChannel.streamUrl===c.streamUrl)card.classList.add("selected");
+  card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();selectChannel(c);grid.querySelectorAll(".channel-card.selected").forEach(el=>el.classList.remove("selected"));card.classList.add("selected");}});
+  const top=document.createElement("div");top.className="card-top";
+  const logo=document.createElement("div");logo.className="logo";logo.style.background=c.color||"#236b91";logo.textContent=c.short||"TV";
+  const logoSrc=c.logo||"";
+  if(logoSrc){const img=document.createElement("img");img.src=logoSrc;img.alt="";img.style.cssText="width:100%;height:100%;object-fit:contain;background:#fff";img.onerror=()=>{img.remove();logo.textContent=c.short||"TV";};logo.textContent="";logo.appendChild(img);}
+  const info=document.createElement("div");info.className="channel-info";
+  const name=document.createElement("h3");name.textContent=c.name;
+  const meta=document.createElement("div");meta.className="meta";meta.textContent=(c.category||"TV")+" · "+(c.country||"Playlist");
+  info.append(name,meta);top.append(logo,info);
+  const label=document.createElement("span");label.className="channel-label"+(c.isPlaylist?" playlist":(c.type==="live"?"":" website"));
+  label.textContent=c.isPlaylist?"M3U PLAYLIST STREAM":(c.type==="live"?"OFFICIAL LIVE PAGE":c.type==="website"?"OFFICIAL WEBSITE / PLATFORM":"SOURCE UNAVAILABLE");
+  const actions=document.createElement("div");actions.className="card-actions";
+  const watch=document.createElement("button");watch.className="watch-btn";watch.type="button";watch.textContent=c.isPlaylist?"▶ Play Stream":c.url?"▶ Live TV":"Unavailable";
+  if(!c.url&&!c.streamUrl)watch.classList.add("unavailable");
+  watch.addEventListener("click",()=>selectChannel(c));
+  actions.appendChild(watch);
+  if(c.url){const site=document.createElement("a");site.className="site-btn";site.href=c.url;site.target="_blank";site.rel="noopener";site.textContent="Website ↗";actions.appendChild(site);}
+  card.append(top,label,actions);return card;
+}
 function render(renderSections=true){
   if(renderSections){renderHighlights();renderMovieChannels();}
   const q=search.value.toLowerCase().trim(),selectedCountry=country.value;
@@ -1737,46 +1766,58 @@ function render(renderSections=true){
   }
   grid.innerHTML="";
   if(!results.length){grid.innerHTML='<div class="empty">কোনো চ্যানেল পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';return;}
-  results.slice(0,channelRenderLimit).forEach(index=>{
-    const c=all[index];
-    const card=document.createElement("article");card.className="channel-card";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Select channel "+c.name);card.dataset.channelIndex=String(index);
-    const favBtn=document.createElement("button");favBtn.type="button";favBtn.className="favorite-toggle";
-    const isFav=favoriteChannels.some(item=>channelKey(item)===channelKey(c));
-    favBtn.textContent=isFav?"★":"☆";favBtn.classList.toggle("is-favorite",isFav);
-    favBtn.setAttribute("aria-label",isFav?"Remove from favorites":"Add to favorites");
-    favBtn.title=isFav?"Remove from favorites":"Add to favorites";
-    favBtn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();toggleFavorite(c);});
-    card.appendChild(favBtn);
-    if(currentChannel&&currentChannel.name===c.name&&currentChannel.streamUrl===c.streamUrl)card.classList.add("selected");
-    card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();selectChannel(c);grid.querySelectorAll(".channel-card.selected").forEach(el=>el.classList.remove("selected"));card.classList.add("selected");}});
-    const top=document.createElement("div");top.className="card-top";
-    const logo=document.createElement("div");logo.className="logo";logo.style.background=c.color||"#236b91";logo.textContent=c.short||"TV";
-    const logoSrc=c.logo||"";
-    if(logoSrc){const img=document.createElement("img");img.src=logoSrc;img.alt="";img.style.cssText="width:100%;height:100%;object-fit:contain;background:#fff";img.onerror=()=>{img.remove();logo.textContent=c.short||"TV";};logo.textContent="";logo.appendChild(img);}
-    const info=document.createElement("div");info.className="channel-info";
-    const name=document.createElement("h3");name.textContent=c.name;
-    const meta=document.createElement("div");meta.className="meta";meta.textContent=(c.category||"TV")+" · "+(c.country||"Playlist");
-    info.append(name,meta);top.append(logo,info);
-    const label=document.createElement("span");label.className="channel-label"+(c.isPlaylist?" playlist":(c.type==="live"?"":" website"));
-    label.textContent=c.isPlaylist?"M3U PLAYLIST STREAM":(c.type==="live"?"OFFICIAL LIVE PAGE":c.type==="website"?"OFFICIAL WEBSITE / PLATFORM":"SOURCE UNAVAILABLE");
-    const actions=document.createElement("div");actions.className="card-actions";
-    const watch=document.createElement("button");watch.className="watch-btn";watch.type="button";watch.textContent=c.isPlaylist?"▶ Play Stream":c.url?"▶ Live TV":"Unavailable";
-    if(!c.url&&!c.streamUrl)watch.classList.add("unavailable");
-    watch.addEventListener("click",()=>selectChannel(c));
-    actions.appendChild(watch);
-    if(c.url){const site=document.createElement("a");site.className="site-btn";site.href=c.url;site.target="_blank";site.rel="noopener";site.textContent="Website ↗";actions.appendChild(site);}
-    card.append(top,label,actions);grid.appendChild(card);
-  });
-  if(results.length>channelRenderLimit){
-    const more=document.createElement("button");
-    more.type="button";more.className="secondary-btn";more.textContent="আরও ৪০টি চ্যানেল দেখুন ("+results.length+"টির মধ্যে)";
+
+  // Official directory channels stay as individual entries. All uploaded M3U
+  // channels are grouped together inside one expandable Master Playlist folder.
+  const officialResults=results.filter(index=>index<channels.length);
+  const playlistResults=results.filter(index=>index>=channels.length);
+  officialResults.slice(0,channelRenderLimit).forEach(index=>grid.appendChild(makeSidebarChannelCard(all[index],index)));
+  if(officialResults.length>channelRenderLimit){
+    const more=document.createElement("button");more.type="button";more.className="secondary-btn";
+    more.textContent="আরও ৪০টি Official channel দেখুন ("+officialResults.length+"টির মধ্যে)";
     more.style.cssText="display:block;width:100%;margin:12px 0;padding:14px";
-    more.addEventListener("click",()=>{
-      const current=grid.querySelectorAll(".channel-card").length;
-      channelRenderLimit=Math.min(current+40,results.length);
-      render(false);
-    });
+    more.addEventListener("click",()=>{channelRenderLimit=Math.min(channelRenderLimit+40,officialResults.length);render(false);});
     grid.appendChild(more);
+  }
+
+  if(playlistResults.length){
+    const master=document.createElement("details");master.className="master-playlist-folder";
+    master.open=!!q||selectedCountry!=="all"||activeCategory!=="সব চ্যানেল";
+    master.style.cssText="grid-column:1/-1;border:1px solid #36536a;border-radius:12px;background:#101b28;padding:0 12px;margin:8px 0";
+    const masterSummary=document.createElement("summary");
+    masterSummary.style.cssText="cursor:pointer;list-style:none;padding:15px 4px;font-weight:800;color:#eaf5ff;display:flex;justify-content:space-between;gap:8px;align-items:center";
+    const masterTitle=document.createElement("span");masterTitle.textContent="📁 MASTER M3U PLAYLIST";
+    const masterCount=document.createElement("span");masterCount.textContent=playlistResults.length+" channels";masterCount.style.cssText="font-size:12px;color:#8fd3c8;white-space:nowrap";
+    masterSummary.append(masterTitle,masterCount);master.appendChild(masterSummary);
+    const countryWrap=document.createElement("div");countryWrap.style.cssText="display:grid;gap:8px;padding:0 0 12px";
+    const byCountry=new Map();
+    playlistResults.forEach(index=>{const key=all[index].country||"আন্তর্জাতিক";if(!byCountry.has(key))byCountry.set(key,[]);byCountry.get(key).push(index);});
+    const preferred=["বাংলাদেশ","ভারত","পাকিস্তান","আন্তর্জাতিক"];
+    const countryNames=[...byCountry.keys()].sort((a,b)=>{const ai=preferred.indexOf(a),bi=preferred.indexOf(b);if(ai!==-1||bi!==-1)return (ai===-1?99:ai)-(bi===-1?99:bi);return a.localeCompare(b,"bn");});
+    countryNames.forEach(countryName=>{
+      const indexes=byCountry.get(countryName);
+      const countryFolder=document.createElement("details");countryFolder.className="master-country-folder";
+      countryFolder.style.cssText="border:1px solid #2b4054;border-radius:9px;background:#142333;padding:0 10px";
+      countryFolder.open=!!q||selectedCountry===countryName;
+      const summary=document.createElement("summary");summary.style.cssText="cursor:pointer;padding:11px 2px;color:#e2edf7;font-weight:700;list-style-position:inside";
+      summary.textContent="🌍 "+countryName+" ("+indexes.length+")";countryFolder.appendChild(summary);
+      const channelWrap=document.createElement("div");channelWrap.style.cssText="display:grid;gap:9px;padding:4px 0 10px";
+      let shown=0;
+      const drawMore=()=>{
+        const next=Math.min(shown+40,indexes.length);
+        for(;shown<next;shown++)channelWrap.appendChild(makeSidebarChannelCard(all[indexes[shown]],indexes[shown]));
+        const oldMore=channelWrap.querySelector(".master-more-channels");if(oldMore)oldMore.remove();
+        if(shown<indexes.length){
+          const more=document.createElement("button");more.type="button";more.className="secondary-btn master-more-channels";
+          more.style.cssText="width:100%;padding:12px";more.textContent="আরও ৪০টি চ্যানেল দেখুন ("+shown+"/"+indexes.length+")";
+          more.addEventListener("click",drawMore);channelWrap.appendChild(more);
+        }
+      };
+      countryFolder.addEventListener("toggle",()=>{if(countryFolder.open&&shown===0)drawMore();});
+      countryFolder.appendChild(channelWrap);countryWrap.appendChild(countryFolder);
+      if(countryFolder.open)drawMore();
+    });
+    master.appendChild(countryWrap);grid.appendChild(master);
   }
 }
 // Robust channel selection: handle clicks anywhere inside a sidebar channel row.
