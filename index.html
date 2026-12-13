@@ -965,6 +965,28 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 @media(max-width:520px){.jsports-tv-featured{align-items:flex-start;flex-direction:column;padding:12px;gap:12px}.jsports-tv-featured-main{gap:10px}.jsports-tv-featured-logo{width:46px;height:46px;flex-basis:46px;border-radius:11px;font-size:14px}.jsports-tv-featured-link{width:100%;box-sizing:border-box}}
 </style>
 
+
+<style id="sticky-live-player-scroll-fix">
+/* Keep the large live player visible while scrolling channel sections below it.
+   Desktop only; mobile layout and the compact player remain unchanged. */
+@media (min-width: 761px) {
+  #livePlayer {
+    position: sticky !important;
+    top: 82px !important;
+    z-index: 70 !important;
+    align-self: start;
+    max-height: calc(100vh - 94px);
+  }
+  #livePlayer .player-screen {
+    max-height: min(52vh, 520px);
+    min-height: 220px;
+  }
+  #livePlayer #liveVideo {
+    max-height: min(52vh, 520px);
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="topbar">
