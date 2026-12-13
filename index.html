@@ -1781,8 +1781,8 @@ function render(renderSections=true){
     grid.appendChild(more);
   }
 
-  // Show every uploaded M3U file by its own filename. Each file opens to reveal
-  // only the channels stored in that particular upload.
+  // Keep the sidebar compact: one M3U FILES folder contains the uploaded
+  // filenames; opening a filename reveals its country folders and channels.
   let fileGroups=Array.isArray(playlistFileGroups)?playlistFileGroups.slice():[];
   if(!fileGroups.length&&playlistChannels.length){
     const fallback=new Map();
@@ -1796,65 +1796,107 @@ function render(renderSections=true){
     }));
   }
 
-  fileGroups.forEach((file,fileIndex)=>{
-    const fileChannels=(file.channels||[]).filter(matchesChannel);
-    // Search by filename should also find the uploaded file and show its entries.
+  const visibleFiles=fileGroups.map(file=>{
+    const channelsInFile=file.channels||[];
+    const filtered=channelsInFile.filter(matchesChannel);
     const fileNameMatch=!!q&&String(file.name||"").toLowerCase().includes(q);
-    if(!fileChannels.length&&!fileNameMatch)return;
-    const visibleChannels=fileNameMatch?(file.channels||[]):fileChannels;
-    const folder=document.createElement("details");folder.className="master-playlist-folder";
-    folder.style.cssText="grid-column:1/-1;border:1px solid #36536a;border-radius:12px;background:#101b28;padding:0 12px;margin:8px 0";
-    folder.open=!!q||selectedCountry!=="all"||activeCategory!=="সব চ্যানেল";
-    const summary=document.createElement("summary");
-    summary.style.cssText="cursor:pointer;list-style:none;padding:14px 4px;font-weight:800;color:#eaf5ff;display:flex;justify-content:space-between;gap:8px;align-items:center";
-    const title=document.createElement("span");title.style.cssText="min-width:0;overflow-wrap:anywhere";title.textContent="📁 "+(file.name||"M3U Playlist");
-    const count=document.createElement("span");count.style.cssText="font-size:12px;color:#8fd3c8;white-space:nowrap";
-    count.textContent=(fileChannels.length||visibleChannels.length)+" / "+(file.channels||[]).length+" channels";
-    summary.append(title,count);folder.appendChild(summary);
-    const countryWrap=document.createElement("div");countryWrap.style.cssText="display:grid;gap:8px;padding:0 0 12px";
-    const byCountry=new Map();
-    visibleChannels.forEach(c=>{
-      const key=c.country||"আন্তর্জাতিক";
-      if(!byCountry.has(key))byCountry.set(key,[]);
-      byCountry.get(key).push(c);
+    return {file,channels:fileNameMatch?channelsInFile:filtered,fileNameMatch};
+  }).filter(entry=>entry.channels.length||entry.fileNameMatch);
+
+  if(visibleFiles.length){
+    const totalFileChannelCount=fileGroups.reduce((sum,file)=>sum+(file.channels||[]).length,0);
+    const filesFolder=document.createElement("details");
+    filesFolder.className="master-playlist-folder master-playlist-files";
+    filesFolder.style.cssText="grid-column:1/-1;border:1px solid #36536a;border-radius:12px;background:#101b28;padding:0 12px;margin:8px 0";
+    filesFolder.open=!!q||selectedCountry!=="all"||activeCategory!=="সব চ্যানেল";
+
+    const filesSummary=document.createElement("summary");
+    filesSummary.style.cssText="cursor:pointer;list-style:none;padding:13px 4px;font-weight:800;color:#eaf5ff;display:flex;justify-content:space-between;gap:8px;align-items:center";
+    const filesTitle=document.createElement("span");filesTitle.textContent="📁 M3U FILES";
+    const filesCount=document.createElement("span");filesCount.style.cssText="font-size:12px;color:#8fd3c8;white-space:nowrap";
+    filesCount.textContent=visibleFiles.length+" files · "+totalFileChannelCount+" channels";
+    filesSummary.append(filesTitle,filesCount);filesFolder.appendChild(filesSummary);
+
+    const fileList=document.createElement("div");
+    fileList.style.cssText="display:grid;gap:8px;padding:0 0 12px";
+
+    visibleFiles.forEach(({file,channels:visibleChannels,fileNameMatch})=>{
+      const fileFolder=document.createElement("details");
+      fileFolder.className="master-playlist-file";
+      fileFolder.style.cssText="border:1px solid #2b4054;border-radius:9px;background:#142333;padding:0 10px";
+      fileFolder.open=fileNameMatch;
+
+      const fileSummary=document.createElement("summary");
+      fileSummary.style.cssText="cursor:pointer;padding:11px 2px;color:#e2edf7;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center";
+      const fileTitle=document.createElement("span");
+      fileTitle.style.cssText="min-width:0;overflow-wrap:anywhere";
+      fileTitle.textContent="📄 "+(file.name||"M3U Playlist");
+      const fileCount=document.createElement("span");
+      fileCount.style.cssText="font-size:11px;color:#8fd3c8;white-space:nowrap";
+      fileCount.textContent=visibleChannels.length+" channels";
+      fileSummary.append(fileTitle,fileCount);fileFolder.appendChild(fileSummary);
+
+      const countryWrap=document.createElement("div");
+      countryWrap.style.cssText="display:grid;gap:7px;padding:0 0 10px";
+      const byCountry=new Map();
+      visibleChannels.forEach(channel=>{
+        const key=channel.country||"আন্তর্জাতিক";
+        if(!byCountry.has(key))byCountry.set(key,[]);
+        byCountry.get(key).push(channel);
+      });
+      const preferred=["বাংলাদেশ","ভারত","পাকিস্তান","আন্তর্জাতিক"];
+      const countryNames=[...byCountry.keys()].sort((a,b)=>{
+        const ai=preferred.indexOf(a),bi=preferred.indexOf(b);
+        if(ai!==-1||bi!==-1)return (ai===-1?99:ai)-(bi===-1?99:bi);
+        return a.localeCompare(b,"bn");
+      });
+
+      countryNames.forEach(countryName=>{
+        const entries=byCountry.get(countryName);
+        const countryFolder=document.createElement("details");
+        countryFolder.className="master-country-folder";
+        countryFolder.style.cssText="border:1px solid #26394b;border-radius:8px;background:#101e2c;padding:0 9px";
+        countryFolder.open=selectedCountry===countryName;
+
+        const countrySummary=document.createElement("summary");
+        countrySummary.style.cssText="cursor:pointer;padding:9px 2px;color:#dce8f2;font-weight:650";
+        countrySummary.textContent="🌍 "+countryName+" ("+entries.length+")";
+        countryFolder.appendChild(countrySummary);
+
+        const channelWrap=document.createElement("div");
+        channelWrap.style.cssText="display:grid;gap:8px;padding:3px 0 9px";
+        let shown=0;
+        const drawMore=()=>{
+          const next=Math.min(shown+40,entries.length);
+          for(;shown<next;shown++){
+            const channel=entries[shown];
+            const channelIndex=all.findIndex(item=>item.isPlaylist&&item.streamUrl===channel.streamUrl);
+            channelWrap.appendChild(makeSidebarChannelCard(channel,channelIndex));
+          }
+          const oldMore=channelWrap.querySelector(".master-more-channels");
+          if(oldMore)oldMore.remove();
+          if(shown<entries.length){
+            const more=document.createElement("button");
+            more.type="button";more.className="secondary-btn master-more-channels";
+            more.style.cssText="width:100%;padding:10px";
+            more.textContent="আরও ৪০টি চ্যানেল দেখুন ("+shown+"/"+entries.length+")";
+            more.addEventListener("click",drawMore);
+            channelWrap.appendChild(more);
+          }
+        };
+        countryFolder.addEventListener("toggle",()=>{if(countryFolder.open&&shown===0)drawMore();});
+        countryFolder.appendChild(channelWrap);
+        if(countryFolder.open)drawMore();
+        countryWrap.appendChild(countryFolder);
+      });
+
+      fileFolder.appendChild(countryWrap);
+      fileList.appendChild(fileFolder);
     });
-    const preferred=["বাংলাদেশ","ভারত","পাকিস্তান","আন্তর্জাতিক"];
-    const countryNames=[...byCountry.keys()].sort((a,b)=>{
-      const ai=preferred.indexOf(a),bi=preferred.indexOf(b);
-      if(ai!==-1||bi!==-1)return (ai===-1?99:ai)-(bi===-1?99:bi);
-      return a.localeCompare(b,"bn");
-    });
-    countryNames.forEach(countryName=>{
-      const entries=byCountry.get(countryName);
-      const countryFolder=document.createElement("details");countryFolder.className="master-country-folder";
-      countryFolder.style.cssText="border:1px solid #2b4054;border-radius:9px;background:#142333;padding:0 10px";
-      countryFolder.open=!!q||selectedCountry===countryName;
-      const countrySummary=document.createElement("summary");
-      countrySummary.style.cssText="cursor:pointer;padding:11px 2px;color:#e2edf7;font-weight:700;list-style-position:inside";
-      countrySummary.textContent="🌍 "+countryName+" ("+entries.length+")";
-      countryFolder.appendChild(countrySummary);
-      const channelWrap=document.createElement("div");channelWrap.style.cssText="display:grid;gap:9px;padding:4px 0 10px";
-      let shown=0;
-      const drawMore=()=>{
-        const next=Math.min(shown+40,entries.length);
-        for(;shown<next;shown++){
-          const channel=entries[shown];
-          const channelIndex=all.findIndex(item=>item.isPlaylist&&item.streamUrl===channel.streamUrl);
-          channelWrap.appendChild(makeSidebarChannelCard(channel,channelIndex));
-        }
-        const oldMore=channelWrap.querySelector(".master-more-channels");if(oldMore)oldMore.remove();
-        if(shown<entries.length){
-          const more=document.createElement("button");more.type="button";more.className="secondary-btn master-more-channels";
-          more.style.cssText="width:100%;padding:12px";more.textContent="আরও ৪০টি চ্যানেল দেখুন ("+shown+"/"+entries.length+")";
-          more.addEventListener("click",drawMore);channelWrap.appendChild(more);
-        }
-      };
-      countryFolder.addEventListener("toggle",()=>{if(countryFolder.open&&shown===0)drawMore();});
-      countryFolder.appendChild(channelWrap);countryWrap.appendChild(countryFolder);
-      if(countryFolder.open)drawMore();
-    });
-    folder.appendChild(countryWrap);grid.appendChild(folder);
-  });
+
+    filesFolder.appendChild(fileList);
+    grid.appendChild(filesFolder);
+  }
 }
 // Robust channel selection: handle clicks anywhere inside a sidebar channel row.
 grid.addEventListener("click",event=>{
