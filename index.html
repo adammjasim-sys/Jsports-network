@@ -1277,6 +1277,7 @@ const channels = [
 const categories=["সব চ্যানেল","Sports","Cricket","Football","News TV","Entertainment","Movies","Kids","Education","Documentary","General TV"];
 let activeCategory="সব চ্যানেল";
 let playlistChannels=[];
+let playlistFileGroups=[];
 const PLAYLIST_STORAGE_KEY="jsports_network_saved_playlist_v1";
 const PLAYLIST_META_KEY="jsports_network_saved_playlist_meta_v1";
 const PLAYLIST_BACKUP_KEY="jsports_network_saved_playlist_backup_v1";
@@ -1718,7 +1719,9 @@ function renderMovieChannels(){
 
 let channelRenderLimit=40;
 function makeSidebarChannelCard(c,index){
-  const card=document.createElement("article");card.className="channel-card";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Select channel "+c.name);card.dataset.channelIndex=String(index);
+  const card=document.createElement("article");card.className="channel-card";card.tabIndex=0;
+  card.setAttribute("role","button");card.setAttribute("aria-label","Select channel "+c.name);
+  card.dataset.channelIndex=String(index);card.channelData=c;
   const favBtn=document.createElement("button");favBtn.type="button";favBtn.className="favorite-toggle";
   const isFav=favoriteChannels.some(item=>channelKey(item)===channelKey(c));
   favBtn.textContent=isFav?"★":"☆";favBtn.classList.toggle("is-favorite",isFav);
@@ -1750,27 +1753,25 @@ function render(renderSections=true){
   if(renderSections){renderHighlights();renderMovieChannels();}
   const q=search.value.toLowerCase().trim(),selectedCountry=country.value;
   const all=channels.concat(playlistChannels);
-  const results=[];
-  for(let index=0;index<all.length;index++){
-    const c=all[index];
+  const matchesChannel=c=>{
     const hay=(c.name+" "+c.country+" "+c.category).toLowerCase();
     const matchSearch=hay.includes(q);
     const matchCountry=selectedCountry==="all"||(selectedCountry==="Playlist"?c.isPlaylist:c.country===selectedCountry);
     const matchCategory=activeCategory==="সব চ্যানেল"||c.category===activeCategory;
-    if(matchSearch&&matchCountry&&matchCategory)results.push(index);
-  }
-  document.getElementById("channelCount").textContent=results.length+" Channels";
+    return matchSearch&&matchCountry&&matchCategory;
+  };
+  const officialResults=[];
+  all.forEach((c,index)=>{if(index<channels.length&&matchesChannel(c))officialResults.push(index);});
+  const playlistResultCount=playlistChannels.filter(matchesChannel).length;
+  const totalResults=officialResults.length+playlistResultCount;
+  document.getElementById("channelCount").textContent=totalResults+" Channels";
   if(mobileChannelToggle){
-    const total=[...channels,...playlistChannels].length;
+    const total=channels.length+playlistChannels.length;
     mobileChannelToggle.title="সব "+total+"টি চ্যানেল দেখতে চাপুন";
   }
   grid.innerHTML="";
-  if(!results.length){grid.innerHTML='<div class="empty">কোনো চ্যানেল পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';return;}
+  if(!totalResults){grid.innerHTML='<div class="empty">কোনো চ্যানেল পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';return;}
 
-  // Official directory channels stay as individual entries. All uploaded M3U
-  // channels are grouped together inside one expandable Master Playlist folder.
-  const officialResults=results.filter(index=>index<channels.length);
-  const playlistResults=results.filter(index=>index>=channels.length);
   officialResults.slice(0,channelRenderLimit).forEach(index=>grid.appendChild(makeSidebarChannelCard(all[index],index)));
   if(officialResults.length>channelRenderLimit){
     const more=document.createElement("button");more.type="button";more.className="secondary-btn";
@@ -1780,36 +1781,71 @@ function render(renderSections=true){
     grid.appendChild(more);
   }
 
-  if(playlistResults.length){
-    const master=document.createElement("details");master.className="master-playlist-folder";
-    master.open=!!q||selectedCountry!=="all"||activeCategory!=="সব চ্যানেল";
-    master.style.cssText="grid-column:1/-1;border:1px solid #36536a;border-radius:12px;background:#101b28;padding:0 12px;margin:8px 0";
-    const masterSummary=document.createElement("summary");
-    masterSummary.style.cssText="cursor:pointer;list-style:none;padding:15px 4px;font-weight:800;color:#eaf5ff;display:flex;justify-content:space-between;gap:8px;align-items:center";
-    const masterTitle=document.createElement("span");masterTitle.textContent="📁 MASTER M3U PLAYLIST";
-    const masterCount=document.createElement("span");masterCount.textContent=playlistResults.length+" channels";masterCount.style.cssText="font-size:12px;color:#8fd3c8;white-space:nowrap";
-    masterSummary.append(masterTitle,masterCount);master.appendChild(masterSummary);
+  // Show every uploaded M3U file by its own filename. Each file opens to reveal
+  // only the channels stored in that particular upload.
+  let fileGroups=Array.isArray(playlistFileGroups)?playlistFileGroups.slice():[];
+  if(!fileGroups.length&&playlistChannels.length){
+    const fallback=new Map();
+    playlistChannels.forEach(c=>{
+      const name=c.playlistSource||"Saved M3U Playlist";
+      if(!fallback.has(name))fallback.set(name,[]);
+      fallback.get(name).push(c);
+    });
+    fileGroups=[...fallback.entries()].map(([name,fileChannels])=>({
+      id:"local-"+name,name,createdAt:"",channelCount:fileChannels.length,channels:fileChannels
+    }));
+  }
+
+  fileGroups.forEach((file,fileIndex)=>{
+    const fileChannels=(file.channels||[]).filter(matchesChannel);
+    // Search by filename should also find the uploaded file and show its entries.
+    const fileNameMatch=!!q&&String(file.name||"").toLowerCase().includes(q);
+    if(!fileChannels.length&&!fileNameMatch)return;
+    const visibleChannels=fileNameMatch?(file.channels||[]):fileChannels;
+    const folder=document.createElement("details");folder.className="master-playlist-folder";
+    folder.style.cssText="grid-column:1/-1;border:1px solid #36536a;border-radius:12px;background:#101b28;padding:0 12px;margin:8px 0";
+    folder.open=!!q||selectedCountry!=="all"||activeCategory!=="সব চ্যানেল";
+    const summary=document.createElement("summary");
+    summary.style.cssText="cursor:pointer;list-style:none;padding:14px 4px;font-weight:800;color:#eaf5ff;display:flex;justify-content:space-between;gap:8px;align-items:center";
+    const title=document.createElement("span");title.style.cssText="min-width:0;overflow-wrap:anywhere";title.textContent="📁 "+(file.name||"M3U Playlist");
+    const count=document.createElement("span");count.style.cssText="font-size:12px;color:#8fd3c8;white-space:nowrap";
+    count.textContent=(fileChannels.length||visibleChannels.length)+" / "+(file.channels||[]).length+" channels";
+    summary.append(title,count);folder.appendChild(summary);
     const countryWrap=document.createElement("div");countryWrap.style.cssText="display:grid;gap:8px;padding:0 0 12px";
     const byCountry=new Map();
-    playlistResults.forEach(index=>{const key=all[index].country||"আন্তর্জাতিক";if(!byCountry.has(key))byCountry.set(key,[]);byCountry.get(key).push(index);});
+    visibleChannels.forEach(c=>{
+      const key=c.country||"আন্তর্জাতিক";
+      if(!byCountry.has(key))byCountry.set(key,[]);
+      byCountry.get(key).push(c);
+    });
     const preferred=["বাংলাদেশ","ভারত","পাকিস্তান","আন্তর্জাতিক"];
-    const countryNames=[...byCountry.keys()].sort((a,b)=>{const ai=preferred.indexOf(a),bi=preferred.indexOf(b);if(ai!==-1||bi!==-1)return (ai===-1?99:ai)-(bi===-1?99:bi);return a.localeCompare(b,"bn");});
+    const countryNames=[...byCountry.keys()].sort((a,b)=>{
+      const ai=preferred.indexOf(a),bi=preferred.indexOf(b);
+      if(ai!==-1||bi!==-1)return (ai===-1?99:ai)-(bi===-1?99:bi);
+      return a.localeCompare(b,"bn");
+    });
     countryNames.forEach(countryName=>{
-      const indexes=byCountry.get(countryName);
+      const entries=byCountry.get(countryName);
       const countryFolder=document.createElement("details");countryFolder.className="master-country-folder";
       countryFolder.style.cssText="border:1px solid #2b4054;border-radius:9px;background:#142333;padding:0 10px";
       countryFolder.open=!!q||selectedCountry===countryName;
-      const summary=document.createElement("summary");summary.style.cssText="cursor:pointer;padding:11px 2px;color:#e2edf7;font-weight:700;list-style-position:inside";
-      summary.textContent="🌍 "+countryName+" ("+indexes.length+")";countryFolder.appendChild(summary);
+      const countrySummary=document.createElement("summary");
+      countrySummary.style.cssText="cursor:pointer;padding:11px 2px;color:#e2edf7;font-weight:700;list-style-position:inside";
+      countrySummary.textContent="🌍 "+countryName+" ("+entries.length+")";
+      countryFolder.appendChild(countrySummary);
       const channelWrap=document.createElement("div");channelWrap.style.cssText="display:grid;gap:9px;padding:4px 0 10px";
       let shown=0;
       const drawMore=()=>{
-        const next=Math.min(shown+40,indexes.length);
-        for(;shown<next;shown++)channelWrap.appendChild(makeSidebarChannelCard(all[indexes[shown]],indexes[shown]));
+        const next=Math.min(shown+40,entries.length);
+        for(;shown<next;shown++){
+          const channel=entries[shown];
+          const channelIndex=all.findIndex(item=>item.isPlaylist&&item.streamUrl===channel.streamUrl);
+          channelWrap.appendChild(makeSidebarChannelCard(channel,channelIndex));
+        }
         const oldMore=channelWrap.querySelector(".master-more-channels");if(oldMore)oldMore.remove();
-        if(shown<indexes.length){
+        if(shown<entries.length){
           const more=document.createElement("button");more.type="button";more.className="secondary-btn master-more-channels";
-          more.style.cssText="width:100%;padding:12px";more.textContent="আরও ৪০টি চ্যানেল দেখুন ("+shown+"/"+indexes.length+")";
+          more.style.cssText="width:100%;padding:12px";more.textContent="আরও ৪০টি চ্যানেল দেখুন ("+shown+"/"+entries.length+")";
           more.addEventListener("click",drawMore);channelWrap.appendChild(more);
         }
       };
@@ -1817,8 +1853,8 @@ function render(renderSections=true){
       countryFolder.appendChild(channelWrap);countryWrap.appendChild(countryFolder);
       if(countryFolder.open)drawMore();
     });
-    master.appendChild(countryWrap);grid.appendChild(master);
-  }
+    folder.appendChild(countryWrap);grid.appendChild(folder);
+  });
 }
 // Robust channel selection: handle clicks anywhere inside a sidebar channel row.
 grid.addEventListener("click",event=>{
@@ -1827,7 +1863,7 @@ grid.addEventListener("click",event=>{
   if(!card||!grid.contains(card))return;
   const index=Number(card.dataset.channelIndex);
   const list=[...channels,...playlistChannels];
-  const channel=list[index];
+  const channel=card.channelData||list[index];
   if(!channel)return;
   event.preventDefault();
   selectChannel(channel);
@@ -2071,38 +2107,84 @@ async function uploadM3UToSupabase(rawText,sourceName,parsedChannels){
 }
 async function loadCloudM3UPlaylists(client){
   try{
-    const {data:files,error:fileError}=await client.from("playlists").select("id,name,original_filename,created_at,channel_count,status").eq("status","ready").order("created_at",{ascending:false});
+    const {data:files,error:fileError}=await client.from("playlists")
+      .select("id,name,original_filename,created_at,channel_count,status")
+      .eq("status","ready").order("created_at",{ascending:false});
     if(fileError)throw fileError;
-    if(!files||!files.length)return;
+
     const cloudByUrl=new Map();
-    for(const file of files){
+    const fileGroups=[];
+    for(const file of (files||[])){
+      const fileChannels=[];
+      const fileSeen=new Set();
       let offset=0;
       while(true){
-        const {data:batch,error}=await client.from("channels").select("name,stream_url,logo_url,country,category,group_title,tvg_name,tvg_id").eq("playlist_id",file.id).order("created_at",{ascending:true}).range(offset,offset+999);
+        const {data:batch,error}=await client.from("channels")
+          .select("name,stream_url,logo_url,country,category,group_title,tvg_name,tvg_id")
+          .eq("playlist_id",file.id).order("created_at",{ascending:true})
+          .range(offset,offset+999);
         if(error)throw error;
-        (batch||[]).forEach(c=>{
-          if(!c.stream_url)return;
-          const existing=cloudByUrl.get(c.stream_url);
-          if(existing){
-            if(!existing.logo&&c.logo_url)existing.logo=c.logo_url;
-            if((!existing.country||existing.country==="আন্তর্জাতিক")&&c.country)existing.country=c.country;
-            if((!existing.category||existing.category==="General TV")&&c.category)existing.category=c.category;
-            return;
+        (batch||[]).forEach(row=>{
+          if(!row.stream_url)return;
+          const channel={
+            name:row.name||row.tvg_name||"TV Channel",
+            short:(row.name||row.tvg_name||"TV").slice(0,8).toUpperCase(),
+            category:row.category||"General TV",
+            country:normalizePlaylistCountry(row.country,row.name||row.tvg_name,row.group_title,file.original_filename||file.name),
+            url:"",type:"stream",streamUrl:row.stream_url,logo:row.logo_url||"",
+            color:"#247b72",isPlaylist:true,
+            playlistSource:file.original_filename||file.name,
+            groupTitle:row.group_title||row.category||""
+          };
+          // Preserve each uploaded file as its own folder. A duplicate URL in
+          // another file remains visible inside that other file as well.
+          if(!fileSeen.has(channel.streamUrl)){
+            fileSeen.add(channel.streamUrl);
+            fileChannels.push(channel);
           }
-          cloudByUrl.set(c.stream_url,{name:c.name||c.tvg_name||"TV Channel",short:(c.name||"TV").slice(0,8).toUpperCase(),category:c.category||"General TV",country:normalizePlaylistCountry(c.country,c.name,c.group_title,file.original_filename||file.name),url:"",type:"stream",streamUrl:c.stream_url,logo:c.logo_url||"",color:"#247b72",isPlaylist:true,playlistSource:file.original_filename||file.name,groupTitle:c.group_title||c.category||""});
+          // The main channel data remains de-duplicated for search/player use.
+          const existing=cloudByUrl.get(channel.streamUrl);
+          if(existing){
+            if(!existing.logo&&channel.logo)existing.logo=channel.logo;
+            if((!existing.country||existing.country==="আন্তর্জাতিক")&&channel.country)existing.country=channel.country;
+            if((!existing.category||existing.category==="General TV")&&channel.category)existing.category=channel.category;
+          }else{
+            cloudByUrl.set(channel.streamUrl,channel);
+          }
         });
         if(!batch||batch.length<1000)break;
         offset+=1000;
       }
+      fileGroups.push({
+        id:file.id,
+        name:file.original_filename||file.name||"M3U Playlist",
+        createdAt:file.created_at||"",
+        channelCount:file.channel_count||fileChannels.length,
+        channels:fileChannels
+      });
     }
-    const cloudChannels=[...cloudByUrl.values()];
+
+    // Include any locally saved channels not represented in Supabase yet.
     const local=Array.isArray(playlistChannels)?playlistChannels:[];
-    const seen=new Set(cloudChannels.map(c=>c.streamUrl));
-    playlistChannels=cloudChannels.concat(local.filter(c=>c&&c.streamUrl&&!seen.has(c.streamUrl)).map(c=>({...c,country:normalizePlaylistCountry(c.country,c.name,c.groupTitle,c.playlistSource)})));
+    const cloudUrls=new Set(cloudByUrl.keys());
+    const localOnly=local.filter(c=>c&&c.streamUrl&&!cloudUrls.has(c.streamUrl));
+    const localGroups=new Map();
+    localOnly.forEach(c=>{
+      const name=c.playlistSource||"Local M3U Playlist";
+      if(!localGroups.has(name))localGroups.set(name,[]);
+      localGroups.get(name).push({...c,country:normalizePlaylistCountry(c.country,c.name,c.groupTitle,name)});
+    });
+    localGroups.forEach((channelsForFile,name)=>{
+      fileGroups.push({id:"local-"+name,name,createdAt:"",channelCount:channelsForFile.length,channels:channelsForFile});
+    });
+
+    playlistFileGroups=fileGroups;
+    playlistChannels=[...cloudByUrl.values(),...localOnly.map(c=>({...c,country:normalizePlaylistCountry(c.country,c.name,c.groupTitle,c.playlistSource)}))];
     combinedPlaylistChannels=playlistChannels.slice();
     refreshPlaylistCountryOptions();makeCategories();render();updateSavedPlaylistStatus();
+    const totalFileChannels=fileGroups.reduce((sum,file)=>sum+file.channels.length,0);
     const status=document.getElementById("savedPlaylistStatus");
-    if(status)status.textContent="✓ Supabase-এ "+files.length+"টি M3U ফাইল এবং "+cloudChannels.length+"টি unique channel দেখানো হচ্ছে। সব M3U ফাইল সংরক্ষিত আছে।";
+    if(status)status.textContent="✓ "+fileGroups.length+"টি M3U ফাইল আলাদা ফোল্ডারে এবং সেগুলোর "+totalFileChannels+"টি channel দেখানো হচ্ছে।";
   }catch(error){
     console.error("Could not load cloud M3U playlists:",error);
     showMessage("Supabase থেকে সংরক্ষিত M3U ফাইল লোড করা যায়নি: "+error.message,"error");
