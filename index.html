@@ -2077,8 +2077,12 @@ async function addPlaylist(text,sourceName){
   playlistChannels=playlistChannels.concat(parsed.filter(c=>!existing.has(c.streamUrl)));
   refreshPlaylistCountryOptions();
   await savePlaylistChannels(sourceName);
+  // Immediately reload every ready playlist from Supabase so this upload appears
+  // together with all earlier uploads on the left-side channel list.
+  const cloudClient=window.jsportsSupabase;
+  if(cloudClient) await loadCloudM3UPlaylists(cloudClient);
   activeCategory="সব চ্যানেল";makeCategories();country.value="Playlist";search.value="";render();
-  showMessage("✓ "+sourceName+" থেকে "+parsed.length+"টি channel এবং সম্পূর্ণ M3U ফাইল Supabase-এ স্থায়ীভাবে Save হয়েছে। মোট "+playlistChannels.length+"টি channel।","success");
+  showMessage("✓ "+sourceName+" Supabase-এ সংরক্ষিত হয়েছে। এই ফাইলসহ সব আপলোডের চ্যানেল একসাথে লোড করা হয়েছে।","success");
   document.getElementById("m3uPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 document.getElementById("loadUrlBtn").addEventListener("click",async()=>{
