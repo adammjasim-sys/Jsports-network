@@ -1111,7 +1111,7 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
         <p>Mobile-এ clipboard থেকে M3U text বা link paste করে Load করুন। Link হলে browser access/CORS অনুমতি থাকা প্রয়োজন।</p>
       </div>
       <div id="m3uMessage" class="m3u-message" role="status" aria-live="polite"></div>
-      <div class="saved-playlist-row"><div class="saved-playlist-summary"><strong>💾 SAVED PLAYLIST</strong><div id="savedPlaylistStatus" class="saved-playlist-status">এখনও কোনো Playlist সংরক্ষণ করা হয়নি।</div><button class="secondary-btn saved-list-toggle" id="toggleSavedPlaylistBtn" type="button" aria-expanded="false">VIEW CHANNELS (0)</button></div><button class="secondary-btn" id="clearSavedPlaylistBtn" type="button">CLEAR PLAYLIST</button></div>
+      <div class="saved-playlist-row"><div class="saved-playlist-summary"><strong>💾 SAVED PLAYLIST</strong><div id="savedPlaylistStatus" class="saved-playlist-status">এখনও কোনো Playlist সংরক্ষণ করা হয়নি।</div><button class="primary-btn" id="downloadMasterM3U" type="button">DOWNLOAD MASTER M3U (ALL UPLOADS)</button><button class="secondary-btn saved-list-toggle" id="toggleSavedPlaylistBtn" type="button" aria-expanded="false">VIEW CHANNELS (0)</button></div><button class="secondary-btn" id="clearSavedPlaylistBtn" type="button">CLEAR PLAYLIST</button></div>
       <div id="savedPlaylistChannels" class="saved-playlist-channels" aria-live="polite"></div>
     </section>
 
@@ -1864,16 +1864,30 @@ function escapeM3UAttribute(value){
 }
 function buildCombinedM3U(list){
   const rows=["#EXTM3U"];
+  const seen=new Set();
   list.forEach(c=>{
+    const stream=String(c.streamUrl||"").trim();
+    if(!stream||seen.has(stream))return;
+    seen.add(stream);
     const attrs=[];
     if(c.logo)attrs.push('tvg-logo="'+escapeM3UAttribute(c.logo)+'"');
-    if(c.groupTitle||c.category)attrs.push('group-title="'+escapeM3UAttribute(c.groupTitle||c.category)+'"');
-    attrs.push('tvg-country="'+escapeM3UAttribute(c.country||"")+'"');
+    attrs.push('group-title="'+escapeM3UAttribute(c.country||"আন্তর্জাতিক")+'"');
+    attrs.push('tvg-country="'+escapeM3UAttribute(c.country||"আন্তর্জাতিক")+'"');
+    attrs.push('tvg-category="'+escapeM3UAttribute(c.category||"General TV")+'"');
     rows.push("#EXTINF:-1 "+attrs.join(" ")+","+String(c.name||"Unnamed channel").replace(/[\\r\\n]/g," ").trim());
-    rows.push(c.streamUrl);
+    rows.push(stream);
   });
   return rows.join("\\n")+"\\n";
 }
+document.getElementById("downloadMasterM3U")?.addEventListener("click",()=>{
+  const list=Array.isArray(playlistChannels)?playlistChannels:[];
+  if(!list.length){showMessage("Master Playlist-এ এখনো কোনো channel নেই।","error");return;}
+  const blob=new Blob([buildCombinedM3U(list)],{type:"audio/x-mpegurl;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="Jsports_Master_All_Uploads.m3u";
+  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  showMessage("Master M3U তৈরি হয়েছে: "+list.length+"টি unique channel।","success");
+});
 async function loadCombinedPlaylists(){
   const button=document.getElementById("loadCombinedBtn");
   const download=document.getElementById("downloadCombinedBtn");
