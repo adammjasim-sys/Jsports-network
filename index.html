@@ -1932,14 +1932,14 @@ function buildCombinedM3U(list){
   const seen=new Set();
   list.forEach(c=>{
     const stream=String(c.streamUrl||"").trim();
-    if(!/^https?:\\/\\//i.test(stream)||seen.has(stream))return;
+    if(!(stream.startsWith("http://")||stream.startsWith("https://"))||seen.has(stream))return;
     seen.add(stream);
     const attrs=[];
     if(c.logo)attrs.push('tvg-logo="'+escapeM3UAttribute(c.logo)+'"');
     attrs.push('group-title="'+escapeM3UAttribute(c.country||"আন্তর্জাতিক")+'"');
     attrs.push('tvg-country="'+escapeM3UAttribute(c.country||"আন্তর্জাতিক")+'"');
     attrs.push('tvg-category="'+escapeM3UAttribute(c.category||"General TV")+'"');
-    rows.push("#EXTINF:-1 "+attrs.join(" ")+","+String(c.name||"Unnamed channel").replace(/[\\r\\n]/g," ").trim());
+    rows.push("#EXTINF:-1 "+attrs.join(" ")+","+String(c.name||"Unnamed channel").replaceAll("\r"," ").replaceAll("\n"," ").trim());
     rows.push(stream);
   });
   return rows.join("\n")+"\n";
@@ -1952,7 +1952,7 @@ function downloadCountryM3U(countryGroup){
     if(countryGroup==="in")return country.includes("ভারত");
     return !country.includes("বাংলাদেশ")&&!country.includes("ভারত");
   };
-  const selected=all.filter(c=>c&&c.isPlaylist!==false&&belongsToGroup(c)&&/^https?:\\/\\//i.test(String(c.streamUrl||"").trim()));
+  const selected=all.filter(c=>{const stream=String(c&&c.streamUrl||"").trim();return c&&c.isPlaylist!==false&&belongsToGroup(c)&&(stream.startsWith("http://")||stream.startsWith("https://"));});
   const unique=[];const seen=new Set();
   selected.forEach(c=>{const key=String(c.streamUrl||"").trim();if(key&&!seen.has(key)){seen.add(key);unique.push(c);}});
   const labels={bd:"Bangladesh",in:"India",other:"Other_Countries"};
