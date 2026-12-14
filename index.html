@@ -1111,7 +1111,7 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
         <p>Mobile-এ clipboard থেকে M3U text বা link paste করে Load করুন। Link হলে browser access/CORS অনুমতি থাকা প্রয়োজন।</p>
       </div>
       <div id="m3uMessage" class="m3u-message" role="status" aria-live="polite"></div>
-      <div class="saved-playlist-row"><div class="saved-playlist-summary"><strong>💾 SAVED PLAYLIST</strong><div id="savedPlaylistStatus" class="saved-playlist-status">এখনও কোনো Playlist সংরক্ষণ করা হয়নি।</div><button class="primary-btn" id="downloadMasterM3U" type="button">DOWNLOAD MASTER M3U (ALL UPLOADS)</button><button class="secondary-btn saved-list-toggle" id="toggleSavedPlaylistBtn" type="button" aria-expanded="false">VIEW CHANNELS (0)</button></div><button class="secondary-btn" id="clearSavedPlaylistBtn" type="button">CLEAR PLAYLIST</button></div>
+      <div class="saved-playlist-row"><div class="saved-playlist-summary"><strong>💾 SAVED PLAYLIST</strong><div id="savedPlaylistStatus" class="saved-playlist-status">এখনও কোনো Playlist সংরক্ষণ করা হয়নি।</div><button class="primary-btn" id="downloadMasterM3U" type="button">DOWNLOAD MASTER M3U (ALL UPLOADS)</button><div class="country-m3u-downloads" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"><button class="secondary-btn" id="downloadM3U_bd" type="button">🇧🇩 DOWNLOAD BANGLADESH M3U</button><button class="secondary-btn" id="downloadM3U_in" type="button">🇮🇳 DOWNLOAD INDIA M3U</button><button class="secondary-btn" id="downloadM3U_other" type="button">🌍 DOWNLOAD OTHER COUNTRIES M3U</button></div><p class="saved-playlist-status">এই তিনটি ফাইল আপনার আপলোড করা M3U-তে থাকা সরাসরি stream URL থেকে তৈরি হবে। শুধু ওয়েবসাইটের লিংক IPTV stream হিসেবে কাজ করে না।</p><button class="secondary-btn saved-list-toggle" id="toggleSavedPlaylistBtn" type="button" aria-expanded="false">VIEW CHANNELS (0)</button></div><button class="secondary-btn" id="clearSavedPlaylistBtn" type="button">CLEAR PLAYLIST</button></div>
       <div id="savedPlaylistChannels" class="saved-playlist-channels" aria-live="polite"></div>
     </section>
 
@@ -1932,7 +1932,7 @@ function buildCombinedM3U(list){
   const seen=new Set();
   list.forEach(c=>{
     const stream=String(c.streamUrl||"").trim();
-    if(!stream||seen.has(stream))return;
+    if(!/^https?:\\/\\//i.test(stream)||seen.has(stream))return;
     seen.add(stream);
     const attrs=[];
     if(c.logo)attrs.push('tvg-logo="'+escapeM3UAttribute(c.logo)+'"');
@@ -1942,8 +1942,35 @@ function buildCombinedM3U(list){
     rows.push("#EXTINF:-1 "+attrs.join(" ")+","+String(c.name||"Unnamed channel").replace(/[\\r\\n]/g," ").trim());
     rows.push(stream);
   });
-  return rows.join("\\n")+"\\n";
+  return rows.join("\n")+"\n";
 }
+function downloadCountryM3U(countryGroup){
+  const all=Array.isArray(playlistChannels)?playlistChannels:[];
+  const belongsToGroup=c=>{
+    const country=String(c.country||"").trim();
+    if(countryGroup==="bd")return country.includes("বাংলাদেশ");
+    if(countryGroup==="in")return country.includes("ভারত");
+    return !country.includes("বাংলাদেশ")&&!country.includes("ভারত");
+  };
+  const selected=all.filter(c=>c&&c.isPlaylist!==false&&belongsToGroup(c)&&/^https?:\\/\\//i.test(String(c.streamUrl||"").trim()));
+  const unique=[];const seen=new Set();
+  selected.forEach(c=>{const key=String(c.streamUrl||"").trim();if(key&&!seen.has(key)){seen.add(key);unique.push(c);}});
+  const labels={bd:"Bangladesh",in:"India",other:"Other_Countries"};
+  const filename="Jsports_"+labels[countryGroup]+".m3u";
+  if(!unique.length){
+    showMessage(labels[countryGroup].replace(/_/g," ")+": কোনো সরাসরি M3U stream পাওয়া যায়নি। আগে সংশ্লিষ্ট দেশের M3U playlist upload/load করুন।","error");
+    return;
+  }
+  const blob=new Blob([buildCombinedM3U(unique)],{type:"audio/x-mpegurl;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  showMessage(filename+" ডাউনলোড হয়েছে — "+unique.length+"টি unique stream।","success");
+}
+["bd","in","other"].forEach(group=>{
+  document.getElementById("downloadM3U_"+group)?.addEventListener("click",()=>downloadCountryM3U(group));
+});
 document.getElementById("downloadMasterM3U")?.addEventListener("click",()=>{
   const list=Array.isArray(playlistChannels)?playlistChannels:[];
   if(!list.length){showMessage("Master Playlist-এ এখনো কোনো channel নেই।","error");return;}
