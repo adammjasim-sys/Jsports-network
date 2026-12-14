@@ -1159,6 +1159,87 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 }
 </style>
 
+
+<style id="mobile-flex-columns-final-fix">
+@media screen and (max-width:760px){
+  .app-layout{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:stretch!important;
+    width:100%!important;
+    max-width:100%!important;
+    height:calc(100vh - 60px)!important;
+    height:calc(100dvh - 60px)!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  .app-layout>.sidebar{
+    display:flex!important;
+    flex:0 0 36%!important;
+    width:36%!important;
+    max-width:36%!important;
+    min-width:0!important;
+    height:100%!important;
+    max-height:100%!important;
+    min-height:0!important;
+    box-sizing:border-box!important;
+    position:relative!important;
+    top:auto!important;
+    order:0!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    transform:none!important;
+    visibility:visible!important;
+  }
+  .app-layout>.main-content{
+    display:block!important;
+    flex:1 1 64%!important;
+    width:64%!important;
+    max-width:64%!important;
+    min-width:0!important;
+    height:100%!important;
+    max-height:100%!important;
+    min-height:0!important;
+    box-sizing:border-box!important;
+    order:0!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    padding:5px!important;
+    margin:0!important;
+  }
+  .app-layout>.main-content>*{display:none!important}
+  .app-layout>.main-content>#livePlayer{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    visibility:visible!important;
+  }
+  .app-layout>.main-content>#livePlayer .player-screen{
+    display:grid!important;
+    width:100%!important;
+    min-height:100px!important;
+    aspect-ratio:16/9!important;
+  }
+  .app-layout>.sidebar .channel-grid{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  .app-layout>.sidebar .channel-card{
+    display:flex!important;
+    width:100%!important;
+    min-width:0!important;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+  .mobile-sidebar-backdrop,#mobileSidebarOpen{display:none!important}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar">
