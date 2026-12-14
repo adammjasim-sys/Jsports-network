@@ -3118,5 +3118,51 @@ body.tv-mode .player-control-btn,body.tv-mode .player-tools select,body.tv-mode 
 })();
 </script>
 
+
+<script id="restore-mobile-m3u-upload-access">
+(function(){
+ function moveMobileM3U(){
+  const sidebar=document.querySelector('.app-layout>.sidebar');
+  const main=document.querySelector('.app-layout>.main-content');
+  if(!sidebar||!main)return;
+  const items=[
+   document.querySelector('.mobile-m3u-upload-shortcut'),
+   document.querySelector('#mobileQuickM3U')
+  ].filter(Boolean);
+  items.forEach(el=>{
+   if(!el.dataset.originalParent){
+    el.dataset.originalParent='main';
+    el.dataset.originalNext=el.nextElementSibling?.id||'';
+   }
+   if(window.matchMedia('(max-width:760px)').matches){
+    if(el.parentElement!==sidebar){
+     const head=sidebar.querySelector('.sidebar-head');
+     if(head) head.insertAdjacentElement('afterend',el);
+     else sidebar.prepend(el);
+    }
+    el.style.setProperty('display','block','important');
+    el.style.setProperty('flex','0 0 auto','important');
+    el.style.setProperty('width','100%','important');
+    el.style.setProperty('box-sizing','border-box','important');
+   }else if(el.parentElement!==main){
+    const nextId=el.dataset.originalNext;
+    const next=nextId?document.getElementById(nextId):null;
+    if(next&&next.parentElement===main) main.insertBefore(el,next);
+    else main.appendChild(el);
+    el.style.removeProperty('display');
+    el.style.removeProperty('flex');
+    el.style.removeProperty('width');
+    el.style.removeProperty('box-sizing');
+   }
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',moveMobileM3U);
+ else moveMobileM3U();
+ const mq=window.matchMedia('(max-width:760px)');
+ if(mq.addEventListener)mq.addEventListener('change',moveMobileM3U);
+ else mq.addListener(moveMobileM3U);
+})();
+</script>
+
 </body>
 </html>
