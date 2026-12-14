@@ -1004,7 +1004,7 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
     <a href="#m3uPanel">My Playlist</a>
     <a href="./iptv.html">IPTV App</a>
   </nav>
-  <div class="topbar-right"><span class="secure-label">● OFFICIAL LINKS</span><a class="iptv-app-short" href="./iptv.html" aria-label="Open Jsports IPTV App">📺 IPTV APP</a><button class="login-link" id="adminLoginOpen" type="button">ADMIN LOGIN</button></div>
+  <div class="topbar-right"><span class="secure-label">● OFFICIAL LINKS</span><button class="tv-mode-toggle" id="tvModeToggle" type="button" aria-pressed="false" title="Enable Smart TV remote-friendly controls">▣ TV MODE</button><a class="iptv-app-short" href="./iptv.html" aria-label="Open Jsports IPTV App">📺 IPTV APP</a><button class="login-link" id="adminLoginOpen" type="button">ADMIN LOGIN</button></div>
 </header>
 
 <div class="mobile-sidebar-backdrop" id="mobileSidebarBackdrop" aria-hidden="true"></div>
@@ -2742,6 +2742,49 @@ footer{background:#080b10}
     if(sidebar&&window.matchMedia('(max-width:760px)').matches)sidebar.scrollIntoView({behavior:'smooth',block:'start'});
     if(search)setTimeout(()=>search.focus(),180);
   });
+})();
+</script>
+
+
+<style id="smart-tv-channel-usability">
+.tv-mode-toggle{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:7px 10px;border:1px solid #394554;border-radius:9px;background:#151d27;color:#dce5ef;font-size:9px;font-weight:900;letter-spacing:.35px;cursor:pointer;white-space:nowrap}
+.tv-mode-toggle[aria-pressed="true"]{background:#e5091b;border-color:#ff5360;color:#fff;box-shadow:0 0 0 3px #e5091b26}
+.tv-mode-toggle:focus-visible{outline:3px solid #ff6570;outline-offset:3px}
+body.tv-mode .sidebar{background:linear-gradient(180deg,#101721,#080b10)}
+body.tv-mode .side-search input,body.tv-mode .side-country{border-radius:10px!important}
+body.tv-mode .sidebar .channel-card{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;padding:11px!important;background:#131c27!important;border:1px solid #283747!important}
+body.tv-mode .sidebar .channel-card.selected,body.tv-mode .sidebar .channel-card:focus-visible{background:#2a1118!important;border-color:#ff4654!important;box-shadow:inset 4px 0 #e5091b,0 0 0 2px #e5091b22!important}
+body.tv-mode .sidebar .channel-info h3{font-size:13px!important;line-height:1.35}
+body.tv-mode .sidebar .meta{font-size:10px!important}
+body.tv-mode .sidebar .channel-label{margin:0 0 0 auto!important;font-size:8px!important;white-space:nowrap}
+body.tv-mode .sidebar .favorite-toggle{position:static!important;flex:0 0 auto!important}
+body.tv-mode .player{border:2px solid #3b4654!important}
+body.tv-mode .player-title{font-size:16px}
+body.tv-mode .player-control-btn,body.tv-mode .player-tools select,body.tv-mode .low-bandwidth-btn{min-height:48px!important}
+@media(max-width:760px){.tv-mode-toggle{display:none!important}}
+@media(min-width:761px) and (max-width:1100px){.tv-mode-toggle{font-size:8px;padding:6px 8px}.topbar-right{gap:5px}}
+</style>
+<script id="smart-tv-mode-toggle">
+(function(){
+ const button=document.getElementById('tvModeToggle');
+ if(!button)return;
+ const sync=()=>{
+   const enabled=document.body.classList.contains('tv-mode');
+   button.setAttribute('aria-pressed',String(enabled));
+   button.textContent=enabled?'▣ TV MODE: ON':'▣ TV MODE';
+   button.title=enabled?'Turn off Smart TV remote-friendly controls':'Turn on larger controls and remote-friendly navigation';
+ };
+ sync();
+ button.addEventListener('click',()=>{
+   const enabled=document.body.classList.toggle('tv-mode');
+   document.documentElement.classList.toggle('tv-device',enabled);
+   document.body.dataset.tvBrowser=String(enabled);
+   sync();
+   if(enabled){
+     const first=document.querySelector('.sidebar .channel-card');
+     if(first){first.focus();first.scrollIntoView({block:'nearest'});}
+   }else button.focus();
+ });
 })();
 </script>
 
