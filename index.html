@@ -3041,5 +3041,82 @@ body.tv-mode .player-control-btn,body.tv-mode .player-tools select,body.tv-mode 
 })();
 </script>
 
+
+<script id="mobile-player-reparent-fix">
+(function(){
+  function setupMobilePlayerLayout(){
+    const layout=document.querySelector('.app-layout');
+    const sidebar=layout&&layout.querySelector(':scope > .sidebar');
+    const main=layout&&layout.querySelector(':scope > .main-content');
+    const player=document.getElementById('livePlayer');
+    if(!layout||!sidebar||!main||!player)return;
+    let marker=document.getElementById('livePlayerOriginalPosition');
+    if(!marker){
+      marker=document.createComment('livePlayer original position');
+      player.parentNode.insertBefore(marker,player);
+    }
+    const mq=window.matchMedia('(max-width: 760px)');
+    function apply(){
+      if(mq.matches){
+        if(player.parentNode!==layout) layout.insertBefore(player,main);
+        layout.style.setProperty('display','flex','important');
+        layout.style.setProperty('flex-direction','row','important');
+        layout.style.setProperty('flex-wrap','nowrap','important');
+        layout.style.setProperty('align-items','stretch','important');
+        layout.style.setProperty('width','100%','important');
+        layout.style.setProperty('height','calc(100dvh - 60px)','important');
+        layout.style.setProperty('min-height','0','important');
+        layout.style.setProperty('overflow','hidden','important');
+        sidebar.style.setProperty('display','flex','important');
+        sidebar.style.setProperty('flex','0 0 36%','important');
+        sidebar.style.setProperty('width','36%','important');
+        sidebar.style.setProperty('max-width','36%','important');
+        sidebar.style.setProperty('height','100%','important');
+        sidebar.style.setProperty('min-height','0','important');
+        sidebar.style.setProperty('max-height','100%','important');
+        sidebar.style.setProperty('position','relative','important');
+        sidebar.style.setProperty('top','auto','important');
+        sidebar.style.setProperty('overflow-y','auto','important');
+        sidebar.style.setProperty('overflow-x','hidden','important');
+        sidebar.style.setProperty('order','0','important');
+        player.style.setProperty('display','block','important');
+        player.style.setProperty('flex','1 1 64%','important');
+        player.style.setProperty('width','64%','important');
+        player.style.setProperty('max-width','64%','important');
+        player.style.setProperty('min-width','0','important');
+        player.style.setProperty('height','max-content','important');
+        player.style.setProperty('max-height','100%','important');
+        player.style.setProperty('overflow-y','auto','important');
+        player.style.setProperty('position','relative','important');
+        player.style.setProperty('top','auto','important');
+        player.style.setProperty('align-self','flex-start','important');
+        player.style.setProperty('margin','8px 5px','important');
+        main.style.setProperty('display','none','important');
+        const screen=player.querySelector('.player-screen');
+        if(screen){
+          screen.style.setProperty('width','100%','important');
+          screen.style.setProperty('min-height','90px','important');
+          screen.style.setProperty('aspect-ratio','16/9','important');
+          screen.style.setProperty('max-height','none','important');
+        }
+      }else{
+        if(marker.parentNode) marker.parentNode.insertBefore(player,marker.nextSibling);
+        [layout,sidebar,player,main].forEach(el=>{
+          ['display','flex-direction','flex-wrap','align-items','width','height','min-height','max-height','overflow','flex','position','top','order','max-width','min-width','overflow-y','overflow-x','align-self','margin'].forEach(k=>el.style.removeProperty(k));
+        });
+        main.style.removeProperty('display');
+        const screen=player.querySelector('.player-screen');
+        if(screen)['width','min-height','aspect-ratio','max-height'].forEach(k=>screen.style.removeProperty(k));
+      }
+    }
+    apply();
+    if(mq.addEventListener) mq.addEventListener('change',apply);
+    else mq.addListener(apply);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setupMobilePlayerLayout);
+  else setupMobilePlayerLayout();
+})();
+</script>
+
 </body>
 </html>
