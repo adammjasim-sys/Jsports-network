@@ -987,6 +987,99 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 }
 </style>
 
+
+<style id="mobile-player-and-channel-visibility-fix">
+/* Final mobile layout: always show the channel rail and the player together. */
+@media (max-width:760px){
+  .app-layout{
+    display:grid!important;
+    grid-template-columns:minmax(112px,34vw) minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    height:calc(100vh - 58px)!important;
+    height:calc(100dvh - 58px)!important;
+    min-height:0!important;
+    overflow:hidden!important;
+    align-items:stretch!important;
+    gap:0!important;
+  }
+  .sidebar{
+    grid-column:1!important;
+    grid-row:1!important;
+    display:flex!important;
+    flex-direction:column!important;
+    position:relative!important;
+    inset:auto!important;
+    width:100%!important;
+    height:100%!important;
+    max-height:none!important;
+    min-height:0!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    transform:none!important;
+    visibility:visible!important;
+    opacity:1!important;
+    z-index:2!important;
+    padding:7px 4px!important;
+    border:0!important;
+    border-right:1px solid #30343b!important;
+    background:#090b0f!important;
+  }
+  .sidebar .channel-grid{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    min-width:0!important;
+    flex:0 0 auto!important;
+    gap:4px!important;
+  }
+  .sidebar .channel-card{
+    display:flex!important;
+    min-width:0!important;
+    min-height:44px!important;
+    visibility:visible!important;
+    opacity:1!important;
+    padding:4px!important;
+  }
+  .main-content{
+    display:contents!important;
+  }
+  .main-content>*{
+    grid-column:2!important;
+    min-width:0!important;
+    width:auto!important;
+    max-width:100%!important;
+  }
+  #livePlayer{
+    grid-column:2!important;
+    grid-row:1!important;
+    align-self:start!important;
+    display:block!important;
+    visibility:visible!important;
+    width:calc(100% - 8px)!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin:8px 4px!important;
+    z-index:1!important;
+  }
+  .player-screen{
+    display:grid!important;
+    width:100%!important;
+    aspect-ratio:16/9!important;
+    min-height:100px!important;
+    max-height:none!important;
+  }
+  .brand-intro,.jsports-tv-featured,.easy-actions,.quick-start,.hero{
+    display:none!important;
+  }
+  .mobile-sidebar-backdrop,#mobileSidebarOpen{display:none!important}
+}
+@media(max-width:390px){
+  .app-layout{grid-template-columns:minmax(104px,35vw) minmax(0,1fr)!important}
+  .sidebar .channel-info h3{font-size:8px!important}
+  #livePlayer{margin:5px 3px!important;width:calc(100% - 6px)!important}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar">
