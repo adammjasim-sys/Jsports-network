@@ -1063,6 +1063,15 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
       </details>
     </section>
 
+    <section class="easy-start" aria-label="Quick start">
+      <div class="easy-start-heading"><div><span class="easy-kicker">GET STARTED</span><h2>কী দেখতে চান?</h2><p>সহজেই চ্যানেল খুঁজুন, নিজের Playlist যোগ করুন অথবা Live Player ব্যবহার করুন।</p></div><span class="easy-start-mark">JS</span></div>
+      <div class="easy-start-actions">
+        <button type="button" class="easy-action" id="easyFindChannel"><span class="easy-action-icon">⌕</span><span><strong>চ্যানেল খুঁজুন</strong><small>নাম লিখে দ্রুত খুঁজে নিন</small></span><b>→</b></button>
+        <label class="easy-action" for="m3uFile"><span class="easy-action-icon">＋</span><span><strong>M3U Playlist যোগ করুন</strong><small>আপনার ফাইল থেকে চ্যানেল লোড করুন</small></span><b>→</b></label>
+        <a class="easy-action" href="#m3uPanel"><span class="easy-action-icon">▤</span><span><strong>আমার Playlist</strong><small>সেভ ও ডাউনলোড করুন</small></span><b>→</b></a>
+      </div>
+    </section>
+
     <section class="player" id="livePlayer">
       <div class="player-head"><div class="player-title" id="playerTitle">📺 Jsports Network Live Player</div><div class="player-tools"><label for="streamQuality">VIDEO QUALITY</label><select id="streamQuality" aria-label="Video quality" disabled><option value="auto" selected>AUTO · Adaptive</option><option value="144">144p · Low</option><option value="240">240p</option><option value="360">360p</option><option value="480">480p</option><option value="720">720p · HD</option><option value="1080">1080p · Full HD</option></select><button id="lowBandwidthBtn" class="low-bandwidth-btn" type="button" aria-pressed="false" title="Low bandwidth mode: adaptive quality capped around 360p">⚡ LOW DATA: OFF</button><span class="live-status" id="playerStatus">● READY TO PLAY</span></div></div>
       <div class="player-screen" id="playerScreen">
@@ -2663,6 +2672,78 @@ body.tv-mode button:focus-visible,body.tv-mode select:focus-visible,body.tv-mode
   .sidebar .channel-card{min-height:54px!important}
 }
 </style>
+
+
+<style id="easy-modern-visual-refresh">
+/* Clean, consistent visual system and clearer actions */
+:root{--easy-red:#e5091b;--easy-panel:#111820;--easy-line:#283441;--easy-muted:#a5b0bc}
+body{background:#07090d;color:#f4f6f8}
+.topbar{padding-inline:clamp(12px,2.4vw,34px);gap:14px;background:rgba(7,9,13,.96);border-bottom-color:#252b33}
+.topbar-brand{min-width:190px}.brand-logo{box-shadow:0 5px 18px rgba(229,9,27,.25)}
+.top-links{gap:clamp(10px,1.7vw,25px)}.top-links a{font-weight:700;font-size:11px;white-space:nowrap}
+.topbar-right{gap:8px}.secure-label{white-space:nowrap}
+.main-content{padding:clamp(14px,2.4vw,34px)!important;min-width:0}
+.brand-intro{border:1px solid #2b343f!important;border-radius:15px!important;background:linear-gradient(110deg,#141c26,#0c1118)!important;box-shadow:0 12px 30px #0003!important}
+.hero{border:1px solid #343d49!important;border-radius:18px!important;box-shadow:0 18px 38px #0005!important}
+.easy-start{margin:18px 0 22px;padding:18px;border:1px solid #2b3744;border-radius:16px;background:linear-gradient(130deg,#141d27,#0d1219);box-shadow:0 12px 30px #0003}
+.easy-start-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.easy-kicker{font-size:9px;letter-spacing:1.8px;color:#ff7d88;font-weight:900}
+.easy-start-heading h2{font-size:19px;margin:5px 0}
+.easy-start-heading p{font-size:11px;color:#a5b0bc;margin:0;line-height:1.6}
+.easy-start-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e5091b;color:#fff;font-weight:900;box-shadow:0 6px 18px #e5091b40}
+.easy-start-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.easy-action{min-width:0;display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #303c49;border-radius:12px;background:#171f29;color:#f5f6f8;text-decoration:none;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+.easy-action:hover{transform:translateY(-2px);border-color:#e34a56;background:#1c2632}
+.easy-action-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:#2a1a20;color:#ff7882;font-size:19px}
+.easy-action strong,.easy-action small{display:block}.easy-action strong{font-size:11px;line-height:1.4}.easy-action small{font-size:9px;color:#9eabb8;line-height:1.5;margin-top:3px}
+.easy-action b{margin-left:auto;color:#ff7b85;font-size:17px}
+.player{border-radius:15px!important;border-color:#303b48!important;box-shadow:0 18px 42px #0006!important}
+.player-head{gap:10px}.player-title{font-size:13px}.player-tools{flex-wrap:wrap;gap:8px}
+.player-screen{background:radial-gradient(ellipse at center,#17212d 0%,#050608 70%)!important}
+.player-controls{gap:9px!important;flex-wrap:wrap!important}
+.player-control-btn{border-radius:9px!important}
+.highlight-section,.panel,.ott-hub,.movie-live-section{scroll-margin-top:88px}
+.highlight-card,.ott-card,.movie-service-card{border-radius:13px!important}
+.panel{border-radius:15px!important;background:linear-gradient(145deg,#151f2a,#0d131b)!important;border-color:#2b3744!important}
+.panel h2{letter-spacing:.2px}
+.m3u-box{border-radius:12px!important;border-color:#303d4b!important;background:#101820!important}
+.primary-btn,.secondary-btn,.login-link,.iptv-app-short{transition:transform .18s,filter .18s,box-shadow .18s}
+.primary-btn:hover,.secondary-btn:hover,.login-link:hover,.iptv-app-short:hover{transform:translateY(-1px);filter:brightness(1.1)}
+input,select,textarea{border-color:#34404d!important}
+input:focus,select:focus,textarea:focus{border-color:#e84a57!important;box-shadow:0 0 0 3px #e5091b20!important}
+footer{background:#080b10}
+@media(max-width:900px){.top-links{gap:10px}.top-links a{font-size:10px}.secure-label{display:none}}
+@media(max-width:760px){
+ .main-content{padding:12px!important}
+ .easy-start{padding:13px;margin:12px 0 14px}
+ .easy-start-heading h2{font-size:17px}
+ .easy-start-actions{grid-template-columns:1fr;gap:7px}
+ .easy-action{padding:10px}
+ .easy-action-icon{width:31px;height:31px;flex-basis:31px}
+ .topbar{height:58px!important;padding:0 9px!important;gap:7px}
+ .topbar-brand{min-width:0;gap:7px}.topbar-brand .brand-logo{width:33px;height:33px;font-size:12px}
+ .brand-text h1{font-size:12px!important;letter-spacing:.4px}.brand-text small{font-size:7px}
+ .top-links{display:none!important}
+ .topbar-right{gap:6px}.iptv-app-short{font-size:8px;padding:8px 9px}.login-link{font-size:8px;padding:8px 10px}
+ .player-head{padding:10px}.player-title{font-size:11px}
+ .player-tools label{font-size:8px}.player-tools select{max-width:112px;font-size:9px}
+ .player-control-btn{font-size:9px!important;padding:9px 10px!important}
+ .player-note{font-size:10px}
+}
+@media(max-width:390px){.brand-text small{display:none}.topbar-right .iptv-app-short{display:none}}
+@media(prefers-reduced-motion:reduce){.easy-action,.primary-btn,.secondary-btn{transition:none}.easy-action:hover{transform:none}}
+</style>
+<script id="easy-start-actions">
+(function(){
+  const find=document.getElementById('easyFindChannel');
+  if(find)find.addEventListener('click',function(){
+    const search=document.getElementById('searchInput');
+    const sidebar=document.querySelector('.sidebar');
+    if(sidebar&&window.matchMedia('(max-width:760px)').matches)sidebar.scrollIntoView({behavior:'smooth',block:'start'});
+    if(search)setTimeout(()=>search.focus(),180);
+  });
+})();
+</script>
 
 </body>
 </html>
