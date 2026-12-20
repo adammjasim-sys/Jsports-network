@@ -2068,21 +2068,26 @@ function render(renderSections=true){
     const matchCategory=activeCategory==="সব চ্যানেল"||c.category===activeCategory;
     return matchSearch&&matchCountry&&matchCategory;
   };
-  const officialResults=[];
-  all.forEach((c,index)=>{if(index<channels.length&&matchesChannel(c))officialResults.push(index);});
-  const playlistResultCount=playlistChannels.filter(matchesChannel).length;
-  const totalResults=officialResults.length+playlistResultCount;
+  // Deduplicate the displayed catalog by exact stream URL while preserving
+  // every uploaded playlist and its original database records.
+  const uniqueByStream=new Map();
+  all.forEach((channel,index)=>{
+    const streamUrl=String(channel.streamUrl||"").trim();
+    const key=streamUrl||("missing-stream-"+index);
+    if(!uniqueByStream.has(key))uniqueByStream.set(key,{channel,index});
+  });
+  const uniqueAll=[...uniqueByStream.values()];
+  const visibleChannels=uniqueAll.filter(item=>matchesChannel(item.channel));
+  const totalResults=visibleChannels.length;
   document.getElementById("channelCount").textContent=totalResults+" Channels";
   if(mobileChannelToggle){
-    const total=channels.length+playlistChannels.length;
-    mobileChannelToggle.title="সব "+total+"টি চ্যানেল দেখতে চাপুন";
+    mobileChannelToggle.title="সব "+uniqueAll.length+"টি ইউনিক চ্যানেল দেখতে চাপুন";
   }
   grid.innerHTML="";
-  if(!totalResults){grid.innerHTML='<div class="empty">কোনো চ্যানেল পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';return;}
+  if(!totalResults){grid.innerHTML='<div class="empty">কোনো চ্যানেল পাওয়া যায়নি। অন্য নামে খুঁজুন।';return;}
 
-  // Show every channel inside only three compact virtual playlist folders.
-  // Channels remain in their original data sources; no saved uploads are deleted.
-  const visibleChannels=all.map((channel,index)=>({channel,index})).filter(item=>matchesChannel(item.channel));
+  // Show every unique stream inside only three compact virtual playlist folders.
+  // Original uploaded files and their channel records remain untouched.
   const buckets=[
     {id:"bd",title:"🇧🇩 BANGLADESH CHANNELS",test:c=>String(c.country||"").includes("বাংলাদেশ")},
     {id:"in",title:"🇮🇳 INDIA CHANNELS",test:c=>String(c.country||"").includes("ভারত")},
