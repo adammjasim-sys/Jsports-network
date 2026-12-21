@@ -1270,7 +1270,7 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
   <aside class="sidebar" aria-label="Channel navigation">
     <div class="sidebar-head"><div><strong>ALL CHANNELS</strong><small>Search, filter & scroll to browse every channel</small></div><button type="button" class="mobile-channel-toggle" id="mobileChannelToggle" aria-expanded="false">সব চ্যানেল দেখুন ↓</button><span class="side-count">LIVE TV</span></div>
     <div class="search-wrap side-search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search channels..."></div>
-    <a href="#m3uPanel" class="easy-action" style="display:flex;align-items:center;gap:9px;margin:8px 0;padding:10px;border:1px solid #e5091b;border-radius:8px;background:#171014;color:#fff;text-decoration:none" aria-label="iScreen Sports Playlist দেখুন"><span style="font-size:18px">📺</span><span><strong>iScreen Sports Playlist</strong><small style="display:block;color:#aaa;font-size:10px">M3U ডাউনলোড করুন</small></span><b style="margin-left:auto">→</b></a>
+    <div class="easy-action" style="display:flex;align-items:center;gap:9px;margin:8px 0;padding:10px;border:1px solid #e5091b;border-radius:8px;background:#171014;color:#fff" aria-label="iScreen folder channel list"><span style="font-size:18px">📁</span><span><strong>iScreen Folder</strong><small style="display:block;color:#aaa;font-size:10px">নিচের তালিকায় একসঙ্গে চ্যানেল</small></span></div>
     <select id="countryFilter" class="side-country"><option value="all">🌍 All Countries</option><option value="বাংলাদেশ">🇧🇩 বাংলাদেশ</option><option value="ভারত">🇮🇳 ভারত</option><option value="পাকিস্তান">🇵🇰 পাকিস্তান</option><option value="আন্তর্জাতিক">🌐 আন্তর্জাতিক</option><option value="Playlist">📂 M3U Playlist</option></select>
     <div class="side-category-title">BROWSE CATEGORIES</div>
     <div class="category-bar" id="categoryBar"></div>
@@ -2123,8 +2123,23 @@ function render(renderSections=true){
   grid.innerHTML="";
   if(!totalResults){grid.innerHTML='<div class="empty">কোনো চ্যানেল পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';return;}
 
-  // Show every unique stream inside only three compact virtual playlist folders.
-  // Original uploaded files and their channel records remain untouched.
+  // Keep the iScreen entries together in one dedicated expandable folder.
+  const iscreenEntries=visibleChannels.filter(item=>item.channel.playlistSource==="iScreen Sports Playlist");
+  if(iscreenEntries.length){
+    const folder=document.createElement("details");
+    folder.className="master-playlist-folder master-playlist-files iscreen-playlist-folder";
+    folder.style.cssText="grid-column:1/-1;border:1px solid #e5091b;border-radius:12px;background:#171014;padding:0 12px;margin:7px 0";
+    folder.open=!!q||selectedCountry!=="all"||activeCategory!=="সব চ্যানেল";
+    const summary=document.createElement("summary");
+    summary.style.cssText="cursor:pointer;list-style:none;padding:13px 4px;font-weight:800;color:#fff;display:flex;justify-content:space-between;gap:8px;align-items:center";
+    const title=document.createElement("span");title.textContent="📁 iScreen";
+    const count=document.createElement("span");count.style.cssText="font-size:11px;color:#8fd3c8;white-space:nowrap";count.textContent=iscreenEntries.length+" channels";
+    summary.append(title,count);folder.appendChild(summary);
+    const channelWrap=document.createElement("div");channelWrap.style.cssText="display:grid;gap:7px;padding:0 0 12px";
+    iscreenEntries.forEach(item=>channelWrap.appendChild(makeSidebarChannelCard(item.channel,item.index)));
+    folder.appendChild(channelWrap);grid.appendChild(folder);
+  }
+
   const buckets=[
     {id:"bd",title:"🇧🇩 BANGLADESH CHANNELS",test:c=>String(c.country||"").includes("বাংলাদেশ")},
     {id:"in",title:"🇮🇳 INDIA CHANNELS",test:c=>String(c.country||"").includes("ভারত")},
@@ -2135,7 +2150,7 @@ function render(renderSections=true){
     return;
   }
   buckets.forEach(bucket=>{
-    const entries=visibleChannels.filter(item=>bucket.test(item.channel));
+    const entries=visibleChannels.filter(item=>item.channel.playlistSource!=="iScreen Sports Playlist"&&bucket.test(item.channel));
     if(!entries.length)return;
     const folder=document.createElement("details");
     folder.className="master-playlist-folder master-playlist-files";
