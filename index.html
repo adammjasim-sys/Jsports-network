@@ -3337,5 +3337,25 @@ footer{background:#04130c!important;border-top:1px solid #1c5938!important}
 }
 </style>
 
+
+<script id="channel24-official-live-link">
+(function(){
+  function addChannel24(){
+    if(document.getElementById('channel24-official-live-link-card')) return;
+    const sidebar=document.querySelector('.sidebar');
+    if(!sidebar) return;
+    const target=sidebar.querySelector('.channel-grid') || sidebar.querySelector('.master-playlist-files');
+    const card=document.createElement('div');
+    card.id='channel24-official-live-link-card';
+    card.className='channel-card';
+    card.style.cssText='display:flex!important;align-items:center;gap:10px;padding:10px!important;margin:10px 0;border:1px solid #28764a!important;border-radius:10px;background:#0e2b1e!important;';
+    card.innerHTML='<div class="logo" style="background:#e11d2e">24</div><div class="channel-info" style="flex:1"><h3>Channel 24</h3><div class="meta">Bangladesh · News</div></div><a class="watch-btn" href="https://www.channel24bd.tv/live?autoplay=1&channel=UCxjW7P7mjX2yJ8x9lQkQKfQ" target="_blank" rel="noopener noreferrer" style="padding:9px 12px;border-radius:7px;text-decoration:none;font-size:10px;font-weight:bold;white-space:nowrap">LIVE ↗</a>';
+    if(target) target.prepend(card); else sidebar.appendChild(card);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addChannel24);
+  else addChannel24();
+})();
+</script>
+
 </body>
 </html>
