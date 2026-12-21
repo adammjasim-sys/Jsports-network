@@ -2220,6 +2220,7 @@ grid.addEventListener("click",event=>{
   if(event.target.closest(".favorite-toggle"))return;
   const card=event.target.closest(".channel-card");
   if(!card||!grid.contains(card))return;
+  if(card.id==="channel24-official-live-link-card")return; // Allow the official LIVE link to open normally.
   const index=Number(card.dataset.channelIndex);
   const list=[...channels,...playlistChannels];
   const channel=card.channelData||list[index];
