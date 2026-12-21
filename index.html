@@ -2121,48 +2121,36 @@ function render(renderSections=true){
   grid.innerHTML="";
   if(!totalResults){grid.innerHTML='<div class="empty">কোনো চ্যানেল পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';return;}
 
-  // Keep the iScreen entries together in one dedicated expandable folder.
-  const iscreenEntries=visibleChannels.filter(item=>item.channel.playlistSource==="iScreen Sports Playlist");
-  if(iscreenEntries.length){
-    const folder=document.createElement("details");
-    folder.className="master-playlist-folder master-playlist-files iscreen-playlist-folder";
-    folder.style.cssText="grid-column:1/-1;border:1px solid #e5091b;border-radius:12px;background:#171014;padding:0 12px;margin:7px 0";
-    folder.open=!!q||selectedCountry!=="all"||activeCategory!=="সব চ্যানেল";
-    const summary=document.createElement("summary");
-    summary.style.cssText="cursor:pointer;list-style:none;padding:13px 4px;font-weight:800;color:#fff;display:flex;justify-content:space-between;gap:8px;align-items:center";
-    const title=document.createElement("span");title.textContent="📁 iScreen";
-    const count=document.createElement("span");count.style.cssText="font-size:11px;color:#8fd3c8;white-space:nowrap";count.textContent=iscreenEntries.length+" channels";
-    summary.append(title,count);folder.appendChild(summary);
-    const channelWrap=document.createElement("div");channelWrap.style.cssText="display:grid;gap:7px;padding:0 0 12px";
-    iscreenEntries.forEach(item=>channelWrap.appendChild(makeSidebarChannelCard(item.channel,item.index)));
-    folder.appendChild(channelWrap);grid.appendChild(folder);
-  }
-
-  const buckets=[
-    {id:"bd",title:"🇧🇩 BANGLADESH CHANNELS",test:c=>String(c.country||"").includes("বাংলাদেশ")},
-    {id:"in",title:"🇮🇳 INDIA CHANNELS",test:c=>String(c.country||"").includes("ভারত")},
-    {id:"other",title:"🌍 OTHER COUNTRIES & INTERNATIONAL",test:c=>!String(c.country||"").includes("বাংলাদেশ")&&!String(c.country||"").includes("ভারত")}
-  ];
-  if(!visibleChannels.length){
-    grid.innerHTML='<div class="empty">কোনো চ্যানেল পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';
-    return;
-  }
-  buckets.forEach(bucket=>{
-    const entries=visibleChannels.filter(item=>item.channel.playlistSource!=="iScreen Sports Playlist"&&bucket.test(item.channel));
-    if(!entries.length)return;
+  // Every playlist file is shown as its own folder. Inside each file: country, then category, then channels.
+  const filesByName=new Map();
+  visibleChannels.forEach(item=>{
+    const fileName=item.channel.playlistSource||"Jsports Official Channels";
+    if(!filesByName.has(fileName))filesByName.set(fileName,[]);
+    filesByName.get(fileName).push(item);
+  });
+  const fileNames=[...filesByName.keys()].sort((a,b)=>{
+    if(a==="iScreen Sports Playlist")return -1;
+    if(b==="iScreen Sports Playlist")return 1;
+    if(a==="Jsports Official Channels")return -1;
+    if(b==="Jsports Official Channels")return 1;
+    return a.localeCompare(b);
+  });
+  fileNames.forEach(fileName=>{
+    const fileEntries=filesByName.get(fileName);
     const folder=document.createElement("details");
     folder.className="master-playlist-folder master-playlist-files";
-    folder.dataset.channelGroup=bucket.id;
-    folder.style.cssText="grid-column:1/-1;border:1px solid #36536a;border-radius:12px;background:#101b28;padding:0 12px;margin:7px 0";
+    folder.dataset.playlistFile=fileName;
+    folder.style.cssText="grid-column:1/-1;border:1px solid "+(fileName==="iScreen Sports Playlist"?"#e5091b":"#36536a")+";border-radius:12px;background:"+(fileName==="iScreen Sports Playlist"?"#171014":"#101b28")+";padding:0 12px;margin:7px 0";
     folder.open=!!q||selectedCountry!=="all"||activeCategory!=="সব চ্যানেল";
     const summary=document.createElement("summary");
     summary.style.cssText="cursor:pointer;list-style:none;padding:13px 4px;font-weight:800;color:#eaf5ff;display:flex;justify-content:space-between;gap:8px;align-items:center";
-    const title=document.createElement("span");title.textContent=bucket.title;
-    const count=document.createElement("span");count.style.cssText="font-size:11px;color:#8fd3c8;white-space:nowrap";count.textContent=entries.length+" channels";
+    const title=document.createElement("span");
+    title.textContent="📁 "+(fileName==="iScreen Sports Playlist"?"iScreen":fileName);
+    const count=document.createElement("span");count.style.cssText="font-size:11px;color:#8fd3c8;white-space:nowrap";count.textContent=fileEntries.length+" channels";
     summary.append(title,count);folder.appendChild(summary);
     const countryWrap=document.createElement("div");countryWrap.style.cssText="display:grid;gap:7px;padding:0 0 12px";
     const byCountry=new Map();
-    entries.forEach(item=>{
+    fileEntries.forEach(item=>{
       const countryName=item.channel.country||"আন্তর্জাতিক";
       if(!byCountry.has(countryName))byCountry.set(countryName,[]);
       byCountry.get(countryName).push(item);
@@ -2183,25 +2171,45 @@ function render(renderSections=true){
       countrySummary.style.cssText="cursor:pointer;padding:9px 2px;color:#dce8f2;font-weight:650";
       countrySummary.textContent="🌍 "+countryName+" ("+countryEntries.length+")";
       countryFolder.appendChild(countrySummary);
-      const channelWrap=document.createElement("div");channelWrap.style.cssText="display:grid;gap:7px;padding:3px 0 9px";
-      let shown=0;
-      const drawMore=()=>{
-        const next=Math.min(shown+40,countryEntries.length);
-        for(;shown<next;shown++){
-          const item=countryEntries[shown];
-          channelWrap.appendChild(makeSidebarChannelCard(item.channel,item.index));
-        }
-        const oldMore=channelWrap.querySelector(".master-more-channels");if(oldMore)oldMore.remove();
-        if(shown<countryEntries.length){
-          const more=document.createElement("button");more.type="button";more.className="secondary-btn master-more-channels";
-          more.style.cssText="width:100%;padding:10px";
-          more.textContent="আরও ৪০টি চ্যানেল দেখুন ("+shown+"/"+countryEntries.length+")";
-          more.addEventListener("click",drawMore);channelWrap.appendChild(more);
-        }
-      };
-      countryFolder.addEventListener("toggle",()=>{if(countryFolder.open&&shown===0)drawMore();});
-      countryFolder.appendChild(channelWrap);
-      if(countryFolder.open)drawMore();
+      const categoryWrap=document.createElement("div");categoryWrap.style.cssText="display:grid;gap:6px;padding:3px 0 9px";
+      const byCategory=new Map();
+      countryEntries.forEach(item=>{
+        const categoryName=item.channel.category||"অন্যান্য";
+        if(!byCategory.has(categoryName))byCategory.set(categoryName,[]);
+        byCategory.get(categoryName).push(item);
+      });
+      [...byCategory.keys()].sort((a,b)=>a.localeCompare(b,"bn")).forEach(categoryName=>{
+        const categoryEntries=byCategory.get(categoryName);
+        const categoryFolder=document.createElement("details");
+        categoryFolder.className="master-category-folder";
+        categoryFolder.style.cssText="border:1px solid #31475b;border-radius:7px;background:#142435;padding:0 8px";
+        categoryFolder.open=!!q||activeCategory===categoryName;
+        const categorySummary=document.createElement("summary");
+        categorySummary.style.cssText="cursor:pointer;padding:8px 2px;color:#bde4dc;font-weight:650";
+        categorySummary.textContent="📂 "+categoryName+" ("+categoryEntries.length+")";
+        categoryFolder.appendChild(categorySummary);
+        const channelWrap=document.createElement("div");channelWrap.style.cssText="display:grid;gap:7px;padding:3px 0 9px";
+        let shown=0;
+        const drawMore=()=>{
+          const next=Math.min(shown+40,categoryEntries.length);
+          for(;shown<next;shown++){
+            const item=categoryEntries[shown];
+            channelWrap.appendChild(makeSidebarChannelCard(item.channel,item.index));
+          }
+          const oldMore=channelWrap.querySelector(".master-more-channels");if(oldMore)oldMore.remove();
+          if(shown<categoryEntries.length){
+            const more=document.createElement("button");more.type="button";more.className="secondary-btn master-more-channels";
+            more.style.cssText="width:100%;padding:10px";
+            more.textContent="আরও ৪০টি চ্যানেল দেখুন ("+shown+"/"+categoryEntries.length+")";
+            more.addEventListener("click",drawMore);channelWrap.appendChild(more);
+          }
+        };
+        categoryFolder.addEventListener("toggle",()=>{if(categoryFolder.open&&shown===0)drawMore();});
+        if(categoryFolder.open)drawMore();
+        categoryFolder.appendChild(channelWrap);
+        categoryWrap.appendChild(categoryFolder);
+      });
+      countryFolder.appendChild(categoryWrap);
       countryWrap.appendChild(countryFolder);
     });
     folder.appendChild(countryWrap);grid.appendChild(folder);
