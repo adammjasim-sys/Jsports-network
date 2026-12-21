@@ -3342,36 +3342,49 @@ footer{background:#04130c!important;border-top:1px solid #1c5938!important}
 <style id="channel24-click-fix">#channel24-official-live-link-card a{pointer-events:auto!important;position:relative;z-index:10;display:inline-flex!important;align-items:center;justify-content:center;min-height:34px;cursor:pointer!important;touch-action:manipulation}</style>
 <script id="channel24-official-live-link">
 (function(){
-  const liveUrl='https://www.channel24bd.tv/live?autoplay=1&channel=UCxjW7P7mjX2yJ8x9lQkQKfQ';
-  function addChannel24(){
+  const channels=[
+    {name:'Channel 24',short:'24',url:'https://www.channel24bd.tv/live?autoplay=1&channel=UCxjW7P7mjX2yJ8x9lQkQKfQ'},
+    {name:'Nagorik TV',short:'NTV',url:'https://www.nagorik.com/live'}
+  ];
+  function addFolder(){
     const grid=document.getElementById('channelGrid');
-    if(!grid) return;
-    if(document.getElementById('channel24-official-live-link-card')) return;
-    const card=document.createElement('article');
-    card.id='channel24-official-live-link-card';
-    card.className='channel-card';
-    card.style.cssText='border:1px solid #e11d2e!important;background:#102d20!important;padding:9px 8px!important;display:grid!important;gap:6px!important';
-    card.innerHTML='<div class="card-top"><div class="logo" style="background:#e11d2e;color:#fff">24</div><div class="channel-info"><h3>Channel 24</h3><div class="meta">🇧🇩 Bangladesh · TV Channel</div></div></div><div style="margin-left:40px"><a href="'+liveUrl+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#e11d2e;color:#fff;padding:7px 12px;border-radius:7px;text-decoration:none;font-size:10px;font-weight:800">▶ LIVE দেখুন</a></div>';
-    grid.prepend(card);
+    if(!grid)return;
+    if(document.getElementById('channel24-official-live-link-card'))return;
+    const folder=document.createElement('details');
+    folder.id='channel24-official-live-link-card';
+    folder.className='channel-card';
+    folder.open=false;
+    folder.style.cssText='grid-column:1/-1!important;display:block!important;border:1px solid #e11d2e!important;background:#102d20!important;padding:0 10px!important;margin:8px 0!important;pointer-events:auto!important';
+    const summary=document.createElement('summary');
+    summary.style.cssText='display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:10px 0;pointer-events:auto!important;touch-action:manipulation';
+    summary.innerHTML='<span class="logo" style="background:#e11d2e;color:#fff">TV</span><span class="channel-info" style="flex:1"><h3 style="margin:0;color:#fff">Bangladesh TV Channels</h3><span class="meta">Channel 24 · Nagorik TV</span></span><span style="color:#fff;font-size:12px">⌄</span>';
+    folder.appendChild(summary);
+    const list=document.createElement('div');
+    list.style.cssText='display:grid;gap:7px;padding:0 0 10px;pointer-events:auto!important';
+    channels.forEach(ch=>{
+      const row=document.createElement('div');
+      row.style.cssText='display:flex;align-items:center;gap:9px;padding:8px;border:1px solid #286747;border-radius:8px;background:#0b2419;pointer-events:auto!important';
+      const name=document.createElement('strong');
+      name.textContent=ch.name;
+      name.style.cssText='color:#fff;font-size:11px;flex:1';
+      const link=document.createElement('a');
+      link.href=ch.url;link.target='_blank';link.rel='noopener noreferrer';
+      link.textContent='▶ LIVE';
+      link.style.cssText='display:inline-flex!important;align-items:center;justify-content:center;min-height:34px;padding:7px 12px;border-radius:7px;background:#e11d2e;color:#fff;text-decoration:none;font-size:10px;font-weight:800;pointer-events:auto!important;position:relative;z-index:20;touch-action:manipulation';
+      link.addEventListener('click',e=>{e.stopPropagation();});
+      row.append(name,link);list.appendChild(row);
+    });
+    folder.appendChild(list);
+    grid.prepend(folder);
   }
   function init(){
-    addChannel24();
+    addFolder();
     const grid=document.getElementById('channelGrid');
-    if(grid){
-      const observer=new MutationObserver(function(){
-        if(!document.getElementById('channel24-official-live-link-card')) addChannel24();
-      });
-      observer.observe(grid,{childList:true});
-    }
-    let attempts=0;
-    const retry=setInterval(function(){
-      addChannel24();
-      attempts++;
-      if(document.getElementById('channel24-official-live-link-card')||attempts>=20) clearInterval(retry);
-    },500);
+    if(grid)new MutationObserver(addFolder).observe(grid,{childList:true});
+    let tries=0;
+    const retry=setInterval(()=>{addFolder();if(document.getElementById('channel24-official-live-link-card')||++tries>=30)clearInterval(retry);},500);
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
-  else init();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 
