@@ -3340,20 +3340,36 @@ footer{background:#04130c!important;border-top:1px solid #1c5938!important}
 
 <script id="channel24-official-live-link">
 (function(){
+  const liveUrl='https://www.channel24bd.tv/live?autoplay=1&channel=UCxjW7P7mjX2yJ8x9lQkQKfQ';
   function addChannel24(){
+    const grid=document.getElementById('channelGrid');
+    if(!grid) return;
     if(document.getElementById('channel24-official-live-link-card')) return;
-    const sidebar=document.querySelector('.sidebar');
-    if(!sidebar) return;
-    const target=sidebar.querySelector('.channel-grid') || sidebar.querySelector('.master-playlist-files');
-    const card=document.createElement('div');
+    const card=document.createElement('article');
     card.id='channel24-official-live-link-card';
     card.className='channel-card';
-    card.style.cssText='display:flex!important;align-items:center;gap:10px;padding:10px!important;margin:10px 0;border:1px solid #28764a!important;border-radius:10px;background:#0e2b1e!important;';
-    card.innerHTML='<div class="logo" style="background:#e11d2e">24</div><div class="channel-info" style="flex:1"><h3>Channel 24</h3><div class="meta">Bangladesh · News</div></div><a class="watch-btn" href="https://www.channel24bd.tv/live?autoplay=1&channel=UCxjW7P7mjX2yJ8x9lQkQKfQ" target="_blank" rel="noopener noreferrer" style="padding:9px 12px;border-radius:7px;text-decoration:none;font-size:10px;font-weight:bold;white-space:nowrap">LIVE ↗</a>';
-    if(target) target.prepend(card); else sidebar.appendChild(card);
+    card.style.cssText='border:1px solid #e11d2e!important;background:#102d20!important;padding:9px 8px!important;display:grid!important;gap:6px!important';
+    card.innerHTML='<div class="card-top"><div class="logo" style="background:#e11d2e;color:#fff">24</div><div class="channel-info"><h3>Channel 24</h3><div class="meta">🇧🇩 Bangladesh · News</div></div></div><div style="margin-left:40px"><a href="'+liveUrl+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#e11d2e;color:#fff;padding:7px 12px;border-radius:7px;text-decoration:none;font-size:10px;font-weight:800">▶ LIVE দেখুন</a></div>';
+    grid.prepend(card);
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addChannel24);
-  else addChannel24();
+  function init(){
+    addChannel24();
+    const grid=document.getElementById('channelGrid');
+    if(grid){
+      const observer=new MutationObserver(function(){
+        if(!document.getElementById('channel24-official-live-link-card')) addChannel24();
+      });
+      observer.observe(grid,{childList:true});
+    }
+    let attempts=0;
+    const retry=setInterval(function(){
+      addChannel24();
+      attempts++;
+      if(document.getElementById('channel24-official-live-link-card')||attempts>=20) clearInterval(retry);
+    },500);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
 })();
 </script>
 
