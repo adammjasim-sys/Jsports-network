@@ -1540,7 +1540,7 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
 <script>
 const channels = [
 {name:"iScreen (Official)",short:"iScreen",category:"OTT Platform",country:"বাংলাদেশ",url:"https://iscreen.com.bd/",type:"website",color:"#239b58",note:"অফিসিয়াল iScreen প্ল্যাটফর্ম। কিছু কনটেন্ট ফ্রি হতে পারে; কিছু কনটেন্টে লগইন বা সাবস্ক্রিপশন প্রয়োজন। অনুমোদিত ফ্রি M3U/M3U8 স্ট্রিম লিংক পাওয়া যায়নি।"},
-{name:"Channel i — Official Live",short:"CHANNEL i",category:"Live TV",country:"বাংলাদেশ",url:"https://www.channelionline.com/live-tv/",type:"live",color:"#e53935",note:"চ্যানেল আই-এর অফিসিয়াল Live TV পেজ। সরাসরি M3U8 লিংক নয়; অফিসিয়াল ওয়েব প্লেয়ারে লাইভ দেখুন।"},
+{name:"Channel i — Official Live",short:"CHANNEL i",category:"Live TV",country:"বাংলাদেশ",playlistSource:"Channel i Live",url:"https://www.channelionline.com/live-tv/",type:"live",color:"#e53935",note:"চ্যানেল আই-এর অফিসিয়াল Live TV পেজ। সরাসরি M3U8 লিংক নয়; অফিসিয়াল ওয়েব প্লেয়ারে লাইভ দেখুন।"},
 {name:"BTV",short:"BTV",category:"General TV",country:"বাংলাদেশ",url:"https://btvlive.gov.bd/",type:"website",color:"#087d49"},
 {name:"BTV Chattogram",short:"BTV CTG",category:"General TV",country:"বাংলাদেশ",url:"https://btvlive.gov.bd/",type:"website",color:"#087d49"},
 {name:"Sangsad Bangladesh TV",short:"SANGSAD",category:"General TV",country:"বাংলাদেশ",url:"https://www.parliament.gov.bd/",type:"website",color:"#176b55"},
@@ -2141,7 +2141,7 @@ function render(renderSections=true){
     folder.className="master-playlist-folder master-playlist-files";
     folder.dataset.playlistFile=fileName;
     folder.style.cssText="grid-column:1/-1;border:1px solid "+(fileName==="iScreen Sports Playlist"?"#e5091b":"#36536a")+";border-radius:12px;background:"+(fileName==="iScreen Sports Playlist"?"#171014":"#101b28")+";padding:0 12px;margin:7px 0";
-    folder.open=!!q||selectedCountry!=="all"||activeCategory!=="সব চ্যানেল";
+    folder.open=fileName==="Channel i Live"||!!q||selectedCountry!=="all"||activeCategory!=="সব চ্যানেল";
     const summary=document.createElement("summary");
     summary.style.cssText="cursor:pointer;list-style:none;padding:13px 4px;font-weight:800;color:#eaf5ff;display:flex;justify-content:space-between;gap:8px;align-items:center";
     const title=document.createElement("span");
@@ -2166,7 +2166,7 @@ function render(renderSections=true){
       const countryFolder=document.createElement("details");
       countryFolder.className="master-country-folder";
       countryFolder.style.cssText="border:1px solid #26394b;border-radius:8px;background:#101e2c;padding:0 9px";
-      countryFolder.open=!!q||selectedCountry===countryName||selectedCountry==="Playlist";
+      countryFolder.open=fileName==="Channel i Live"||!!q||selectedCountry===countryName||selectedCountry==="Playlist";
       const countrySummary=document.createElement("summary");
       countrySummary.style.cssText="cursor:pointer;padding:9px 2px;color:#dce8f2;font-weight:650";
       countrySummary.textContent="🌍 "+countryName+" ("+countryEntries.length+")";
@@ -2183,7 +2183,7 @@ function render(renderSections=true){
         const categoryFolder=document.createElement("details");
         categoryFolder.className="master-category-folder";
         categoryFolder.style.cssText="border:1px solid #31475b;border-radius:7px;background:#142435;padding:0 8px";
-        categoryFolder.open=!!q||activeCategory===categoryName;
+        categoryFolder.open=fileName==="Channel i Live"||!!q||activeCategory===categoryName;
         const categorySummary=document.createElement("summary");
         categorySummary.style.cssText="cursor:pointer;padding:8px 2px;color:#bde4dc;font-weight:650";
         categorySummary.textContent="📂 "+categoryName+" ("+categoryEntries.length+")";
