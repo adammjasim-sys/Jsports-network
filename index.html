@@ -3655,6 +3655,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .sidebar .logo{border-radius:6px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* CATEGORY VISIBILITY FIX — keep every category visible without horizontal scrolling */
+.category-bar{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center;
+  gap:7px!important;
+  overflow:visible!important;
+  max-width:100%;
+  padding:7px 2px 12px!important;
+}
+.category-bar .cat-btn{
+  flex:0 0 auto;
+  max-width:100%;
+  white-space:normal;
+  line-height:1.25;
+  min-height:36px;
+  padding:8px 11px;
+  font-size:11px;
+}
+@media(max-width:760px){
+  .category-bar{gap:5px!important;padding:6px 1px 10px!important}
+  .category-bar .cat-btn{min-height:32px;padding:7px 8px;font-size:9px}
+}
 </style>
 
 </body>
