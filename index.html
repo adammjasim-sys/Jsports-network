@@ -3952,6 +3952,49 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   #categoryBar.category-bar{gap:5px!important}
   #categoryBar.category-bar>.cat-btn{flex-basis:calc(50% - 2.5px)!important;width:calc(50% - 2.5px)!important;max-width:calc(50% - 2.5px)!important}
 }
+
+/* LAST OVERRIDE: make the sidebar a real vertical layout, not overlapping layers */
+@media screen and (max-width:1000px){
+  .app-layout{display:grid!important;grid-template-columns:minmax(0,40%) minmax(0,60%)!important;grid-template-rows:minmax(0,1fr)!important;height:calc(100dvh - 58px)!important;min-height:0!important;overflow:hidden!important}
+  .app-layout>aside.sidebar{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-auto-flow:row!important;grid-auto-rows:max-content!important;
+    align-content:start!important;align-items:start!important;justify-items:stretch!important;
+    gap:0!important;position:relative!important;float:none!important;
+    grid-column:1!important;grid-row:1!important;width:100%!important;
+    height:100%!important;min-height:0!important;max-height:100%!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    padding:8px 6px 18px!important;margin:0!important;transform:none!important;
+  }
+  .app-layout>aside.sidebar>*{grid-column:1!important;position:relative!important;inset:auto!important;float:none!important;clear:both!important;align-self:start!important;min-width:0!important;max-width:100%!important}
+  .app-layout>aside.sidebar>#categoryBar.category-bar{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-rows:minmax(38px,auto)!important;grid-auto-flow:row!important;
+    align-content:start!important;align-items:stretch!important;justify-items:stretch!important;
+    gap:6px!important;width:100%!important;height:auto!important;min-height:300px!important;
+    max-height:none!important;overflow:visible!important;margin:0 0 12px!important;
+    padding:7px 0 13px!important;box-sizing:border-box!important;
+  }
+  .app-layout>aside.sidebar>#categoryBar>.cat-btn{
+    display:flex!important;position:relative!important;inset:auto!important;float:none!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;
+    min-height:38px!important;margin:0!important;padding:6px 4px!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important;
+    line-height:1.2!important;font-size:clamp(8px,2.1vw,10px)!important;
+    justify-content:center!important;align-items:center!important;transform:none!important;
+  }
+  .app-layout>aside.sidebar>.side-list-heading{display:flex!important;width:100%!important;height:auto!important;margin:10px 0 8px!important;padding:7px 2px!important}
+  .app-layout>aside.sidebar>#channelGrid.channel-grid{
+    display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;gap:7px!important;margin:0!important;padding:0 0 14px!important;
+  }
+  .app-layout>aside.sidebar>#channelGrid>*{display:block!important;position:relative!important;inset:auto!important;float:none!important;flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;transform:none!important}
+  .app-layout>main.main-content{display:block!important;grid-column:2!important;grid-row:1!important;width:100%!important;min-width:0!important;height:100%!important;max-height:100%!important;overflow:auto!important;padding:7px!important;margin:0!important}
+  .app-layout>main.main-content>*{display:none!important}
+  .app-layout>main.main-content>#livePlayer{display:block!important;width:100%!important;max-width:100%!important;margin:0!important}
+}
+@media screen and (max-width:420px){.app-layout{grid-template-columns:minmax(0,40%) minmax(0,60%)!important}.app-layout>aside.sidebar{padding-left:5px!important;padding-right:5px!important}}
 </style>
 
 </body>
