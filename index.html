@@ -1349,7 +1349,7 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
       <div class="player-screen" id="playerScreen">
         <video id="liveVideo" controls playsinline crossorigin="anonymous" preload="none"></video>
         <div class="player-loading" id="playerLoading" aria-live="polite"><span class="player-spinner"></span><strong id="playerLoadingText">স্ট্রিম লোড হচ্ছে...</strong></div>
-        <div class="player-content" id="playerPlaceholder"><div class="player-icon">▶</div><h3 id="playerHeading">SELECT YOUR CHANNEL</h3><p id="playerText">বাম পাশের তালিকা থেকে একটি চ্যানেল নির্বাচন করুন। সমর্থিত M3U/HLS stream এখানে চলবে; অফিসিয়াল ওয়েবসাইট নতুন ট্যাবে খুলবে।</p><a id="playerLink" class="player-action" href="#" target="_blank" rel="noopener" style="display:none">▶ OPEN OFFICIAL LIVE</a></div>
+        <div class="player-content" id="playerPlaceholder"><div class="player-icon">▶</div><h3 id="playerHeading">SELECT YOUR CHANNEL</h3><p id="playerText">তালিকা থেকে চ্যানেল নির্বাচন করুন। সরাসরি সমর্থিত M3U/HLS stream এখানে চলবে। সরাসরি stream না থাকলে নিচের Official Live/Platform বাটনে চাপ দিয়ে মূল সাইট খুলুন।</p><a id="playerLink" class="player-action" href="#" target="_blank" rel="noopener" style="display:none">▶ OPEN OFFICIAL LIVE</a></div>
       </div>
       <div class="player-controls" aria-label="Player controls">
         <button class="player-control-btn" id="playPauseBtn" type="button" disabled>▶ PLAY</button>
@@ -2024,9 +2024,10 @@ function selectChannel(channel){
   if(channel.type==="live"){text.textContent="এই চ্যানেলের অফিসিয়াল Live পেজ বা সম্প্রচার লিংক খুলুন।";link.textContent="▶ Open Official Live";}
   else{text.textContent="এই চ্যানেল/সম্প্রচারকের ওয়েবসাইট বা অনুমোদিত প্ল্যাটফর্ম খুলবে। সেখানে চ্যানেলটি পাওয়া, সাবস্ক্রিপশন ও অঞ্চলভিত্তিক শর্ত প্রযোজ্য হতে পারে।";link.textContent="↗ Open Official Platform";}
   link.href=channel.url;link.style.display="inline-block";placeholder.style.display="block";
-  // A single channel-card tap opens its official page/platform in a new tab.
-  // M3U streams return above and continue playing inside the built-in player.
-  window.open(channel.url,"_blank","noopener,noreferrer");
+  // Do not redirect when a channel card is selected.
+  // Keep the user on Jsports Network; the official page opens only
+  // when the user explicitly presses the playerLink button.
+  // Direct M3U/HLS streams continue to play in the built-in player.
 }
 function makeHighlightCard(channel,kind="live"){
   const card=document.createElement(kind==="favorite"?"div":"button");
