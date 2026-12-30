@@ -3500,5 +3500,151 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 
+
+<style id="jsports-broadcast-studio-redesign">
+/* JSPORTS BROADCAST STUDIO — structural visual refresh */
+:root{
+ --bg:#07111d;--surface:#0d1b2b;--surface2:#12263a;--line:#29425b;
+ --red:#f02d43;--red2:#ff5367;--green:#16a36a;--mint:#8de7ba;
+ --text:#f4f8fc;--muted:#9aafc4;
+}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:radial-gradient(ellipse at 8% 0%,#123b32 0,transparent 31%),radial-gradient(ellipse at 95% 8%,#351626 0,transparent 27%),linear-gradient(180deg,#07111d,#081522 52%,#060e18)!important;color:var(--text)!important}
+.topbar{height:76px!important;padding:0 clamp(14px,3vw,44px)!important;background:rgba(5,16,28,.96)!important;border-bottom:1px solid #28533f!important;box-shadow:0 10px 32px #0007!important}
+.topbar-brand{gap:12px!important;min-width:220px!important}
+.topbar-brand .brand-logo{width:46px!important;height:46px!important;border-radius:14px!important;background:linear-gradient(145deg,#ff5367,#b20d29)!important;box-shadow:0 7px 24px #f02d4348!important;border:1px solid #ff9aa6!important}
+.brand-text h1{font-size:15px!important;letter-spacing:1.15px!important;color:#fff!important}
+.brand-text small{font-size:8px!important;letter-spacing:1.45px!important;color:#9bb9ad!important}
+.top-links{gap:clamp(10px,1.6vw,24px)!important}
+.top-links a{font-size:11px!important;font-weight:800!important;color:#b8c9d8!important}
+.top-links a.active,.top-links a:hover{color:#fff!important;border-bottom:3px solid var(--red)!important}
+.secure-label{padding:7px 10px!important;border:1px solid #26734d!important;border-radius:30px!important;background:#0b2a20!important;color:#8de7ba!important;font-size:9px!important}
+.login-link{background:linear-gradient(135deg,#ed3046,#b8102a)!important;border:1px solid #ff7584!important;border-radius:9px!important;color:#fff!important;font-weight:900!important}
+.app-layout{max-width:1920px!important;grid-template-columns:285px minmax(0,1fr)!important}
+.sidebar{background:linear-gradient(180deg,#0a1b29,#07131e)!important;border-right:1px solid #254c3b!important;padding:19px 14px!important}
+.sidebar-head{padding:5px 4px 12px!important;border-bottom:1px solid #203c32!important}
+.sidebar-head strong,.side-list-heading strong{font-size:10px!important;letter-spacing:1.35px!important;color:#e7f4ed!important}
+.sidebar-head small{color:#8ea89a!important}
+.side-count{padding:5px 8px!important;border-radius:30px!important;background:#153c2c!important;color:#8de7ba!important;border:1px solid #276848!important}
+.side-search input,.side-country{background:#102437!important;border:1px solid #294b61!important;border-radius:9px!important;color:#f3f8fc!important}
+.side-category-title{color:#8eac9c!important;letter-spacing:1.4px!important}
+.category-bar{gap:6px!important}
+.cat-btn{background:#102537!important;border:1px solid #29465a!important;color:#c2d2df!important;border-radius:8px!important}
+.cat-btn.active,.cat-btn:hover{background:linear-gradient(135deg,#e92b43,#a80e2a)!important;border-color:#ff6679!important;color:white!important}
+.side-list-heading{padding:12px 4px 8px!important}
+.sidebar .channel-card{background:linear-gradient(110deg,#10283a,#0d1c2a)!important;border:1px solid #223e52!important;border-radius:9px!important;box-shadow:0 3px 10px #0003!important}
+.sidebar .channel-card:hover,.sidebar .channel-card.selected{background:linear-gradient(110deg,#2a1725,#10283a)!important;border-color:#ed4054!important}
+.sidebar .channel-info h3{color:#eaf2f8!important}
+.sidebar .meta{color:#91a8bb!important}
+.sidebar-foot{border-top:1px solid #254537!important;color:#d6eee0!important}
+.main-content{max-width:1560px!important;padding:22px clamp(14px,2.1vw,34px) 48px!important}
+.brand-intro{border:1px solid #2b6649!important;border-left:4px solid var(--red)!important;border-radius:14px!important;background:linear-gradient(105deg,#103d2a,#10283a 58%,#241629)!important;box-shadow:0 12px 30px #0004!important}
+.brand-intro-logo{border-radius:12px!important;background:linear-gradient(145deg,#fa4056,#a80b26)!important;box-shadow:0 7px 20px #ed30464a!important}
+.brand-intro-copy h2{letter-spacing:1.1px!important}
+.brand-intro-copy p{color:#ff7c8c!important}
+.brand-intro-copy span{color:#bdd1c5!important}
+.hero{min-height:285px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;padding:38px clamp(24px,4vw,58px)!important;margin:0 0 20px!important;border:1px solid #347456!important;border-radius:20px!important;background:linear-gradient(100deg,rgba(4,18,16,.97),rgba(8,44,32,.9) 54%,rgba(46,14,29,.78)),radial-gradient(circle at 83% 45%,#1b8b5b 0,transparent 34%)!important;box-shadow:0 22px 50px #0006!important}
+.hero:after{content:""!important;right:5%!important;top:8%!important;width:260px!important;height:260px!important;border:1px solid #a6e7c01c!important;border-radius:50%!important;box-shadow:0 0 0 32px #a6e7c00a,0 0 0 66px #a6e7c008!important;opacity:1!important}
+.hero-ball{position:absolute!important;right:12%!important;top:50%!important;transform:translateY(-50%)!important;font-size:clamp(75px,10vw,145px)!important;opacity:.72!important;filter:drop-shadow(0 15px 24px #0008)!important}
+.hero-copy{z-index:2!important;max-width:690px!important}
+.hero-label{padding:7px 11px!important;border:1px solid #3b8d60!important;border-radius:30px!important;background:#0b3022!important;color:#a5edc0!important;font-size:9px!important;letter-spacing:1.6px!important}
+.hero h2{font-size:clamp(30px,4vw,52px)!important;line-height:1.04!important;letter-spacing:-1.1px!important;color:#fff!important}
+.hero h2 em{color:#ff596d!important}
+.hero p{max-width:560px!important;color:#d0e5d9!important;font-size:13px!important;line-height:1.75!important}
+.hero-button{padding:12px 19px!important;border-radius:9px!important;background:linear-gradient(135deg,#f02d43,#b80f2b)!important;box-shadow:0 8px 24px #ed30464c!important;font-size:11px!important;font-weight:900!important}
+.hero-bottom{border-top:1px solid #ffffff24!important;color:#a7c8b5!important}
+.jsports-tv-featured{padding:18px!important;border:1px solid #2b6749!important;border-radius:15px!important;background:linear-gradient(110deg,#102e22,#10243a)!important;box-shadow:0 12px 28px #0004!important}
+.jsports-tv-featured-logo{border:0!important;background:linear-gradient(145deg,#f02d43,#a50c25)!important;box-shadow:0 7px 20px #f02d4340!important}
+.jsports-tv-featured-kicker{color:#9be7b8!important}
+.jsports-tv-featured-link{background:linear-gradient(135deg,#ee2c43,#ad1029)!important;border-radius:9px!important}
+.easy-start,.panel,.ott-hub,.info-panel{border:1px solid #294e40!important;border-radius:16px!important;background:linear-gradient(145deg,#102638,#0b1b29)!important;box-shadow:0 14px 34px #0004!important}
+.easy-start{padding:20px!important}
+.easy-start-heading h2,.highlight-heading h2,.ott-hub-head h2{color:#f5f9fc!important}
+.easy-start-heading p,.highlight-heading p{color:#9fb4c5!important}
+.easy-action,.ott-card,.movie-service-card{border:1px solid #2a4d5c!important;border-radius:13px!important;background:linear-gradient(145deg,#143047,#0c1e2b)!important;color:#f3f8fc!important}
+.easy-action:hover,.ott-card:hover,.movie-service-card:hover{border-color:#ef5366!important;box-shadow:0 12px 28px #0005!important}
+.easy-action-icon{background:linear-gradient(145deg,#ee2c43,#a90d28)!important}
+.player{border:1px solid #3b7053!important;border-radius:17px!important;background:#02070b!important;box-shadow:0 22px 55px #0008!important}
+.player-head{padding:14px 17px!important;background:linear-gradient(100deg,#123b2a,#10283a)!important;border-bottom:1px solid #2c6245!important}
+.player-title{font-size:14px!important;letter-spacing:.2px!important;color:#fff!important}
+.player-tools label{color:#b5d1c0!important}
+.player-tools select{background:#0c1c28!important;border:1px solid #38634d!important;color:#effaf3!important;border-radius:8px!important}
+.live-status{color:#ff6b7d!important}
+.player-screen{background:radial-gradient(ellipse at center,#173a2c,#020609 70%)!important}
+.player-content h3{color:#fff!important;letter-spacing:.7px!important}
+.player-content p{color:#a9bfce!important}
+.player-controls{background:#0b1c28!important;border-top:1px solid #284b3d!important}
+.player-control-btn,.low-bandwidth-btn{border:1px solid #347451!important;border-radius:8px!important;background:#12442f!important;color:#fff!important}
+.player-control-btn:hover:not(:disabled),.low-bandwidth-btn:hover{background:#176b45!important}
+.player-note{background:#091722!important;color:#9bb2c2!important;border-color:#213e4d!important}
+.highlight-section{margin:28px 0 34px!important}
+.highlight-heading{margin-bottom:15px!important}
+.highlight-heading h2{font-size:21px!important;letter-spacing:.1px!important}
+.highlight-tag{background:#2b1721!important;border:1px solid #7a3042!important;color:#ff9cab!important;border-radius:30px!important}
+.highlight-card{min-height:80px!important;padding:13px!important;border:1px solid #2b4d5d!important;border-radius:12px!important;background:linear-gradient(130deg,#153047,#0c1e2b)!important;box-shadow:0 7px 18px #0003!important}
+.highlight-card:hover{border-color:#e94b60!important;background:linear-gradient(130deg,#263044,#142b38)!important}
+.highlight-logo{border:1px solid #345568!important;background:#102537!important;border-radius:11px!important}
+.highlight-copy strong{color:#f3f8fc!important}
+.highlight-copy small{color:#9fb5c4!important}
+#liveNowGrid .highlight-card{border-left:3px solid #e9344a!important}
+#featuredGrid .highlight-card{background:linear-gradient(135deg,#143a2b,#102338)!important}
+.activity-section .highlight-card{background:linear-gradient(135deg,#17283b,#0d1b2a)!important}
+.movie-live-section{background:linear-gradient(145deg,#102638,#0b1b29)!important;border:1px solid #294e40!important;border-radius:15px!important}
+.m3u-box{background:#0a1b28!important;border:1px solid #294b5a!important;border-radius:12px!important}
+.m3u-box:hover{border-color:#3a8057!important}
+.panel h2{color:#fff!important}
+.panel-intro,.m3u-box p{color:#a5bac9!important}
+input,select,textarea{background:#0d2232!important;border-color:#2c4c60!important;color:#f5f9fc!important}
+.primary-btn,.player-action{background:linear-gradient(135deg,#ef3047,#b50d2a)!important}
+.secondary-btn{background:#164b35!important;border:1px solid #347b55!important;color:#f4fff7!important}
+.saved-playlist-row{background:#0b2630!important;border-color:#2c584c!important}
+footer{background:#050e18!important;border-top:1px solid #28503d!important;color:#8ea8b8!important}
+footer strong{color:#fff!important}
+button,a,input,select{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ff7184!important;outline-offset:3px!important}
+@media(min-width:761px){
+ .app-layout{grid-template-columns:285px minmax(0,1fr)!important}
+ .sidebar{height:calc(100vh - 76px)!important;top:76px!important}
+ .main-content{padding:22px clamp(14px,2.1vw,34px) 48px!important}
+ .channel-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+ .channel-card{padding:12px!important}
+}
+@media(max-width:760px){
+ .topbar{height:58px!important;padding:0 9px!important}
+ .topbar-brand{gap:7px!important}
+ .topbar-brand .brand-logo{width:33px!important;height:33px!important;border-radius:10px!important}
+ .brand-text h1{font-size:10px!important;letter-spacing:.5px!important}
+ .brand-text small{font-size:6px!important;letter-spacing:.7px!important}
+ .app-layout{height:calc(100dvh - 58px)!important}
+ .app-layout>.sidebar{flex-basis:34%!important;width:34%!important;max-width:34%!important;padding:6px 4px!important;background:linear-gradient(180deg,#0b1c29,#07131e)!important}
+ .app-layout>.main-content{flex-basis:66%!important;width:66%!important;max-width:66%!important;padding:6px!important;background:transparent!important}
+ .app-layout>.main-content>*{display:none!important}
+ .app-layout>.main-content>#livePlayer{display:block!important}
+ .player{border-radius:9px!important;border-color:#347452!important}
+ .player-head{padding:7px!important;gap:5px!important}
+ .player-title{font-size:9px!important}
+ .player-screen{aspect-ratio:16/9!important;min-height:0!important}
+ .player-content{padding:8px!important}
+ .player-icon{font-size:28px!important;margin:2px!important}
+ .player-content h3{font-size:10px!important}
+ .player-content p{font-size:8px!important;line-height:1.45!important}
+ .player-tools{gap:4px!important}
+ .player-tools label{font-size:6px!important}
+ .player-tools select{font-size:7px!important;min-width:0!important;padding:4px!important}
+ .low-bandwidth-btn{font-size:6px!important;padding:4px!important}
+ .player-controls{gap:4px!important;padding:5px!important}
+ .player-control-btn{font-size:7px!important;padding:5px!important}
+ .player-note{font-size:6px!important;padding:5px!important}
+ .sidebar-head strong,.side-list-heading strong{font-size:7px!important}
+ .side-search input{font-size:8px!important}
+ .side-country{font-size:7px!important}
+ .sidebar .channel-card{background:linear-gradient(110deg,#10283a,#0b1b29)!important;border-color:#27485b!important}
+ .sidebar .channel-info h3{font-size:7px!important}
+ .sidebar .meta{font-size:5px!important}
+ .sidebar .logo{border-radius:6px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
 </body>
 </html>
