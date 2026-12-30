@@ -1272,7 +1272,21 @@ body.tv-mode .channel-card:focus-visible{outline:4px solid #ff3548!important;out
     <div class="search-wrap side-search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search channels..."></div>
     <select id="countryFilter" class="side-country"><option value="all">🌍 All Countries</option><option value="বাংলাদেশ">🇧🇩 বাংলাদেশ</option><option value="ভারত">🇮🇳 ভারত</option><option value="পাকিস্তান">🇵🇰 পাকিস্তান</option><option value="আন্তর্জাতিক">🌐 আন্তর্জাতিক</option><option value="Playlist">📂 M3U Playlist</option></select>
     <div class="side-category-title">BROWSE CATEGORIES</div>
-    <div class="category-bar" id="categoryBar"></div>
+    <div class="category-bar" id="categoryBar">
+       <button type="button" class="cat-btn active">📺 সব চ্যানেল</button>
+       <button type="button" class="cat-btn">Sports</button>
+       <button type="button" class="cat-btn">Cricket</button>
+       <button type="button" class="cat-btn">Football</button>
+       <button type="button" class="cat-btn">🌍 WORLD NEWS</button>
+       <button type="button" class="cat-btn">🇮🇳 INDIAN NEWS</button>
+       <button type="button" class="cat-btn">News TV</button>
+       <button type="button" class="cat-btn">Entertainment</button>
+       <button type="button" class="cat-btn">Movies</button>
+       <button type="button" class="cat-btn">Kids</button>
+       <button type="button" class="cat-btn">Education</button>
+       <button type="button" class="cat-btn">Documentary</button>
+       <button type="button" class="cat-btn">General TV</button>
+     </div>
     <div class="side-list-heading"><strong>ALL CHANNELS</strong><span class="total" id="channelCount"></span></div>
     <section class="channel-grid" id="channelGrid"></section>
     <div class="sidebar-foot">Jsports Network<br><span>Official channel directory</span></div>
@@ -3679,6 +3693,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .category-bar{gap:5px!important;padding:6px 1px 10px!important}
   .category-bar .cat-btn{min-height:32px;padding:7px 8px;font-size:9px}
 }
+
+/* HARDEN CATEGORY AREA: visible fallback + responsive wrapping */
+#categoryBar.category-bar{
+ display:flex!important;flex-flow:row wrap!important;align-items:center!important;
+ visibility:visible!important;opacity:1!important;height:auto!important;min-height:38px!important;
+ max-height:none!important;overflow:visible!important;position:relative!important;
+ z-index:5!important;gap:7px!important;padding:8px 2px 12px!important;
+}
+#categoryBar .cat-btn{
+ display:inline-flex!important;visibility:visible!important;opacity:1!important;
+ align-items:center!important;justify-content:center!important;flex:0 0 auto!important;
+ min-height:34px!important;white-space:normal!important;font-size:11px!important;
+ padding:7px 10px!important;color:#f1f5f9!important;background:#17283b!important;
+ border:1px solid #456078!important;border-radius:8px!important;
+}
+#categoryBar .cat-btn.active{background:#c91d31!important;border-color:#f04b57!important;color:#fff!important}
+@media(max-width:760px){#categoryBar.category-bar{gap:5px!important;padding:7px 1px 10px!important}#categoryBar .cat-btn{min-height:31px!important;font-size:9px!important;padding:6px 7px!important}}
 </style>
 
 </body>
