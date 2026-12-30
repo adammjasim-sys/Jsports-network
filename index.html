@@ -3394,5 +3394,111 @@ footer{background:#04130c!important;border-top:1px solid #1c5938!important}
 })();
 </script>
 
+
+<style id="jsports-premium-redesign-2026">
+/* Premium editorial refresh: preserves existing channel, player, playlist and admin logic. */
+:root{
+ --js-bg:#07110d;--js-panel:#0d1c16;--js-panel2:#12251b;--js-border:#254b37;
+ --js-red:#e51d32;--js-green:#16834b;--js-lime:#8de0a9;--js-muted:#a8bcae;
+}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{background:radial-gradient(ellipse at 12% -8%,rgba(25,111,65,.24),transparent 34%),radial-gradient(ellipse at 92% 20%,rgba(229,29,50,.10),transparent 28%),#07110d!important}
+.topbar{min-height:70px!important;padding:0 clamp(12px,3vw,42px)!important;background:rgba(5,25,16,.96)!important;border-bottom:1px solid #24553a!important;box-shadow:0 12px 35px #0005!important}
+.topbar-brand{gap:12px!important}
+.topbar-brand .brand-logo{width:45px!important;height:45px!important;border-radius:14px!important;background:linear-gradient(145deg,#f22d43,#a90d22)!important;box-shadow:0 7px 22px #e51d3240!important;font-size:17px!important}
+.brand-text h1{font-size:15px!important;letter-spacing:1.1px!important}
+.brand-text small{color:#9bb9a7!important;letter-spacing:1.2px!important}
+.top-links{gap:clamp(10px,1.7vw,25px)!important}
+.top-links a{font-weight:700!important;letter-spacing:.15px!important}
+.top-links a:hover,.top-links a.active{color:#fff!important;border-color:#e51d32!important}
+.login-link{border:1px solid #ff6878!important;border-radius:9px!important;letter-spacing:.3px!important}
+.app-layout{max-width:1900px!important}
+.sidebar{background:linear-gradient(180deg,#0b2116,#07140e)!important;border-right:1px solid #245039!important}
+.sidebar-head strong,.side-list-heading strong{letter-spacing:1.15px!important}
+.side-count{background:#e51d3218!important;border-color:#a62b3b!important;color:#ff8b98!important}
+.side-search input,.side-country{background:#10271b!important;border-color:#2a5b3e!important}
+.main-content{background:transparent!important;padding:clamp(14px,2vw,30px)!important}
+.brand-intro{border:1px solid #286444!important;border-radius:17px!important;background:linear-gradient(110deg,#0d3825,#10271c 58%,#32151d)!important;box-shadow:0 12px 32px #0003!important}
+.brand-intro-logo{background:linear-gradient(145deg,#ef3348,#a70e22)!important;box-shadow:0 8px 24px #e51d3240!important}
+.hero{position:relative!important;isolation:isolate!important;min-height:245px!important;overflow:hidden!important;border:1px solid #386a4b!important;border-radius:21px!important;background:linear-gradient(105deg,rgba(5,24,15,.97),rgba(9,48,29,.91) 53%,rgba(72,17,29,.88))!important;box-shadow:0 20px 48px #0005!important}
+.hero:after{content:""!important;position:absolute!important;z-index:-1!important;right:-5%!important;top:-65%!important;width:420px!important;height:420px!important;border:1px solid #ffffff13!important;border-radius:50%!important;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff05!important;opacity:1!important}
+.hero-copy{position:relative!important;z-index:2!important;max-width:700px!important}
+.hero-label{display:inline-flex!important;align-items:center!important;gap:8px!important;padding:7px 11px!important;border:1px solid #4a8a5e!important;border-radius:30px!important;background:#0a2d1c!important;color:#a6edbd!important;font-size:10px!important;letter-spacing:1.5px!important}
+.hero h2{font-size:clamp(27px,4vw,47px)!important;line-height:1.1!important;letter-spacing:-.7px!important}
+.hero h2 em{color:#ff596b!important;font-style:normal!important}
+.hero p{max-width:600px!important;color:#d0e0d5!important}
+.hero-button{display:inline-flex!important;align-items:center!important;gap:9px!important;margin-top:9px!important;padding:12px 19px!important;border-radius:9px!important;background:linear-gradient(135deg,#ed263b,#b90f27)!important;box-shadow:0 8px 22px #e51d3245!important;font-weight:900!important}
+.hero-bottom{border-top:1px solid #ffffff20!important;color:#a9c7b2!important}
+.jsports-tv-featured,.easy-start,.panel,.ott-hub,.info-panel{border:1px solid #28563b!important;border-radius:16px!important;background:linear-gradient(145deg,#10271b,#0b1a12)!important;box-shadow:0 12px 30px #0003!important}
+.jsports-tv-featured{padding:17px!important}
+.easy-start{padding:18px!important}
+.easy-start-heading h2,.highlight-heading h2,.ott-hub-head h2{letter-spacing:-.2px!important}
+.easy-action,.ott-card,.movie-service-card{border:1px solid #2b5b3f!important;background:linear-gradient(145deg,#142d20,#0c1d14)!important;border-radius:13px!important}
+.easy-action:hover,.ott-card:hover,.movie-service-card:hover{border-color:#e34a5a!important;box-shadow:0 12px 26px #0004!important}
+.easy-action-icon{background:#e51d32!important}
+.player{border:1px solid #376448!important;border-radius:17px!important;background:#050a07!important;box-shadow:0 22px 50px #0007!important}
+.player-head{background:linear-gradient(90deg,#143923,#102519)!important;border-bottom:1px solid #285b3c!important}
+.player-title{font-size:14px!important;color:#fff!important}
+.live-status{color:#ff6a78!important}
+.player-screen{background:radial-gradient(ellipse at center,#163a26 0%,#020604 72%)!important}
+.player-content h3{letter-spacing:.6px!important}
+.player-controls{background:#0c1d13!important;border-top:1px solid #28543a!important}
+.player-control-btn,.low-bandwidth-btn{border:1px solid #2e7148!important;border-radius:9px!important;background:#14502f!important;color:#fff!important}
+.player-control-btn:hover,.low-bandwidth-btn:hover{background:#1a7040!important}
+.player-note{background:#09170f!important;color:#a9c1b1!important}
+.highlight-tag{background:#e51d3215!important;border-color:#8b2c3b!important;color:#ff9aa5!important}
+.highlight-card{border:1px solid #28563b!important;background:linear-gradient(145deg,#142c1f,#0b1b12)!important}
+.highlight-card:hover{border-color:#e34a5a!important}
+.highlight-copy small,.panel-intro,.ott-disclaimer,.movie-disclaimer{color:#a9c1b1!important}
+.panel h2{color:#fff!important}
+.m3u-box{background:#0a1a11!important;border:1px solid #28563b!important;border-radius:12px!important}
+.primary-btn{background:linear-gradient(135deg,#ed263b,#b90f27)!important;border:1px solid #ff6373!important}
+.secondary-btn{background:#14502f!important;border:1px solid #328454!important;color:#fff!important}
+.saved-playlist-row{background:#0b2116!important;border-color:#2b6040!important}
+.channel-card{border-radius:10px!important}
+.channel-card.selected{border-color:#e51d32!important}
+footer{background:#04100a!important;border-top:1px solid #245039!important}
+button,a,input,select{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ff6878!important;outline-offset:3px!important}
+@media(min-width:761px){
+ .app-layout{grid-template-columns:290px minmax(0,1fr)!important}
+ .sidebar{padding:20px 15px!important}
+ .main-content{max-width:1500px!important;margin:0 auto!important;width:100%!important}
+ .channel-grid{gap:7px!important}
+ .hero{padding:clamp(24px,3vw,42px)!important}
+ .highlight-grid{gap:13px!important}
+}
+@media(max-width:760px){
+ .topbar{min-height:58px!important}
+ .topbar-brand .brand-logo{width:34px!important;height:34px!important;border-radius:10px!important}
+ .brand-text h1{font-size:11px!important;letter-spacing:.45px!important}
+ .brand-text small{font-size:7px!important}
+ .main-content{padding:9px!important}
+ .hero{min-height:170px!important;padding:17px!important;border-radius:13px!important}
+ .hero h2{font-size:clamp(18px,5vw,27px)!important}
+ .hero p{font-size:10px!important;line-height:1.5!important}
+ .hero-label{font-size:7px!important;letter-spacing:.8px!important}
+ .hero-button{padding:9px 12px!important;font-size:9px!important}
+ .hero-bottom{font-size:7px!important}
+ .brand-intro{padding:10px!important}
+ .brand-intro-copy h2{font-size:12px!important}
+ .brand-intro-copy p,.brand-intro-copy span{font-size:8px!important}
+ .player{border-radius:10px!important}
+ .player-head{padding:7px!important}
+ .player-title{font-size:9px!important}
+ .player-note{font-size:8px!important;padding:7px!important}
+ .player-controls{padding:7px!important}
+ .player-control-hint{display:none!important}
+ .highlight-heading h2{font-size:14px!important}
+ .highlight-heading p{font-size:9px!important}
+ .highlight-tag{font-size:7px!important;padding:4px 6px!important}
+ .highlight-card{padding:8px!important}
+ .highlight-logo{width:30px!important;height:30px!important;flex-basis:30px!important}
+ .highlight-copy strong{font-size:9px!important}
+ .highlight-copy small{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
 </body>
 </html>
