@@ -2131,7 +2131,19 @@ function makeSidebarChannelCard(c,index){
   const actions=document.createElement("div");actions.className="card-actions";
   const watch=document.createElement("button");watch.className="watch-btn";watch.type="button";watch.textContent=c.isPlaylist?"▶ Play Stream":c.url?"▶ Live TV":"Unavailable";
   if(!c.url&&!c.streamUrl)watch.classList.add("unavailable");
-  watch.addEventListener("click",()=>selectChannel(c));
+  const isEplLive=primaryCategory(c)==="EPL"&&/^EPL LIVE/i.test(c.name||"");
+  if(isEplLive)watch.textContent="▶ Watch EPL Live";
+  watch.addEventListener("click",()=>{
+    if(isEplLive&&c.url){
+      window.open(c.url,"_blank","noopener,noreferrer");
+      document.getElementById("playerTitle").textContent="⚽ "+c.name;
+      document.getElementById("playerHeading").textContent="Official EPL Live Platform";
+      document.getElementById("playerStatus").textContent="● OFFICIAL LIVE PROVIDER";
+      document.getElementById("playerText").textContent="অফিসিয়াল লাইভ ম্যাচ দেখতে নতুন ট্যাবে সম্প্রচারকের ওয়েবসাইট খুলেছে। লগইন ও EPL Pass/সাবস্ক্রিপশন লাগতে পারে। Jsports-এর নিজস্ব প্লেয়ারে এই সুরক্ষিত স্ট্রিম embed করার অনুমতি পাওয়া যায়নি।";
+      const playerLink=document.getElementById("playerLink");playerLink.href=c.url;playerLink.textContent="↗ Open Official Live Platform";playerLink.style.display="inline-block";
+      placeholder.style.display="block";
+    }else selectChannel(c);
+  });
   actions.appendChild(watch);
   if(c.url){const site=document.createElement("a");site.className="site-btn";site.href=c.url;site.target="_blank";site.rel="noopener";site.textContent="Website ↗";actions.appendChild(site);}
   card.append(top,label,actions);return card;
