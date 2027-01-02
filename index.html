@@ -1562,6 +1562,9 @@ const channels = [
 {name:"Sangsad Bangladesh TV",short:"SANGSAD",category:"General TV",country:"বাংলাদেশ",url:"https://www.parliament.gov.bd/",type:"website",color:"#176b55"},
 {name:"T Sports — Official Live",short:"TSP",category:"Sports",country:"বাংলাদেশ",url:"https://www.youtube.com/@TSportsbd/streams",type:"live",color:"#e53935",note:"T Sports-এর অফিসিয়াল YouTube Live/Streams পেজ। সম্প্রচার চালু থাকলে লাইভ দেখা যাবে; লাইভ না থাকলে আগের বা আসন্ন স্ট্রিম দেখা যেতে পারে।"},
  {name:"EPL — myco Official (Bangladesh)",short:"EPL",category:"Football",country:"বাংলাদেশ",url:"https://myco.io/premier-league",type:"website",color:"#1b8f63",note:"২০২৬/২৭ মৌসুমে বাংলাদেশে EPL-এর অনুমোদিত লাইভ প্ল্যাটফর্ম। সম্পূর্ণ লাইভ ম্যাচ দেখতে পেইড পাস লাগে; নির্বাচিত হাইলাইটস/কিছু কনটেন্ট ফ্রি থাকতে পারে। Jsports Network-এ সরাসরি স্ট্রিম নয়—অফিসিয়াল myco পেজ খুলবে।"},
+{name:"Hamza Choudhury — SUTV Official",short:"HAMZA LIVE",category:"Hamza Choudhury",country:"আন্তর্জাতিক",url:"https://www.sufc.co.uk/",type:"website",color:"#e32636",note:"হামজার Sheffield United-এর অফিসিয়াল SUTV/ক্লাব প্ল্যাটফর্ম। আন্তর্জাতিক অঞ্চলে কিছু ম্যাচ লাইভ পাওয়া যেতে পারে; ম্যাচভেদে অঞ্চল-নিয়ম বা সাবস্ক্রিপশন প্রযোজ্য। ফ্রি হাইলাইটসও পাওয়া যায়।"},
+{name:"Sheffield United — Fixtures",short:"SHU FIX",category:"Hamza Choudhury",country:"আন্তর্জাতিক",url:"https://www.sufc.co.uk/",type:"website",color:"#d71920",note:"Sheffield United-এর অফিসিয়াল ক্লাব সাইটে ম্যাচের সূচি, Match Centre ও সম্প্রচার-তথ্য দেখুন।"},
+{name:"Hamza Choudhury — Live Scores & Stats",short:"HAMZA INFO",category:"Hamza Choudhury",country:"আন্তর্জাতিক",url:"https://www.fotmob.com/en-GB/players/728123/hamza-choudhury",type:"website",color:"#2373b9",note:"হামজার ম্যাচ, লাইভ স্কোর, লাইনআপ ও পারফরম্যান্স আপডেট। এটি লাইভ ভিডিও সম্প্রচার নয়।"},
 {name:"SportsCast Africa — Official Live",short:"SCA",category:"Sports",country:"দক্ষিণ আফ্রিকা",url:"https://sportscastafrica.com/",type:"live",color:"#1b8f63",note:"SportsCast Africa-এর অফিসিয়াল লাইভ স্পোর্টস পেজ। লাইভ চ্যানেল/অনুষ্ঠান ও অঞ্চলভিত্তিক অ্যাক্সেস তাদের নিজস্ব প্ল্যাটফর্মের শর্ত অনুযায়ী।"},
 {name:"D3 T20 — T Sports Live",short:"D3 LIVE",category:"Cricket",country:"বাংলাদেশ",url:"https://www.youtube.com/@TSportsbd/streams",type:"live",color:"#e53935",note:"D3 Trophy T20-এর টিভি সম্প্রচারক T Sports-এর অফিসিয়াল Live/Streams পেজ। ম্যাচ লাইভ থাকলে এখানে দেখা যাবে; নির্দিষ্ট D3 ম্যাচের সরাসরি YouTube feed নিশ্চিত নয়।"},
 {name:"Rabbithole BD Live",short:"RABBIT",category:"Cricket",country:"বাংলাদেশ",url:"https://www.youtube.com/channel/UCpTiAorNS3RL1qumBLAm6GA",type:"website",color:"#7b2cbf"},
@@ -1649,7 +1652,7 @@ const channels = [
 {name:"Jsports TV",short:"JSPORTS",category:"Sports",country:"বাংলাদেশ",url:"https://www.youtube.com/@jsportstv13",type:"website",color:"#e5091b",note:"Jsports TV-এর অফিসিয়াল YouTube চ্যানেল। ভিডিও ও লাইভ সম্প্রচার দেখতে চ্যানেলটি খুলুন।"}
 ];
 
-const categories=["সব চ্যানেল","Sports","Football","Entertainment","News","Movies","Kids","Education","Documentary","General TV"];
+const categories=["সব চ্যানেল","Sports","Football","Hamza Choudhury","Entertainment","News","Movies","Kids","Education","Documentary","General TV"];
 let activeCategory="সব চ্যানেল";
 let playlistChannels=[];
 let playlistFileGroups=[];
@@ -2128,6 +2131,7 @@ function makeSidebarChannelCard(c,index){
 function primaryCategory(c){
   const raw=String(c.category||"").toLowerCase();
   const name=String(c.name||"").toLowerCase();
+  if(/hamza choudhury/.test(raw+" "+name))return "Hamza Choudhury";
   if(/football|soccer|premier league|epl/.test(raw+" "+name))return "Football";
   if(/sport|cricket|tennis|basket|hockey|rugby|wrestling|motorsport/.test(raw+" "+name))return "Sports";
   if(/news|current affairs/.test(raw+" "+name))return "News";
